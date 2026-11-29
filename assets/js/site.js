@@ -55,13 +55,6 @@
     apply();
   }
 
-  // ── Thread posts: label 1/n, 2/n … ──
-  const tb = document.querySelector(".thread-body");
-  if (tb) {
-    const ps = [...tb.children].filter(n => n.tagName === "P");
-    ps.forEach((p, i) => p.setAttribute("data-n", `${i + 1}/${ps.length}`));
-  }
-
   // ── Copy link / citation ──
   document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
     const label = b.textContent;
@@ -74,9 +67,9 @@
   const lb = document.getElementById("lightbox");
   if (lb && lb.showModal) {
     const img = lb.querySelector("img"), dl = document.getElementById("lightbox-dl");
-    document.querySelectorAll(".zoom").forEach(z => z.addEventListener("click", () => {
-      img.src = z.dataset.full; img.alt = z.querySelector("img").alt; dl.href = z.dataset.full; lb.showModal();
-    }));
+    const open = (src, alt) => { img.src = src; img.alt = alt || ""; dl.href = src; lb.showModal(); };
+    document.querySelectorAll(".zoom").forEach(z => z.addEventListener("click", () => open(z.dataset.full, z.querySelector("img").alt)));
+    document.querySelectorAll(".body img").forEach(i => i.addEventListener("click", () => open(i.currentSrc || i.src, i.alt)));
     lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
   }
 })();

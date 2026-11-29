@@ -108,12 +108,15 @@ button, input, select { font: inherit; color: inherit; }
 .body p { margin: 0 0 1em; overflow-wrap: anywhere; }
 .body img { border-radius: 4px; border: 1px solid var(--line); }
 .body blockquote { margin: 1em 0; padding: 4px 16px; border-left: 3px solid var(--line); color: var(--muted); }
-.thread-body { counter-reset: post; }
-.thread-body > p { counter-increment: post; position: relative; margin: 0; padding: 16px 0 16px 64px; border-top: 1px solid var(--line); }
-.thread-body > p:first-child { border-top: 0; padding-top: 2px; }
-.thread-body > p::before { content: counter(post); position: absolute; left: 0; top: 19px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.thread-body > p:first-child::before { top: 5px; }
-.thread-body > p[data-n]::before { content: attr(data-n); }
+.body p { white-space: pre-line; }
+.body img { display: block; margin: 12px auto; max-height: 560px; width: auto; cursor: zoom-in; }
+.body h2, .body h3 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.1; margin: 18px 0 6px; }
+.thread { list-style: none; margin: 0; padding: 0; }
+.post { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding-block: 20px; border-top: 1px solid var(--line); }
+.post:first-child { border-top: 0; padding-top: 0; }
+.post .n { font-size: 12px; color: var(--muted); padding-top: 4px; }
+.post-txt > :first-child { margin-top: 0; }
+.post-txt > :last-child { margin-bottom: 0; }
 .section-h { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 36px 0 12px; }
 .sources { margin: 0; padding-left: 22px; font-size: 15px; max-width: 72ch; }
 .sources li { margin-bottom: 5px; overflow-wrap: anywhere; }
@@ -164,7 +167,7 @@ button, input, select { font: inherit; color: inherit; }
   .timeline li::before { left: 1px; top: 8px; }
   .yr { text-align: left; font-size: 22px; }
   .tl-item { grid-template-columns: 1fr; }
-  .thread-body > p { padding-left: 44px; }
+  .post { grid-template-columns: 38px minmax(0, 1fr); gap: 8px; }
   .prevnext { grid-template-columns: 1fr; }
   .prevnext .next { text-align: left; }
 }

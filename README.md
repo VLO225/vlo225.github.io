@@ -43,9 +43,15 @@ series: "Shell production"       # optional
 sources:
   - "Report name, publisher, date — https://link"
 ---
-First post of the thread.
+First post. Line breaks are kept as you type them.
 
-Second post. Blank line between each one.
+![](/media/my-photo.jpg)
+
+---
+
+**Section title**
+
+Second post. A line with three dashes separates posts.
 ```
 
 Historical finds also take `year: 1944` (for the timeline) and `era: "Second World War"`.

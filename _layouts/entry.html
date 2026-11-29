@@ -3,7 +3,7 @@ layout: default
 ---
 {%- capture cat -%}{% include catno.html e=page %}{%- endcapture -%}
 {%- assign label = "Thread" -%}{%- if page.type == "chart" -%}{%- assign label = "Chart" -%}{%- elsif page.type == "historical" -%}{%- assign label = "Historical" -%}{%- endif -%}
-{%- assign posts = content | split: "<p" | size | minus: 1 -%}
+{%- assign postlist = content | split: "<hr />" -%}{%- assign posts = postlist.size -%}
 <article class="entry wrap k-{{ page.type }}">
   <a class="back" href="{{ '/' | relative_url }}">← Back to the archive</a>
 
@@ -46,9 +46,17 @@ layout: default
   </div>
   {%- endif %}
 
-  <div class="body{% if page.type == 'thread' and posts > 1 %} thread-body{% endif %}">
+  {%- if page.type == "thread" and posts > 1 %}
+  <ol class="body thread">
+    {%- for p in postlist %}
+    <li class="post"><span class="n mono">{{ forloop.index }}/{{ posts }}</span><div class="post-txt">{{ p }}</div></li>
+    {%- endfor %}
+  </ol>
+  {%- else %}
+  <div class="body">
     {{ content }}
   </div>
+  {%- endif %}
 
   {%- if page.sources and page.sources.size > 0 %}
   <h2 class="section-h">Sources</h2>
