@@ -172,3 +172,5 @@ button, input, select { font: inherit; color: inherit; }
   .prevnext .next { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.body ul, .body ol { margin: 0 0 1em; padding-left: 22px; }
+.body li { margin-bottom: 4px; }
