@@ -30,6 +30,7 @@ layout: default
   </div>
 
   {%- assign cover = page.image -%}{%- if page.auto_card %}{% assign cover = nil %}{% endif -%}
+  {%- if cover and content contains cover %}{% assign cover = nil %}{% endif -%}
   {%- if cover or page.gallery %}
   <div class="figs">
     {%- assign figs = "" | split: "" -%}
