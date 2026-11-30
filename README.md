@@ -56,6 +56,13 @@ Second post. A line with three dashes separates posts.
 
 Historical finds also take `year: 1944` (for the timeline) and `era: "Second World War"`.
 
+## Interactives (3D / explorable pages)
+
+Put the interactive's HTML file at `interactives/<name>/index.html`, then add an entry with
+`type: interactive`, `embed: /interactives/<name>/` and a screenshot as `image`.
+The entry page shows the screenshot with a **Launch interactive** button, so the 3D scene only loads
+(and only captures the mouse) when a reader asks for it. There's also an **Open full screen** link.
+
 ## Housekeeping
 
 - **Delete the three example entries** in `_entries/` (they're marked "delete me") and `media/example-chart.png`.

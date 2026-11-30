@@ -27,6 +27,7 @@ TYPE = {
     "thread": ("TH", "THREAD", "#1F4C8F"),
     "chart": ("CH", "CHART", "#A35C0E"),
     "historical": ("HX", "HISTORICAL", "#4E6A1E"),
+    "interactive": ("IX", "INTERACTIVE", "#6B3FA0"),
 }
 
 

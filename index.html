@@ -5,6 +5,7 @@ title: Archive
 {%- assign nThread = site.entries | where: "type", "thread" | size -%}
 {%- assign nChart = site.entries | where: "type", "chart" | size -%}
 {%- assign nHist = site.entries | where: "type", "historical" | size -%}
+{%- assign nIx = site.entries | where: "type", "interactive" | size -%}
 <section class="mast">
   <div class="wrap">
     <p class="eyebrow mono">Open-source defense analysis · {{ site.entries.size }} on file{% if all.first %} · last filed {{ all.first.date | date: "%d %b %Y" | upcase }}{% endif %}</p>
@@ -19,6 +20,7 @@ title: Archive
     <div><b>{{ nThread }}</b><span>Threads</span></div>
     <div><b>{{ nChart }}</b><span>Charts</span></div>
     <div><b>{{ nHist }}</b><span>Historical</span></div>
+    <div><b>{{ nIx }}</b><span>Interactive</span></div>
     <div class="visits" data-views="TOTAL" hidden><b>—</b><span>Site visits</span></div>
   </div>
 </section>
@@ -31,6 +33,7 @@ title: Archive
       <button class="chip" type="button" data-type="thread" aria-pressed="false">Threads</button>
       <button class="chip" type="button" data-type="chart" aria-pressed="false">Charts</button>
       <button class="chip" type="button" data-type="historical" aria-pressed="false">Historical</button>
+      <button class="chip" type="button" data-type="interactive" aria-pressed="false">Interactive</button>
     </div>
     <select class="sel" id="sort" aria-label="Sort order">
       <option value="new">Newest first</option>

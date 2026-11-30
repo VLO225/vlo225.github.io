@@ -1,6 +1,6 @@
 {%- assign e = include.e -%}
 {%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
-{%- assign label = "Thread" -%}{%- if e.type == "chart" -%}{%- assign label = "Chart" -%}{%- elsif e.type == "historical" -%}{%- assign label = "Historical" -%}{%- endif -%}
+{%- assign label = "Thread" -%}{%- if e.type == "chart" -%}{%- assign label = "Chart" -%}{%- elsif e.type == "historical" -%}{%- assign label = "Historical" -%}{%- elsif e.type == "interactive" -%}{%- assign label = "Interactive" -%}{%- endif -%}
 {%- assign posts = e.content | split: "<hr />" | size -%}
 <a class="card k-{{ e.type }}" href="{{ e.url | relative_url }}"
    data-type="{{ e.type }}" data-date="{{ e.date | date: '%Y-%m-%d' }}" data-year="{{ e.year }}"
@@ -18,6 +18,7 @@
     <p>{{ e.excerpt_text | default: e.content | strip_html | normalize_whitespace | truncate: 200 }}</p>
     <div class="foot">
       {%- if e.pinned %}<span class="pin">Pinned</span>{% endif -%}
+      {%- if e.embed %}<span class="ixbadge">Interactive · 3D</span>{% endif -%}
       {%- if e.series %}<span class="series">Series · {{ e.series }}</span>{% endif -%}
       {%- if e.type == "thread" and posts > 1 %}<span>{{ posts }} posts</span>{% endif -%}
       {%- for t in e.tags limit: 3 %}<span>#{{ t | downcase }}</span>{% endfor -%}

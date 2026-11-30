@@ -32,6 +32,7 @@ content:
             - { value: thread, label: Thread }
             - { value: chart, label: Chart }
             - { value: historical, label: Historical find }
+            - { value: interactive, label: Interactive (3D / explorable) }
       - name: date
         label: Date posted
         type: date
@@ -42,6 +43,9 @@ content:
       - name: image
         label: Cover image (shows on the card and in the X preview)
         type: image
+      - name: embed
+        label: Interactive page path (interactive only, e.g. /interactives/layered-defense/)
+        type: string
       - name: gallery
         label: More images
         type: image

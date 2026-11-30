@@ -91,3 +91,15 @@
     box.hidden = false;
   });
 })();
+
+// ── Interactive embeds: load the scene only when asked ──
+document.querySelectorAll(".embed").forEach((fig) => {
+  const btn = fig.querySelector(".embed-launch");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = fig.dataset.src; f.title = btn.getAttribute("aria-label") || "Interactive";
+    f.setAttribute("allow", "fullscreen"); f.setAttribute("loading", "eager");
+    btn.replaceWith(f); f.focus();
+  });
+});
