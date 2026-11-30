@@ -107,20 +107,36 @@ document.querySelectorAll(".embed").forEach((fig) => {
   });
 });
 
-// ── Timeline filter ──
+// ── Year timeline: click a year to open its events ──
 (() => {
-  const q = document.getElementById("tlq"), list = document.getElementById("mtl");
-  if (!q || !list) return;
-  const none = document.getElementById("tlnone");
-  q.addEventListener("input", () => {
-    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0, dec = null, decHas = false;
-    const finish = () => { if (dec) dec.hidden = !decHas; };
-    [...list.children].forEach((li) => {
-      if (li.classList.contains("dec")) { finish(); dec = li; decHas = false; return; }
-      const ok = words.every((w) => li.dataset.search.includes(w));
-      li.hidden = !ok; if (ok) { shown++; decHas = true; }
+  const tabs = [...document.querySelectorAll(".ybtn")];
+  if (!tabs.length) return;
+  const show = (btn, focus) => {
+    tabs.forEach((t) => {
+      const on = t === btn;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      document.getElementById("year-" + t.dataset.y).hidden = !on;
     });
-    finish(); none.hidden = shown > 0;
+    btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    if (focus) btn.focus();
+    history.replaceState(null, "", "#y" + btn.dataset.y);
+    const k = tabs.indexOf(btn);
+    if (prev) prev.disabled = k === 0;
+    if (next) next.disabled = k === tabs.length - 1;
+  };
+  const prev = document.querySelector(".ystep.prev"), next = document.querySelector(".ystep.next");
+  const step = (d) => { const k = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"); show(tabs[Math.max(0, Math.min(tabs.length - 1, k + d))]); };
+  if (prev) prev.addEventListener("click", () => step(-1));
+  if (next) next.addEventListener("click", () => step(1));
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t));
+    t.addEventListener("keydown", (e) => {
+      const j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+      if (j === null) return;
+      e.preventDefault(); show(tabs[Math.max(0, Math.min(tabs.length - 1, j))], true);
+    });
   });
+  const fromHash = tabs.find((t) => "#y" + t.dataset.y === location.hash);
+  const firstPast = tabs.find((t) => !t.classList.contains("future"));
+  show(fromHash || firstPast || tabs[0]);
 })();

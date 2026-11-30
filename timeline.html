@@ -1,6 +1,6 @@
 ---
 title: Timeline
-description: Key dates from the archive's threads, charts and historical finds, in chronological order.
+description: Key dates from the archive's threads, charts and historical finds. Pick a year to see what happened.
 permalink: /timeline/
 ---
 {%- comment -%}
@@ -11,53 +11,77 @@ permalink: /timeline/
 {%- for e in site.entries -%}
   {%- for m in e.milestones -%}
     {%- capture d -%}{{ m.date }}{%- endcapture -%}
-    {%- capture row -%}{{ d | strip }}~~{{ m.text | strip }}~~{{ e.url }}~~{% if m.planned %}1{% else %}0{% endif %}{%- endcapture -%}
+    {%- capture row -%}{{ d | strip }} ~~ {{ m.text | strip }} ~~ {{ e.url }} ~~ {% if m.planned %}1{% else %}0{% endif %}{%- endcapture -%}
     {%- assign rows = rows | push: row -%}
   {%- endfor -%}
   {%- if e.type == "historical" and e.year -%}
-    {%- capture row -%}{{ e.year }}~~{{ e.title | strip }}~~{{ e.url }}~~0{%- endcapture -%}
+    {%- capture row -%}{{ e.year }} ~~ {{ e.title | strip }} ~~ {{ e.url }} ~~ 0{%- endcapture -%}
     {%- assign rows = rows | push: row -%}
   {%- endif -%}
 {%- endfor -%}
 {%- assign rows = rows | sort -%}
+{%- assign years = "" | split: "" -%}
+{%- for r in rows -%}{%- assign y = r | slice: 0, 4 -%}{%- assign years = years | push: y -%}{%- endfor -%}
+{%- assign years = years | uniq -%}
 
 <section class="mast">
   <div class="wrap">
-    <p class="eyebrow mono">Key dates · {{ rows.size }} on the timeline</p>
+    <p class="eyebrow mono">Key dates · {{ rows.size }} events across {{ years.size }} years</p>
     <h1>Timeline</h1>
-    <p class="lede">Programme starts, first flights, service entry and combat firsts, taken from the threads and finds in the archive. Each date links to the entry it comes from.</p>
+    <p class="lede">Programme starts, first flights, service entry and combat firsts, taken from the threads and finds in the archive. Pick a year to see what happened, then open the thread it comes from.</p>
   </div>
 </section>
 
-<section class="wrap">
+<section class="wrap ytl">
   {%- if rows.size == 0 %}
-  <div class="empty"><h2>No dates yet</h2><p>Add milestones to an entry and they appear here in order.</p></div>
+  <div class="empty"><h2>No dates yet</h2><p>Add key dates to an entry and they appear here.</p></div>
   {%- else %}
-  <div class="tl-tools">
-    <input class="search" id="tlq" type="search" placeholder="Filter dates, e.g. AMRAAM, 1991, Seawolf…" aria-label="Filter the timeline">
+  <div class="yrail-box">
+  <button class="ystep prev" type="button" aria-label="Previous year">‹</button>
+  <div class="yrail-wrap">
+    <div class="yrail" role="tablist" aria-label="Years">
+      {%- assign lastdec = "" -%}
+      {%- for y in years -%}
+        {%- assign n = 0 -%}{%- assign fut = true -%}
+        {%- for r in rows -%}{%- assign ry = r | slice: 0, 4 -%}{%- if ry == y -%}{%- assign n = n | plus: 1 -%}{%- assign rf = r | split: " ~~ " -%}{%- if rf[3] != "1" -%}{%- assign fut = false -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+        {%- assign dec = y | plus: 0 | divided_by: 10 | times: 10 %}
+      <button class="ybtn{% if dec != lastdec %} newdec{% endif %}{% if fut %} future{% endif %}" type="button" role="tab" id="tab-{{ y }}" data-y="{{ y }}" aria-selected="false" aria-controls="year-{{ y }}">
+        {%- if dec != lastdec %}<span class="ydec mono">{{ dec }}s</span>{% assign lastdec = dec %}{% endif -%}
+        <span class="ydot" aria-hidden="true"></span><b>{{ y }}</b><span class="ycount mono">{{ n }} {% if n == 1 %}event{% else %}events{% endif %}</span>
+      </button>
+      {%- endfor %}
+    </div>
   </div>
-  <ol class="mtl" id="mtl">
-    {%- assign lastdec = "" -%}
-    {%- for r in rows -%}
-      {%- assign f = r | split: "~~" -%}
-      {%- assign yr = f[0] | slice: 0, 4 | plus: 0 -%}
-      {%- assign dec = yr | divided_by: 10 | times: 10 -%}
-      {%- assign e = site.entries | where: "url", f[2] | first -%}
-      {%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
-      {%- if dec != lastdec %}
-    <li class="dec"><span>{{ dec }}s</span></li>
-        {%- assign lastdec = dec -%}
-      {%- endif %}
-    <li class="ms k-{{ e.type }}" data-search="{{ f[0] }} {{ f[1] | downcase | escape }} {{ e.title | downcase | escape }} {{ cat | downcase }}">
-      {%- assign fd = f[0] %}
-      <time class="md mono">{% include mdate.html d=fd %}</time>
-      <div class="mb">
-        <p>{{ f[1] | escape }}{% if f[3] == "1" %} <span class="planned">Planned</span>{% endif %}</p>
-        <a href="{{ e.url | relative_url }}"><span class="kind {{ e.type }} mono">{{ cat }}</span> {{ e.title }}</a>
-      </div>
-    </li>
-    {%- endfor %}
-  </ol>
-  <div class="empty" id="tlnone" hidden><p>No dates match.</p></div>
+  <button class="ystep next" type="button" aria-label="Next year">›</button>
+  </div>
+  <p class="yhint mono">Click a year · ← → to step through</p>
+
+  {%- for y in years %}
+  <section class="ypanel" id="year-{{ y }}" role="tabpanel" aria-labelledby="tab-{{ y }}" hidden>
+    <h2 class="yhead">{{ y }}</h2>
+    <ol class="yevents">
+      {%- for r in rows -%}
+        {%- assign ry = r | slice: 0, 4 -%}
+        {%- if ry == y -%}
+          {%- assign f = r | split: " ~~ " -%}
+          {%- assign e = site.entries | where: "url", f[2] | first -%}
+          {%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
+          {%- assign fd = f[0] %}
+      <li class="yev k-{{ e.type }}">
+        <time class="mono">{% include mdate.html d=fd %}</time>
+        <div class="yev-b">
+          <p>{{ f[1] | escape }}{% if f[3] == "1" %} <span class="planned">Planned</span>{% endif %}</p>
+          <a class="yopen" href="{{ e.url | relative_url }}">
+            {%- if e.image and e.auto_card != true %}<img src="{{ e.image | relative_url }}" alt="" loading="lazy">{% endif -%}
+            <span><span class="kind {{ e.type }} mono">{{ cat }}</span><b>{{ e.title }}</b></span>
+            <span class="yarrow">Open →</span>
+          </a>
+        </div>
+      </li>
+        {%- endif -%}
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
   {%- endif %}
 </section>
