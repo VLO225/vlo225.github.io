@@ -24,6 +24,10 @@ sources:
   - Aviation Week
   - "3D models: [DDG-51](https://skfb.ly/o7TNV) by Yi Tsung Lee and [THAAD](https://skfb.ly/py8Ft) by Chenzoss, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (converted, reduced)"
   - "Coastlines: [Natural Earth](https://www.naturalearthdata.com/)"
+milestones:
+  - date: "2031"
+    text: "Glide Phase Interceptor (GPI) planned service entry"
+    planned: true
 ---
 The full version of the layered missile defence model: PAC-3 MSE, SM-6, THAAD, SM-3 IIA and GPI against ballistic and glide threats, with terrain, sea and atmosphere, 3D destroyer and THAAD launcher models, and a timeline that plays each engagement through detect, track, engage and kill.
 

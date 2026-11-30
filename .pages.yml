@@ -56,6 +56,20 @@ content:
       - name: era
         label: Era label (historical only, e.g. "Cold War")
         type: string
+      - name: milestones
+        label: Key dates (shown on the entry and on the Timeline page)
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date (1991, 1991-09 or 1991-09-27)
+            type: string
+          - name: text
+            label: What happened
+            type: string
+          - name: planned
+            label: Planned / future
+            type: boolean
       - name: series
         label: Series name (optional; groups multi-part threads)
         type: string

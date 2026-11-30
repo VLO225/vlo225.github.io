@@ -56,6 +56,22 @@ Second post. A line with three dashes separates posts.
 
 Historical finds also take `year: 1944` (for the timeline) and `era: "Second World War"`.
 
+## Key dates and the Timeline
+
+Give any entry a `milestones` list and its dates appear in a "Key dates" box on the entry and on the
+Timeline page (grouped by decade, each linking back to the entry):
+
+```yaml
+milestones:
+  - date: "1991-09"        # "1991", "1991-09" or "1991-09-27", in quotes
+    text: "AMRAAM reaches IOC on the USAF F-15"
+  - date: "2031"
+    text: "GPI planned service entry"
+    planned: true
+```
+
+In Pages CMS this is the **Key dates** field. Historical finds with a `year` also appear on the Timeline.
+
 ## Interactives (3D / explorable pages)
 
 Put the interactive's HTML file at `interactives/<name>/index.html`, then add an entry with

@@ -1,0 +1,5 @@
+{%- comment -%} Formats a milestone date "1991", "1991-09" or "1991-09-27" as "1991", "SEP 1991" or "27 SEP 1991". {%- endcomment -%}
+{%- assign _p = include.d | split: "-" -%}
+{%- assign _mons = "JAN,FEB,MAR,APR,MAY,JUN,JUL,AUG,SEP,OCT,NOV,DEC" | split: "," -%}
+{%- if _p.size >= 2 -%}{%- assign _mi = _p[1] | plus: 0 | minus: 1 -%}{%- endif -%}
+{%- if _p.size >= 3 -%}{{ _p[2] | plus: 0 }} {{ _mons[_mi] }} {{ _p[0] }}{%- elsif _p.size == 2 -%}{{ _mons[_mi] }} {{ _p[0] }}{%- else -%}{{ _p[0] }}{%- endif -%}

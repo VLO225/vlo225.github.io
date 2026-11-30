@@ -1,35 +1,63 @@
 ---
 title: Timeline
-description: Historical finds from the archive, in chronological order.
+description: Key dates from the archive's threads, charts and historical finds, in chronological order.
 permalink: /timeline/
 ---
-{%- assign hist = site.entries | where: "type", "historical" | sort: "year", "last" -%}
+{%- comment -%}
+  Collect every milestone from every entry, plus historical finds by their year,
+  as sortable strings: date ~~ text ~~ entry url ~~ planned flag
+{%- endcomment -%}
+{%- assign rows = "" | split: "" -%}
+{%- for e in site.entries -%}
+  {%- for m in e.milestones -%}
+    {%- capture d -%}{{ m.date }}{%- endcapture -%}
+    {%- capture row -%}{{ d | strip }}~~{{ m.text | strip }}~~{{ e.url }}~~{% if m.planned %}1{% else %}0{% endif %}{%- endcapture -%}
+    {%- assign rows = rows | push: row -%}
+  {%- endfor -%}
+  {%- if e.type == "historical" and e.year -%}
+    {%- capture row -%}{{ e.year }}~~{{ e.title | strip }}~~{{ e.url }}~~0{%- endcapture -%}
+    {%- assign rows = rows | push: row -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign rows = rows | sort -%}
+
 <section class="mast">
   <div class="wrap">
-    <p class="eyebrow mono">HX · Historical finds · {{ hist.size }} on file</p>
+    <p class="eyebrow mono">Key dates · {{ rows.size }} on the timeline</p>
     <h1>Timeline</h1>
-    <p class="lede">Documents, photographs and finds from the archive, placed in the year they come from.</p>
+    <p class="lede">Programme starts, first flights, service entry and combat firsts, taken from the threads and finds in the archive. Each date links to the entry it comes from.</p>
   </div>
 </section>
+
 <section class="wrap">
-  {%- if hist.size == 0 %}
-  <div class="empty"><h2>No historical finds yet</h2><p>Entries with type “historical” and a year appear here in order.</p></div>
+  {%- if rows.size == 0 %}
+  <div class="empty"><h2>No dates yet</h2><p>Add milestones to an entry and they appear here in order.</p></div>
   {%- else %}
-  <ol class="timeline">
-    {%- for e in hist %}
-    {%- capture cat -%}{% include catno.html e=e %}{%- endcapture %}
-    <li>
-      <div class="yr">{{ e.year | default: "Undated" }}</div>
-      <a class="tl-item" href="{{ e.url | relative_url }}">
-        {%- if e.image and e.auto_card != true %}<img src="{{ e.image | relative_url }}" alt="" loading="lazy">{% endif %}
-        <div>
-          <span class="kind historical mono">{{ cat }}{% if e.era %} · {{ e.era }}{% endif %}</span>
-          <h3>{{ e.title }}</h3>
-          <p>{{ e.content | strip_html | normalize_whitespace | truncate: 180 }}</p>
-        </div>
-      </a>
+  <div class="tl-tools">
+    <input class="search" id="tlq" type="search" placeholder="Filter dates, e.g. AMRAAM, 1991, Seawolf…" aria-label="Filter the timeline">
+  </div>
+  <ol class="mtl" id="mtl">
+    {%- assign lastdec = "" -%}
+    {%- for r in rows -%}
+      {%- assign f = r | split: "~~" -%}
+      {%- assign yr = f[0] | slice: 0, 4 | plus: 0 -%}
+      {%- assign dec = yr | divided_by: 10 | times: 10 -%}
+      {%- assign e = site.entries | where: "url", f[2] | first -%}
+      {%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
+      {%- if dec != lastdec %}
+    <li class="dec"><span>{{ dec }}s</span></li>
+        {%- assign lastdec = dec -%}
+      {%- endif %}
+    <li class="ms k-{{ e.type }}" data-search="{{ f[0] }} {{ f[1] | downcase | escape }} {{ e.title | downcase | escape }} {{ cat | downcase }}">
+      {%- assign fd = f[0] %}
+      <time class="md mono">{% include mdate.html d=fd %}</time>
+      <div class="mb">
+        <p>{{ f[1] | escape }}{% if f[3] == "1" %} <span class="planned">Planned</span>{% endif %}</p>
+        <a href="{{ e.url | relative_url }}"><span class="kind {{ e.type }} mono">{{ cat }}</span> {{ e.title }}</a>
+      </div>
     </li>
     {%- endfor %}
   </ol>
+  <div class="empty" id="tlnone" hidden><p>No dates match.</p></div>
   {%- endif %}
 </section>

@@ -22,6 +22,14 @@ sources:
   - https://crsreports.congress.gov/product/pdf/IF/IF11826
   - https://news.usni.org/2018/10/19/analysis-of-navy-shipbuilding-plan-hints-at-return-to-blue-sea-great-power-competition
   - https://en.wikipedia.org/wiki/Seawolf-class_submarine
+milestones:
+  - date: "1991"
+    text: "Soviet collapse; Congress kills Seawolf mass production and the Navy launches the Centurion Study, the start of Virginia"
+  - date: "2011"
+    text: "Virginia class reaches a sustained build rate of 2 boats a year"
+  - date: "2026"
+    text: "Ohio-class SSGNs begin retiring (2026–2028), removing >60% of US undersea strike capacity"
+    planned: true
 ---
 THREAD 🧵 Virginia Class SSN
 

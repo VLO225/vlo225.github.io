@@ -186,3 +186,32 @@ button, input, select { font: inherit; color: inherit; }
 .embed iframe { display: block; width: 100%; height: min(82vh, 760px); border: 0; }
 .embed figcaption { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding: 8px 12px; background: var(--card); border-top: 1px solid var(--line); }
 @media (max-width: 640px) { .embed iframe { height: 78vh; } }
+
+/* milestone timeline */
+.tl-tools { padding-block: 4px 18px; display: flex; }
+.mtl { list-style: none; margin: 0 0 64px; padding: 0; position: relative; max-width: 860px; }
+.mtl::before { content: ""; position: absolute; left: 118px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.mtl .dec { padding: 26px 0 10px; }
+.mtl .dec:first-child { padding-top: 0; }
+.mtl .dec span { position: relative; z-index: 1; display: inline-block; font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; background: var(--bg); padding-right: 12px; }
+.ms { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 32px; padding-block: 9px; position: relative; }
+.ms::before { content: ""; position: absolute; left: 113px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: var(--t-thread); border: 3px solid var(--bg); }
+.ms.k-chart::before { background: var(--t-chart); } .ms.k-historical::before { background: var(--t-hist); } .ms.k-interactive::before { background: var(--t-ix); }
+.md { text-align: right; font-size: 12.5px; color: var(--muted); padding-top: 5px; white-space: nowrap; }
+.mb p { margin: 0 0 3px; font-size: 16px; overflow-wrap: anywhere; }
+.mb a { font-size: 13.5px; text-decoration: none; color: var(--muted); }
+.mb a:hover { color: var(--accent); }
+.mb .kind { font-size: 11.5px; margin-right: 4px; }
+.planned { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--t-ix); border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; vertical-align: 2px; }
+.keydates { list-style: none; margin: 0; padding: 0; max-width: 68ch; border-top: 1px solid var(--line); }
+.keydates li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.keydates time { font-size: 12.5px; color: var(--muted); padding-top: 2px; }
+.keydates-more { margin: 8px 0 0; font-size: 14px; }
+@media (max-width: 640px) {
+  .mtl::before { left: 6px; }
+  .ms { grid-template-columns: 1fr; gap: 2px; padding-left: 28px; }
+  .ms::before { left: 1px; top: 13px; }
+  .md { text-align: left; }
+  .mtl .dec { padding-left: 28px; }
+  .keydates li { grid-template-columns: 1fr; gap: 0; }
+}

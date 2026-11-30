@@ -73,6 +73,15 @@ layout: default
   <ol class="sources">{% for s in page.sources %}<li>{{ s | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ol>
   {%- endif %}
 
+  {%- if page.milestones and page.milestones.size > 0 %}
+  {%- assign ms = page.milestones | sort: "date" %}
+  <h2 class="section-h">Key dates</h2>
+  <ol class="keydates">
+    {%- for m in ms %}<li><time class="mono">{% include mdate.html d=m.date %}</time><span>{{ m.text }}{% if m.planned %} <span class="planned">Planned</span>{% endif %}</span></li>{% endfor %}
+  </ol>
+  <p class="keydates-more"><a href="{{ '/timeline/' | relative_url }}">See these on the full timeline →</a></p>
+  {%- endif %}
+
   {%- if page.tags and page.tags.size > 0 %}
   <h2 class="section-h">Tags</h2>
   <div class="tags">{% for t in page.tags %}<a class="tag" href="{{ '/' | relative_url }}?tag={{ t | downcase | url_encode }}">#{{ t | downcase }}</a>{% endfor %}</div>

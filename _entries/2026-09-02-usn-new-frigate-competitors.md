@@ -13,6 +13,9 @@ tags:
 pinned: false
 sources:
   - "USNI News, Japanese, South Korean, Turkish Warships Under Consideration for New U.S. Frigate Competition (1 Sep 2026)"
+milestones:
+  - date: "2026-09-01"
+    text: "Upgraded Mogami, Chungnam and Istanbul classes reported under consideration for the new US frigate competition"
 ---
 So here are my thoughts ...
 

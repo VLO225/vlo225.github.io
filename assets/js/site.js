@@ -106,3 +106,21 @@ document.querySelectorAll(".embed").forEach((fig) => {
     btn.replaceWith(f); f.focus();
   });
 });
+
+// ── Timeline filter ──
+(() => {
+  const q = document.getElementById("tlq"), list = document.getElementById("mtl");
+  if (!q || !list) return;
+  const none = document.getElementById("tlnone");
+  q.addEventListener("input", () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0, dec = null, decHas = false;
+    const finish = () => { if (dec) dec.hidden = !decHas; };
+    [...list.children].forEach((li) => {
+      if (li.classList.contains("dec")) { finish(); dec = li; decHas = false; return; }
+      const ok = words.every((w) => li.dataset.search.includes(w));
+      li.hidden = !ok; if (ok) { shown++; decHas = true; }
+    });
+    finish(); none.hidden = shown > 0;
+  });
+})();
