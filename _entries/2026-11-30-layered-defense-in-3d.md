@@ -3,6 +3,8 @@ title: Layered Defense in 3D
 type: interactive
 date: 2026-11-30
 embed: /interactives/layered-defense/
+embed_size: 0.6 MB
+series: Layered Defense in 3D
 image: /media/interactives/layered-defense.jpg
 tags:
   - missile-defense
@@ -25,6 +27,8 @@ A rotatable 3D model of US missile defence engagement envelopes over a defended 
 
 **Ballistic:** arcs high, through SM-3 and THAAD coverage.
 **Glider:** cruises at 20–80 km, under both. GPI is meant to hit it there, cued by HBTSS satellites, before the dive.
+
+For terrain, 3D ship and launcher models, a timeline and kill-chain playback, see the [advanced version]({{ "/entries/2026-11-30-layered-defense-in-3d-advanced/" | relative_url }}).
 
 Toggle each interceptor on or off, switch to a full 360° view, or press **H** for a clean view.
 

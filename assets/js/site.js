@@ -100,6 +100,9 @@ document.querySelectorAll(".embed").forEach((fig) => {
     const f = document.createElement("iframe");
     f.src = fig.dataset.src; f.title = btn.getAttribute("aria-label") || "Interactive";
     f.setAttribute("allow", "fullscreen"); f.setAttribute("loading", "eager");
+    f.addEventListener("load", () => {
+      try { f.contentDocument.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; }); } catch (e) {}
+    });
     btn.replaceWith(f); f.focus();
   });
 });
