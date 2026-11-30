@@ -4,7 +4,13 @@ layout: default
 {%- capture cat -%}{% include catno.html e=page %}{%- endcapture -%}
 {%- assign label = "Thread" -%}{%- if page.type == "chart" -%}{%- assign label = "Chart" -%}{%- elsif page.type == "historical" -%}{%- assign label = "Historical" -%}{%- elsif page.type == "interactive" -%}{%- assign label = "Interactive" -%}{%- endif -%}
 {%- assign postlist = content | split: "<hr />" -%}{%- assign posts = postlist.size -%}
-<article class="entry wrap k-{{ page.type }}">
+{%- if page.series -%}
+  {%- assign ser = site.entries | where: "series", page.series | sort: "date" -%}
+  {%- for s in ser %}{% if s.url == page.url %}{% assign part = forloop.index %}{% endif %}{% endfor -%}
+  {%- assign prevpart = part | minus: 2 -%}{%- assign nextpart = part -%}
+{%- endif -%}
+<article class="entry wrap k-{{ page.type }}{% if page.series %} has-series{% endif %}">
+  <div class="entry-main">
   <a class="back" href="{{ '/' | relative_url }}">← Back to the archive</a>
 
   <div class="meta"><span class="kind {{ page.type }}">{{ cat }} · {{ label }}</span>{% if page.pinned %}<span class="pin">Pinned</span>{% endif %}</div>
@@ -16,9 +22,7 @@ layout: default
     {%- if page.type == "historical" and page.era or page.year %}<div><dt>Era / year</dt><dd>{{ page.era | default: page.year }}</dd></div>{% endif %}
     {%- if page.type == "thread" and posts > 1 %}<div><dt>Length</dt><dd>{{ posts }} posts</dd></div>{% endif %}
     {%- if page.series %}
-      {%- assign ser = site.entries | where: "series", page.series | sort: "date" -%}
-      {%- for s in ser %}{% if s.url == page.url %}{% assign part = forloop.index %}{% endif %}{% endfor -%}
-      <div><dt>Series</dt><dd>{{ page.series }} · part {{ part }} of {{ ser.size }}</dd></div>
+      <div><dt>Series</dt><dd><a href="#series-rail">{{ page.series }}</a> · part {{ part }} of {{ ser.size }}</dd></div>
     {%- endif %}
     <div data-views="page" hidden><dt>Views</dt><dd class="mono">—</dd></div>
   </dl>
@@ -88,10 +92,11 @@ layout: default
   {%- endif %}
 
   {%- if page.series %}
-  <h2 class="section-h">In this series</h2>
-  <ol class="series-list">
-    {%- for s in ser %}<li>{% if s.url == page.url %}<strong>{{ s.title }}</strong> <span class="mono">(this entry)</span>{% else %}<a href="{{ s.url | relative_url }}">{{ s.title }}</a>{% endif %}</li>{% endfor %}
-  </ol>
+  <h2 class="section-h">Continue {{ page.series }}</h2>
+  <nav class="series-next" aria-label="{{ page.series }}: previous and next">
+    {%- if part > 1 %}{% assign sp = ser[prevpart] %}<a href="{{ sp.url | relative_url }}"><span class="mono">← Part {{ part | minus: 1 }}</span><b>{{ sp.title }}</b></a>{% else %}<span class="sn-end mono">Start of the series</span>{% endif -%}
+    {%- if part < ser.size %}{% assign sn = ser[nextpart] %}<a class="nx" href="{{ sn.url | relative_url }}"><span class="mono">Part {{ part | plus: 1 }} →</span><b>{{ sn.title }}</b></a>{% else %}<span class="sn-end nx mono">End of the series</span>{% endif -%}
+  </nav>
   {%- endif %}
 
   {%- assign related = "" | split: "" -%}
@@ -111,4 +116,34 @@ layout: default
     {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>← Older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif -%}
     {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Newer →</span>{{ page.next.title }}</a>{% endif -%}
   </nav>
+  </div>
+
+  {%- if page.series %}
+  <aside class="series-rail" aria-label="{{ page.series }} series">
+    <details class="sr" id="series-rail" open>
+      <summary>
+        <span class="sr-eyebrow mono">Series · part {{ part }} of {{ ser.size }}</span>
+        <b class="sr-name">{{ page.series }}</b>
+      </summary>
+      <ol class="sr-stops">
+        {%- for s in ser %}
+        {%- capture scat -%}{% include catno.html e=s %}{%- endcapture -%}
+        <li class="{% if s.url == page.url %}here{% elsif forloop.index < part %}done{% endif %}">
+          <a href="{{ s.url | relative_url }}"{% if s.url == page.url %} aria-current="page"{% endif %}>
+            <span class="sr-dot" aria-hidden="true"></span>
+            <span class="sr-n mono">Part {{ forloop.index }} · {{ s.date | date: "%b %Y" }} · {{ scat }}</span>
+            <span class="sr-t">{{ s.title }}</span>
+            {%- if s.url == page.url %}<span class="sr-here mono">You are here</span>{% endif %}
+          </a>
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- if part < ser.size %}{% assign sn = ser[nextpart] %}
+      <a class="sr-next" href="{{ sn.url | relative_url }}">Next stop: {{ sn.title }} →</a>
+      {%- else %}
+      <p class="sr-end mono">You've reached the end of the series.</p>
+      {%- endif %}
+    </details>
+  </aside>
+  {%- endif %}
 </article>

@@ -140,3 +140,9 @@ document.querySelectorAll(".embed").forEach((fig) => {
   const firstPast = tabs.find((t) => !t.classList.contains("future"));
   show(fromHash || firstPast || tabs[0]);
 })();
+
+// ── Series route: open beside the thread on wide screens, folded on phones ──
+(() => {
+  const sr = document.getElementById("series-rail");
+  if (sr && window.matchMedia("(max-width: 1000px)").matches) sr.open = false;
+})();
