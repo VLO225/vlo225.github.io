@@ -243,3 +243,5 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 640px) { .ystep { width: 32px; height: 32px; font-size: 19px; } }
 .planned { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--t-ix); border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; vertical-align: 2px; white-space: nowrap; }
 .yrail { padding-inline: 30px; }
+.site-foot a { color: var(--muted); }
+.site-foot a:hover { color: var(--accent); }
