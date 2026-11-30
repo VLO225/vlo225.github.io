@@ -3,6 +3,7 @@ title: Naval Tactical Data System (NTDS) Concept Development
 type: thread
 date: 2024-08-08
 link: https://x.com/VLO225/status/1821606594150605218
+series: Road to Aegis
 image: /media/ntds/ntds-03.jpg
 tags:
   - usn

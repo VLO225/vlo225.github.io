@@ -3,6 +3,7 @@ title: Cooperative Engagement Capability (CEC)
 type: thread
 date: 2024-12-14
 link: https://x.com/VLO225/status/1867975413852709088
+series: Road to Aegis
 image: /media/cec/cec-02.jpg
 tags:
   - usn

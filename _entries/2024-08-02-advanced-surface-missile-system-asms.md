@@ -3,6 +3,7 @@ title: Advanced Surface Missile System (ASMS)
 type: thread
 date: 2024-08-02
 link: https://x.com/VLO225/status/1819367391438033230
+series: Road to Aegis
 image: /media/asms/asms-09.jpg
 tags:
   - usn
