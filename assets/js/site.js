@@ -63,13 +63,28 @@
     setTimeout(() => { b.textContent = label; }, 1600);
   }));
 
-  // ── Lightbox for charts and photos ──
+  // ── Lightbox: click any image, step through all of them with ← → ──
   const lb = document.getElementById("lightbox");
   if (lb && lb.showModal) {
     const img = lb.querySelector("img"), dl = document.getElementById("lightbox-dl");
-    const open = (src, alt) => { img.src = src; img.alt = alt || ""; dl.href = src; lb.showModal(); };
-    document.querySelectorAll(".zoom").forEach(z => z.addEventListener("click", () => open(z.dataset.full, z.querySelector("img").alt)));
-    document.querySelectorAll(".body img").forEach(i => i.addEventListener("click", () => open(i.currentSrc || i.src, i.alt)));
+    const prev = document.getElementById("lb-prev"), next = document.getElementById("lb-next"), count = document.getElementById("lb-count");
+    let list = [], at = 0;
+    const collect = () => [...document.querySelectorAll(".figs .zoom, .entry .body img, .embed-launch img")]
+      .filter((el) => !el.closest(".embed-launch"))
+      .map((el) => ({ src: el.dataset.full || el.currentSrc || el.src, alt: (el.querySelector && el.querySelector("img") ? el.querySelector("img").alt : el.alt) || "" }));
+    const show = (i) => {
+      at = Math.max(0, Math.min(list.length - 1, i));
+      img.src = list[at].src; img.alt = list[at].alt; dl.href = list[at].src;
+      count.textContent = list.length > 1 ? (at + 1) + " / " + list.length : "";
+      prev.disabled = at === 0; next.disabled = at === list.length - 1;
+      prev.hidden = next.hidden = list.length < 2;
+    };
+    const open = (src) => { list = collect(); const i = list.findIndex((x) => x.src === src); show(i < 0 ? 0 : i); if (!lb.open) lb.showModal(); };
+    document.querySelectorAll(".zoom").forEach((z) => z.addEventListener("click", () => open(z.dataset.full)));
+    document.addEventListener("click", (e) => { const t = e.target; if (t.tagName === "IMG" && t.closest(".entry .body")) open(t.currentSrc || t.src); });
+    prev.addEventListener("click", () => show(at - 1));
+    next.addEventListener("click", () => show(at + 1));
+    lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); } if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); } });
     lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
   }
 })();
@@ -145,4 +160,53 @@ document.querySelectorAll(".embed").forEach((fig) => {
 (() => {
   const sr = document.getElementById("series-rail");
   if (sr && window.matchMedia("(max-width: 1000px)").matches) sr.open = false;
+})();
+
+// ── Theme toggle (follows the system until the reader picks) ──
+(() => {
+  const btn = document.getElementById("theme-toggle"); if (!btn) return;
+  const root = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
+  const current = () => root.getAttribute("data-theme") || (mq.matches ? "dark" : "light");
+  const paint = () => { const d = current() === "dark"; btn.textContent = d ? "☀" : "☾"; btn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); };
+  btn.addEventListener("click", () => {
+    const n = current() === "dark" ? "light" : "dark"; root.setAttribute("data-theme", n);
+    try { localStorage.setItem("theme", n); } catch (e) {}
+    paint();
+  });
+  mq.addEventListener && mq.addEventListener("change", paint); paint();
+})();
+
+// ── Images: soften in dark mode; put runs of tweet images side by side ──
+(() => {
+  document.querySelectorAll(".entry .body img, .figs img, .card .thumb, .yopen img, .tl-item img").forEach((i) => i.classList.add("dimmable"));
+  const onlyImg = (el) => el && el.tagName === "P" && el.children.length === 1 && el.children[0].tagName === "IMG" && el.textContent.trim() === "";
+  document.querySelectorAll(".post-txt, .entry .body:not(.thread)").forEach((box) => {
+    const kids = [...box.children]; let run = [];
+    const flush = () => {
+      if (run.length > 1) {
+        const g = document.createElement("div");
+        g.className = "imggrid n" + run.length + (run.length % 2 ? " odd" : "");
+        run[0].before(g); run.forEach((p) => { g.appendChild(p.firstElementChild); p.remove(); });
+      }
+      run = [];
+    };
+    kids.forEach((k) => { if (onlyImg(k)) run.push(k); else flush(); });
+    flush();
+  });
+})();
+
+// ── Reading progress + back to top (entry pages) ──
+(() => {
+  const bar = document.getElementById("readbar"), top = document.getElementById("totop");
+  if (!bar && !top) return;
+  let ticking = false;
+  const update = () => {
+    const h = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+    if (bar) bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, y / h) : 0) + ")";
+    if (top) top.classList.toggle("show", y > 1400);
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update); update();
+  if (top) top.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 })();

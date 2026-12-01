@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <meta name="theme-color" content="#F6F8F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1513" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
   {% seo %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +26,10 @@
         <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         {%- if site.x_handle %}<a class="xlink" href="https://x.com/{{ site.x_handle }}" rel="me noopener" target="_blank">@{{ site.x_handle }}</a>{% endif %}
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
       </nav>
     </div>
+    {%- if page.collection == "entries" %}<div class="readbar" aria-hidden="true"><span id="readbar"></span></div>{% endif %}
   </header>
 
   <main>
@@ -35,8 +43,19 @@
     </div>
   </footer>
 
+  {%- if page.collection == "entries" %}
+  <button class="totop" id="totop" type="button">↑ Top</button>
+  {%- endif %}
+
   <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
-    <form method="dialog"><button class="btn" type="submit">Close ✕</button></form>
+    <div class="lb-bar">
+      <div class="lb-nav">
+        <button class="btn" id="lb-prev" type="button" aria-label="Previous image">←</button>
+        <span class="lb-count" id="lb-count"></span>
+        <button class="btn" id="lb-next" type="button" aria-label="Next image">→</button>
+      </div>
+      <form method="dialog"><button class="btn" type="submit">Close ✕</button></form>
+    </div>
     <img alt="">
     <a class="btn" id="lightbox-dl" download>Download original</a>
   </dialog>
