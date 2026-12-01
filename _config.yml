@@ -22,6 +22,9 @@ twitter:
   username: VLO225
   card: summary_large_image
 
+# Publish entries even if their date is "ahead" in UTC (posting from India is 5.5 h ahead)
+future: true
+
 collections:
   entries:
     output: true
