@@ -25,9 +25,30 @@ Many entries include images, charts or excerpts from other sources, such as gove
 
 ## Third-party assets
 
-- **3D models:** [DDG-51](https://skfb.ly/o7TNV) by Yi Tsung Lee and [THAAD](https://skfb.ly/py8Ft) by Chenzoss, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (converted and reduced).
-- **Coastlines:** [Natural Earth](https://www.naturalearthdata.com/) (public domain).
-- **Fonts:** Barlow, Barlow Condensed and IBM Plex, under the SIL Open Font License.
+3D models in the interactives come from Sketchfab and were converted and reduced for the web. Each interactive also lists its credits in its own footer and on its entry page.
+
+**[Layered Defense in 3D (Advanced)]({{ '/entries/2026-11-30-layered-defense-in-3d-advanced/' | relative_url }})**
+
+- [DDG-51](https://skfb.ly/o7TNV) by Yi Tsung Lee, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [THAAD](https://skfb.ly/py8Ft) by Chenzoss, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Coastlines from [Natural Earth](https://www.naturalearthdata.com/), public domain
+
+**[Stealth vs a Layered Air Defence]({{ '/entries/2026-11-30-stealth-vs-layered-air-defence/' | relative_url }})**
+
+- [F-35A](https://skfb.ly/oyrLA) by shangus930, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [F-15E](https://skfb.ly/oOEoZ) by bohmerang, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- [EA-18G](https://skfb.ly/p97J9) by Rhine_Lab_Muelsyse, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [KC-135R](https://skfb.ly/pyuR8) by Muhamad Mirza Arrafi, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [E-3](https://skfb.ly/puFLq) by Spark_Customs, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Su-27M](https://skfb.ly/pLTJR) and [S-400](https://skfb.ly/pvsZH) by 42manako, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+- Tor-M2 from Sketchfab, listed as free to use without attribution
+- Weapons modelled from public photos
+
+**Software and fonts**
+
+- 3D rendering: [three.js](https://threejs.org/), MIT License
+- Fonts: Barlow, Barlow Condensed and IBM Plex, under the SIL Open Font License
+- Site built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages
 
 ## Corrections
 

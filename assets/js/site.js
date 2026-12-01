@@ -23,7 +23,9 @@
 
     function apply() {
       document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.type === st.type)));
-      document.querySelectorAll(".tagline .tag").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.tag === st.tag)));
+      document.querySelectorAll(".tagline .tag[data-tag]").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.tag === st.tag)));
+      const hiddenActive = document.querySelector(".tagline .tag.more[aria-pressed='true']");
+      if (hiddenActive) document.getElementById("tagline").classList.add("open");
       const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
       let shown = 0;
       cards.forEach(c => {
@@ -48,7 +50,14 @@
     }
 
     document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { st.type = c.dataset.type; apply(); }));
-    document.querySelectorAll(".tagline .tag").forEach(t => t.addEventListener("click", () => { st.tag = st.tag === t.dataset.tag ? "" : t.dataset.tag; apply(); }));
+    document.querySelectorAll(".tagline .tag[data-tag]").forEach(t => t.addEventListener("click", () => { st.tag = st.tag === t.dataset.tag ? "" : t.dataset.tag; apply(); }));
+    const more = document.getElementById("tag-more");
+    if (more) more.addEventListener("click", () => {
+      const line = document.getElementById("tagline"), open = line.classList.toggle("open");
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? "− fewer tags" : more.dataset.label;
+    });
+    if (more) more.dataset.label = more.textContent;
     let timer; q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { st.q = q.value; apply(); }, 120); });
     sort.addEventListener("change", () => { st.sort = sort.value; apply(); });
     document.addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } });

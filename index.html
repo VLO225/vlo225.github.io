@@ -44,10 +44,19 @@ title: Archive
   </div>
   {%- assign tagstr = "" -%}
   {%- for e in site.entries %}{% for t in e.tags %}{% assign tl = t | downcase %}{% assign tagstr = tagstr | append: tl | append: "|" %}{% endfor %}{% endfor -%}
-  {%- assign tags = tagstr | split: "|" | uniq | sort -%}
+  {%- assign alltags = tagstr | split: "|" -%}
+  {%- assign tags = alltags | uniq | sort -%}
+  {%- assign ranked = "" | split: "" -%}
+  {%- for t in tags -%}
+    {%- assign n = 0 -%}{%- for x in alltags -%}{%- if x == t -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- assign key = 1000 | minus: n | prepend: "0000" | slice: -4, 4 | append: "~" | append: t -%}
+    {%- assign ranked = ranked | push: key -%}
+  {%- endfor -%}
+  {%- assign ranked = ranked | sort -%}
   {%- if tags.size > 0 %}
-  <div class="wrap tagline" aria-label="Filter by tag">
-    {%- for t in tags %}<button class="tag" type="button" data-tag="{{ t | escape }}" aria-pressed="false">#{{ t }}</button>{% endfor %}
+  <div class="wrap tagline" id="tagline" aria-label="Filter by tag">
+    {%- for k in ranked %}{% assign kp = k | split: "~" %}{% assign t = kp[1] %}{% assign n = 1000 | minus: kp[0] %}<button class="tag{% if forloop.index > 10 %} more{% endif %}" type="button" data-tag="{{ t | escape }}" aria-pressed="false">#{{ t }} <span class="tagn">{{ n }}</span></button>{% endfor %}
+    {%- if tags.size > 10 %}<button class="tag tag-more" id="tag-more" type="button" aria-expanded="false">+ {{ tags.size | minus: 10 }} more tags</button>{% endif %}
   </div>
   {%- endif %}
 </section>
