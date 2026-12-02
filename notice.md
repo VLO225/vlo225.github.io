@@ -38,13 +38,13 @@ Many entries include images, charts or excerpts from other sources, such as gove
 **[Stealth vs a Layered Air Defence]({{ '/entries/2026-11-30-stealth-vs-layered-air-defence/' | relative_url }})**
 
 - [F-35A](https://skfb.ly/oyrLA) by shangus930, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- [F-15E](https://skfb.ly/oOEoZ) by bohmerang, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- [F-15](https://skfb.ly/YTz6) by manilov.ap, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [EA-18G](https://skfb.ly/p97J9) by Rhine_Lab_Muelsyse, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- [KC-135R](https://skfb.ly/pyuR8) by Muhamad Mirza Arrafi, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [E-3](https://skfb.ly/puFLq) by Spark_Customs, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- [Su-27M](https://skfb.ly/pLTJR) and [S-400](https://skfb.ly/pvsZH) by 42manako, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
-- Tor-M2 from Sketchfab, listed as free to use without attribution
+- [Su-27](https://skfb.ly/p7FAt) by andertan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- KC-135R, S-400 launcher and Tor-M2: built by @{{ site.x_handle }}
 - Weapons modelled from public photos
+- Terrain: Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA
 
 **Software and fonts**
 
