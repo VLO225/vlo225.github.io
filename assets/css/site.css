@@ -365,3 +365,4 @@ button, input, select { font: inherit; color: inherit; }
 .topbar nav { margin-left: auto; }
 .theme-toggle { margin-left: 14px; }
 @media (max-width: 640px) { .topbar nav { margin-left: 0; } .theme-toggle { margin-left: 0; } }
+@media (max-width: 1000px) { .entry.has-series { align-items: stretch; } .entry-main { width: 100%; } }
