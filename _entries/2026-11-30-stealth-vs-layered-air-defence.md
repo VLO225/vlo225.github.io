@@ -4,7 +4,7 @@ type: interactive
 date: 2026-11-30 00:02:00
 embed: /interactives/stealth-vs-air-defence/
 embed_size: 5.7 MB
-image: /media/interactives/stealth-vs-air-defence.jpg
+image: /media/interactives/stealth-vs-air-defence-v2.jpg
 tags:
   - stealth
   - air-defense
