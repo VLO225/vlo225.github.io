@@ -2,6 +2,7 @@
 title: "Middle East Crude Exports Since the Iran War Began (Feb 28 – Sep 28, 2026)"
 type: chart
 date: 2026-09-28
+link: https://x.com/VLO225/status/2104420146735714613
 image: /media/me-crude-exports-sep-2026.jpg
 series: "Iran War Crude"
 tags:
