@@ -17,6 +17,7 @@
     <h3>{{ e.title }}</h3>
     <p>{{ e.excerpt_text | default: e.content | strip_html | normalize_whitespace | truncate: 200 }}</p>
     <div class="foot">
+      {%- if e.status == "proposal" %}<span class="proposal-tag">Unbuilt proposal</span>{% endif -%}
       {%- if e.pinned %}<span class="pin">Pinned</span>{% endif -%}
       {%- if e.embed %}<span class="ixbadge">Interactive · 3D</span>{% endif -%}
       {%- if e.series %}<span class="series">Series · {{ e.series }}</span>{% endif -%}

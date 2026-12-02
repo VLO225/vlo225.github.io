@@ -13,13 +13,14 @@ layout: default
   <div class="entry-main">
   <a class="back" href="{{ '/' | relative_url }}">← Back to the archive</a>
 
-  <div class="meta"><span class="kind {{ page.type }}">{{ cat }} · {{ label }}</span>{% if page.pinned %}<span class="pin">Pinned</span>{% endif %}</div>
+  <div class="meta"><span class="kind {{ page.type }}">{{ cat }} · {{ label }}</span>{% if page.status == "proposal" %}<span class="proposal-tag">Unbuilt proposal</span>{% endif %}{% if page.pinned %}<span class="pin">Pinned</span>{% endif %}</div>
   <h1>{{ page.title }}</h1>
 
   <dl class="facts">
     <div><dt>File no.</dt><dd class="mono">{{ cat }}</dd></div>
     <div><dt>{% if page.type == "historical" %}Filed{% else %}Posted{% endif %}</dt><dd class="mono">{{ page.date | date: "%d %b %Y" | upcase }}</dd></div>
     {%- if page.type == "historical" and page.era or page.year %}<div><dt>Era / year</dt><dd>{{ page.era | default: page.year }}</dd></div>{% endif %}
+    {%- if page.status == "proposal" %}<div><dt>Status</dt><dd>Proposal, never built</dd></div>{% endif %}
     {%- if page.type == "thread" and posts > 1 %}<div><dt>Length</dt><dd>{{ posts }} posts</dd></div>{% endif %}
     {%- if page.series %}
       <div><dt>Series</dt><dd><a href="#series-rail">{{ page.series }}</a> · part {{ part }} of {{ ser.size }}</dd></div>

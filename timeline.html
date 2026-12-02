@@ -15,7 +15,7 @@ permalink: /timeline/
     {%- assign rows = rows | push: row -%}
   {%- endfor -%}
   {%- if e.type == "historical" and e.year -%}
-    {%- capture row -%}{{ e.year }} ~~ {{ e.title | strip }} ~~ {{ e.url }} ~~ 0{%- endcapture -%}
+    {%- capture row -%}{{ e.year }} ~~ {{ e.title | strip }}{% if e.status == "proposal" %}{% unless e.title contains "roposal" %} (unbuilt proposal){% endunless %}{% endif %} ~~ {{ e.url }} ~~ 0{%- endcapture -%}
     {%- assign rows = rows | push: row -%}
   {%- endif -%}
 {%- endfor -%}
