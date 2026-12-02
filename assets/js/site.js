@@ -219,3 +219,20 @@ document.querySelectorAll(".embed").forEach((fig) => {
   addEventListener("resize", update); update();
   if (top) top.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 })();
+
+// ── Contact email: assembled only when a reader asks for it ──
+document.querySelectorAll(".email-reveal").forEach((box) => {
+  const btn = box.querySelector(".email-btn"); if (!btn) return;
+  btn.addEventListener("click", () => {
+    const [domain, user] = box.dataset.e.split("").reverse().join("").split("|");
+    const addr = user + "@" + domain;
+    const a = document.createElement("a"); a.className = "email-addr"; a.href = "mailto:" + addr; a.textContent = addr;
+    const copy = document.createElement("button"); copy.className = "btn"; copy.type = "button"; copy.textContent = "Copy";
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(addr); copy.textContent = "Copied"; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(a); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = "Selected"; }
+      setTimeout(() => { copy.textContent = "Copy"; }, 1600);
+    });
+    box.replaceChildren(a, copy); a.focus();
+  });
+});

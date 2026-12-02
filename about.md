@@ -17,11 +17,20 @@ Every entry gets a file number by type:
 - **TH**: threads, kept post by post with a link back to the original on X
 - **CH**: charts, with notes on the data and where it came from
 - **HX**: historical finds such as documents, photographs and archival material, placed on the [timeline]({{ '/timeline/' | relative_url }})
+- **IX**: interactives, explorable 3D models you can rotate and play through
 
 You can search everything, filter by type or tag, and follow new entries through the [RSS feed]({{ '/feed.xml' | relative_url }}).
 
 ## Sources and corrections
 
-I cite sources on every entry where I can. If you spot an error or have a better source, reply on X or message [@VLO225](https://x.com/VLO225). Corrections are welcome.
+I cite sources on every entry where I can. If you spot an error or have a better source, email me or message [@VLO225](https://x.com/VLO225) on X. Corrections are welcome.
+
+## Contact {#contact}
+
+For questions, corrections, sources or anything else, email is the most reliable way to reach me, since I don't always see replies on X.
+
+{% include email.html %}
+
+You can also find me on X at [@VLO225](https://x.com/VLO225).
 
 </div>

@@ -1,0 +1,3 @@
+{%- comment -%} Spam-resistant email: the address is stored reversed and assembled in the browser on click. {%- endcomment -%}
+{%- capture _e -%}{{ site.contact_domain }}|{{ site.contact_user }}{%- endcapture -%}
+<span class="email-reveal" data-e="{{ _e | split: '' | reverse | join: '' }}"><button class="btn email-btn" type="button">✉ Show email</button></span>

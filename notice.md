@@ -21,7 +21,9 @@ Nothing here is professional, legal, financial or investment advice.
 
 Many entries include images, charts or excerpts from other sources, such as government releases, companies, news outlets and research organisations. They remain the property of their respective owners and are included for commentary, criticism, research and education. Sources are credited where known.
 
-**If you own something shown here** and would like it credited differently or removed, message [@{{ site.x_handle }}](https://x.com/{{ site.x_handle }}) on X with a link to the page. It will be corrected or taken down promptly.
+**If you own something shown here** and would like it credited differently or removed, email or message [@{{ site.x_handle }}](https://x.com/{{ site.x_handle }}) on X with a link to the page. It will be corrected or taken down promptly.
+
+{% include email.html %}
 
 ## Third-party assets
 
@@ -52,7 +54,7 @@ Many entries include images, charts or excerpts from other sources, such as gove
 
 ## Corrections
 
-Spotted an error, or have a better source? Reply on X or send a message to [@{{ site.x_handle }}](https://x.com/{{ site.x_handle }}). Corrections are welcome.
+Spotted an error, or have a better source? Email (see [Contact]({{ '/about/#contact' | relative_url }})) or message [@{{ site.x_handle }}](https://x.com/{{ site.x_handle }}) on X. Corrections are welcome.
 
 ## Privacy
 

@@ -347,3 +347,7 @@ button, input, select { font: inherit; color: inherit; }
   .theme-toggle { order: 2; }
   .topbar nav { order: 3; width: 100%; }
 }
+
+/* contact email reveal */
+.email-reveal { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 12px; }
+.email-reveal a.email-addr { font-family: var(--mono); font-size: 15px; font-weight: 500; }
