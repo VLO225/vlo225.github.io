@@ -2,7 +2,8 @@
 title: "V-22 Osprey What-Ifs: AEW, Attack, ASW, Tanker and More"
 type: historical
 status: proposal
-date: 2026-12-05
+date: 2023-12-19
+link: https://x.com/VLO225/status/1736993436853539057
 image: /media/v22-variants/aew-render.jpg
 gallery:
   - /media/v22-variants/aew-concept.jpg
