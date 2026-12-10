@@ -84,6 +84,7 @@
 - { term: KEPD, full: Kinetic Energy Penetrator and Destroyer, def: "The warhead and missile family behind the Taurus KEPD 350 cruise missile." }
 - { term: TLAM, full: Tomahawk Land Attack Missile }
 - { term: ALCM, full: Air-launched cruise missile }
+- { term: SRAM, full: Short-Range Attack Missile, def: "AGM-69 nuclear missile carried by US bombers from 1972 to 1993." }
 - { term: GLCM, full: Ground-launched cruise missile }
 - { term: MRSAM, full: Medium-Range Surface-to-Air Missile, def: "Indian-Israeli Barak-8 derived air-defence system, about 70 km range." }
 - { term: QRSAM, full: Quick Reaction Surface-to-Air Missile, def: "Indian short-range mobile air-defence system, now called Anant Shastra." }
@@ -122,3 +123,7 @@
 - { term: NATO, full: North Atlantic Treaty Organization }
 - { term: APL, full: Johns Hopkins Applied Physics Laboratory, def: "Navy research lab central to Typhon, Aegis and CEC." }
 - { term: USNI, full: United States Naval Institute }
+- { term: TFX, full: Tactical Fighter Experimental, def: "McNamara's 1961 joint Air Force–Navy fighter program that produced the F-111." }
+- { term: SAC, full: Strategic Air Command, def: "USAF command for nuclear bombers and ICBMs until 1992." }
+- { term: AWG-9, full: Hughes AN/AWG-9 radar and fire-control system, def: "Long-range system built to guide the AIM-54 Phoenix; flew on the F-111B and F-14." }
+- { term: EMP, full: Electromagnetic pulse, def: "Surge from a nuclear burst that can damage unprotected electronics." }

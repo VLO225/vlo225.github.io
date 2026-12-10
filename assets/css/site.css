@@ -431,3 +431,9 @@ abbr.gl:hover, abbr.gl:focus { text-decoration-color: var(--accent); outline: no
 .gitem dd { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
 .gitem dd.gfind { font-size: 12px; }
 .gitem dd.gfind a { text-decoration: none; }
+
+/* plain markdown tables inside entry bodies */
+.body > table { border-collapse: collapse; font-size: 15px; margin: 6px 0 18px; display: block; overflow-x: auto; max-width: 100%; }
+.body > table th, .body > table td { border-bottom: 1px solid var(--line); padding: 7px 16px 7px 0; text-align: left; vertical-align: top; white-space: nowrap; }
+.body > table th { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.body > table td:first-child { color: var(--muted); }
