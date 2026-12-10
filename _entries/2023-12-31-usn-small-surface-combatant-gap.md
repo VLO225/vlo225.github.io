@@ -7,9 +7,7 @@ image: /media/ssc-thread/ssc-06.jpg
 tags:
   - usn
   - frigates
-  - lcs
   - shipbuilding
-  - mcm
   - what-if
 pinned: false
 ---

@@ -27,7 +27,7 @@ title: Archive
 
 <section class="tools">
   <div class="wrap">
-    <input class="search" id="q" type="search" placeholder="Search titles, text, tags, sources…" aria-label="Search the archive">
+    <input class="search" id="q" type="search" placeholder="Search every word in the archive…  ( / )" aria-label="Search the archive">
     <div class="chips" role="group" aria-label="Filter by type">
       <button class="chip" type="button" data-type="all" aria-pressed="true">All</button>
       <button class="chip" type="button" data-type="thread" aria-pressed="false">Threads</button>
@@ -61,8 +61,47 @@ title: Archive
   {%- endif %}
 </section>
 
-<section class="wrap">
-  <p class="status mono" id="status" role="status"></p>
+{%- assign pinned = all | where: "pinned", true -%}
+{%- assign serieslist = site.entries | where_exp: "e", "e.series" | group_by: "series" -%}
+<div id="home-extra">
+  {%- if pinned.size > 0 %}
+  <section class="wrap shelf" aria-labelledby="h-feat">
+    <div class="shelf-h"><h2 id="h-feat">Featured</h2></div>
+    <div class="grid featgrid">
+      {%- for e in pinned limit: 3 %}{% include card.html e=e %}{% endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if site.data.topics %}
+  <section class="wrap shelf" aria-labelledby="h-topics">
+    <div class="shelf-h"><h2 id="h-topics">Topics</h2><a class="mono" href="{{ '/topics/' | relative_url }}">All topics →</a></div>
+    {% include topic-tiles.html %}
+  </section>
+  {%- endif %}
+
+  {%- if serieslist.size > 0 %}
+  <section class="wrap shelf" aria-labelledby="h-series">
+    <div class="shelf-h"><h2 id="h-series">Series</h2><span class="mono">read in order</span></div>
+    <div class="serieslist">
+      {%- assign sgroups = serieslist | sort: "size" | reverse -%}
+      {%- for g in sgroups %}
+      {%- assign parts = g.items | sort: "date" -%}
+      <div class="sbox">
+        <div class="sbox-h"><b>{{ g.name }}</b><span class="mono">{{ parts.size }} parts</span></div>
+        <ol>
+          {%- for p in parts %}<li><a href="{{ p.url | relative_url }}"><span class="kind {{ p.type }} mono">{% include catno.html e=p %}</span> {{ p.title }}</a></li>{% endfor %}
+        </ol>
+        <a class="sbox-go" href="{{ parts.first.url | relative_url }}">Start with part 1 →</a>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</div>
+
+<section class="wrap" id="archive">
+  <div class="shelf-h"><h2 id="h-all">All entries</h2><span class="mono" id="status" role="status"></span></div>
   {%- if site.entries.size == 0 %}
   <div class="empty">
     <h2>Nothing on file yet</h2>
@@ -70,9 +109,9 @@ title: Archive
   </div>
   {%- else %}
   <div class="grid" id="grid">
-    {%- for e in all %}{% if e.pinned %}{% include card.html e=e %}{% endif %}{% endfor -%}
-    {%- for e in all %}{% unless e.pinned %}{% include card.html e=e %}{% endunless %}{% endfor %}
+    {%- for e in all %}{% include card.html e=e %}{% endfor %}
   </div>
   <div class="empty" id="nomatch" hidden><p>No entries match. Clear the search or pick another filter.</p></div>
+  <div class="morebar"><button class="btn" id="more" type="button" hidden>Show more</button></div>
   {%- endif %}
 </section>

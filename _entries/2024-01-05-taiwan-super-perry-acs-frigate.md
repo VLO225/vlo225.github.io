@@ -19,7 +19,6 @@ milestones:
 tags:
   - rocn
   - frigates
-  - oliver-hazard-perry
   - aegis
   - ship-design
   - what-if

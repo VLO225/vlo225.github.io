@@ -1,5 +1,5 @@
 (() => {
-  // ── Archive index: search, type chips, tags, sort ──
+  // ── Archive index: search (full text via Pagefind + typo tolerance), type chips, tags, sort, paging ──
   const grid = document.getElementById("grid");
   if (grid) {
     const cards = [...grid.querySelectorAll(".card")];
@@ -7,9 +7,62 @@
     const sort = document.getElementById("sort");
     const status = document.getElementById("status");
     const nomatch = document.getElementById("nomatch");
+    const moreBtn = document.getElementById("more");
+    const extra = document.getElementById("home-extra");
+    const PAGE = 12;
+    let limit = PAGE;
     const params = new URLSearchParams(location.search);
     const st = { type: params.get("type") || "all", tag: params.get("tag") || "", q: params.get("q") || "", sort: params.get("sort") || "new" };
     q.value = st.q; sort.value = st.sort;
+    if (params.get("focus") === "1") setTimeout(() => q.focus(), 0);
+
+    // Words found on the cards, for "did you mean" style typo matching
+    const vocab = new Set();
+    cards.forEach(c => (c.dataset.title + " " + c.dataset.tags.replace(/\|/g, " ") + " " + c.dataset.series).toLowerCase()
+      .split(/[^a-z0-9-]+/).forEach(w => { if (w.length > 2) vocab.add(w); }));
+    const near = (a, b) => {
+      if (Math.abs(a.length - b.length) > 2) return 99;
+      const d = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        let prev = d[0]; d[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+          const tmp = d[j];
+          d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+          prev = tmp;
+        }
+      }
+      return d[b.length];
+    };
+    const variants = (w) => {
+      const out = [w];
+      if (w.length < 4) return out;
+      const tol = w.length >= 7 ? 2 : 1;
+      const found = [];
+      vocab.forEach(v => { if (v !== w) { const d = near(w, v); if (d <= tol) found.push([d, v]); } });
+      found.sort((a, b) => a[0] - b[0]).forEach(f => out.push(f[1]));
+      return out;
+    };
+
+    // Pagefind full-text index (built by the publish workflow). Falls back quietly if absent.
+    let pf = null, pfTried = false, pfHits = null, pfFor = "";
+    const loadPf = async () => {
+      if (pfTried) return pf; pfTried = true;
+      try { pf = await import("/pagefind/pagefind.js"); await pf.options({ excerptLength: 22 }); } catch { pf = null; }
+      return pf;
+    };
+    async function fullText(text) {
+      const p = await loadPf(); if (!p) return;
+      // Swap obvious typos for the closest known word before asking the index
+      const fixed = text.split(/\s+/).map(w => { const v = variants(w); return v.length > 1 && !vocab.has(w) ? v[1] : w; }).join(" ");
+      const r = await p.debouncedSearch(fixed, {}, 150);
+      if (r === null || text !== st.q.trim().toLowerCase()) return;
+      const hits = new Map();
+      for (const res of r.results.slice(0, 60)) {
+        const d = await res.data();
+        hits.set(d.url.replace(/[?#].*$/, ""), d.excerpt);
+      }
+      pfHits = hits; pfFor = text; apply(true);
+    }
 
     function syncUrl() {
       const p = new URLSearchParams();
@@ -18,34 +71,64 @@
       if (st.q.trim()) p.set("q", st.q.trim());
       if (st.sort !== "new") p.set("sort", st.sort);
       const s = p.toString();
-      history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+      history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
     }
 
-    function apply() {
+    function apply(fromPf) {
       document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.type === st.type)));
       document.querySelectorAll(".tagline .tag[data-tag]").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.tag === st.tag)));
       const hiddenActive = document.querySelector(".tagline .tag.more[aria-pressed='true']");
       if (hiddenActive) document.getElementById("tagline").classList.add("open");
-      const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
-      let shown = 0;
+      const text = st.q.trim().toLowerCase();
+      const words = text.split(/\s+/).filter(Boolean).map(variants);
+      if (text && !fromPf && pfFor !== text) { pfHits = null; fullText(text); }
+      if (!text) pfHits = null;
+      const matched = [];
       cards.forEach(c => {
+        const href = c.getAttribute("href");
+        const fromIndex = pfHits && pfHits.has(href);
         const ok = (st.type === "all" || c.dataset.type === st.type)
           && (!st.tag || c.dataset.tags.includes("|" + st.tag + "|"))
-          && words.every(w => c.dataset.search.includes(w));
-        c.hidden = !ok; if (ok) shown++;
+          && (!words.length || fromIndex || words.every(vs => vs.some(w => c.dataset.search.includes(w))));
+        let hit = c.querySelector(".hit");
+        if (ok && fromIndex && pfHits.get(href)) {
+          if (!hit) { hit = document.createElement("p"); hit.className = "hit"; c.querySelector(".in h3").after(hit); }
+          hit.innerHTML = "…" + pfHits.get(href) + "…";
+        } else if (hit) hit.remove();
+        c.classList.toggle("searching", !!(ok && text));
+        if (ok) matched.push(c); else c.hidden = true;
       });
+      const rank = [...(pfHits ? pfHits.keys() : [])];
+      const score = (c) => {
+        if (!words.length) return 0;
+        const t = c.dataset.title.toLowerCase(), g = c.dataset.tags + " " + c.dataset.series.toLowerCase();
+        let n = 0;
+        words.forEach(vs => { if (vs.some(w => t.includes(w))) n += 6; if (vs.some(w => g.includes(w))) n += 3; });
+        const i = rank.indexOf(c.getAttribute("href"));
+        if (i >= 0) n += 3 * (1 - i / Math.max(rank.length, 1));
+        return n;
+      };
+      const sc = new Map(cards.map(c => [c, score(c)]));
       const sorted = [...cards].sort((a, b) => {
+        if (words.length && st.sort === "new") { const d = sc.get(b) - sc.get(a); if (d) return d; }
         if (st.sort === "title") return a.dataset.title.localeCompare(b.dataset.title);
         if (st.sort === "era") return (parseInt(a.dataset.year) || 1e9) - (parseInt(b.dataset.year) || 1e9);
-        const pin = (+b.dataset.pinned) - (+a.dataset.pinned);
-        if (pin) return pin;
         const d = a.dataset.date.localeCompare(b.dataset.date);
         return st.sort === "old" ? d : -d;
       });
       sorted.forEach(c => grid.appendChild(c));
-      nomatch.hidden = shown > 0;
-      const filtered = st.type !== "all" || st.tag || words.length;
-      status.textContent = filtered ? `${shown} of ${cards.length} entries${st.tag ? " tagged #" + st.tag : ""}` : "";
+      const filtered = !!(st.type !== "all" || st.tag || text);
+      // Paging: only when browsing everything
+      let shown = 0;
+      sorted.forEach(c => { if (matched.includes(c)) { shown++; c.hidden = !filtered && shown > limit; } });
+      if (moreBtn) {
+        const left = filtered ? 0 : matched.length - limit;
+        moreBtn.hidden = left <= 0;
+        moreBtn.textContent = `Show ${Math.min(left, PAGE)} more · ${left} left`;
+      }
+      if (extra) extra.hidden = filtered;
+      nomatch.hidden = matched.length > 0;
+      status.textContent = filtered ? `${matched.length} of ${cards.length}${st.tag ? " · #" + st.tag : ""}${text ? " · “" + st.q.trim() + "”" : ""}` : `${cards.length} on file`;
       syncUrl();
     }
 
@@ -58,11 +141,22 @@
       more.textContent = open ? "− fewer tags" : more.dataset.label;
     });
     if (more) more.dataset.label = more.textContent;
+    if (moreBtn) moreBtn.addEventListener("click", () => { limit += PAGE; apply(true); });
     let timer; q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { st.q = q.value; apply(); }, 120); });
+    q.addEventListener("focus", loadPf, { once: true });
     sort.addEventListener("change", () => { st.sort = sort.value; apply(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
     apply();
   }
+
+  // ── "/" focuses search on any page; Enter on other pages searches the archive ──
+  document.addEventListener("keydown", (e) => {
+    const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if (e.key !== "/" || typing || e.metaKey || e.ctrlKey) return;
+    const box = document.getElementById("q");
+    e.preventDefault();
+    if (box) { box.focus(); box.scrollIntoView({ block: "center" }); }
+    else location.href = "/?focus=1";
+  });
 
   // ── Copy link / citation ──
   document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {

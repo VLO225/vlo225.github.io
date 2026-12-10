@@ -8,7 +8,6 @@ tags:
   - frigates
   - usn
   - shipbuilding
-  - mogami
   - industrial-base
 pinned: false
 sources:

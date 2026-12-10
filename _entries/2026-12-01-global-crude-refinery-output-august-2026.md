@@ -8,8 +8,7 @@ year: 2026
 era: Modern
 series: "Iran War Crude"
 tags:
-  - crude
-  - refinery
+  - oil
   - energy
 pinned: false
 ---

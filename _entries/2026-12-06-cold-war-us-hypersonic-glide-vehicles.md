@@ -20,8 +20,7 @@ milestones:
     text: "Sandia's SWERVE manoeuvring glide vehicle completes its final successful flight test"
 tags:
   - hypersonics
-  - boost-glide
-  - reentry-vehicles
+  - ballistic-missiles
   - usaf
   - missiles
   - cold-war

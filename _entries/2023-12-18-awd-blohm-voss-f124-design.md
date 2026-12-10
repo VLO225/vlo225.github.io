@@ -17,7 +17,6 @@ tags:
   - frigates
   - ship-design
   - what-if
-  - f124
 pinned: false
 sources:
   - "[Navy decides on air warfare destroyers](https://ausairpower.net/SP/DT-AWD-Jun-04.pdf), Carlo Kopp, Defence Today, June 2004"

@@ -16,10 +16,6 @@ milestones:
     text: "National Research Council recommends GMD-E, a smaller two-stage interceptor built from KEI motors, to fix US homeland missile defence"
 tags:
   - missile-defense
-  - gmd
-  - mda
-  - interceptors
-  - icbm-defense
   - what-if
 pinned: false
 sources:

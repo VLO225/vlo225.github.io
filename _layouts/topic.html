@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{%- assign topic = page.topic -%}
+{%- include topic-entries.html topic=topic -%}
+<section class="mast topic-mast">
+  <div class="wrap">
+    <p class="eyebrow mono"><a href="{{ '/topics/' | relative_url }}">Topics</a> · {{ tents.size }} entr{% if tents.size == 1 %}y{% else %}ies{% endif %}</p>
+    <h1>{{ topic.title }}</h1>
+    <p class="lede">{{ topic.blurb }}</p>
+    <div class="tagline">{% for t in topic.tags %}<a class="tag" href="{{ '/' | relative_url }}?tag={{ t }}#archive">#{{ t }}</a>{% endfor %}</div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="grid topic-grid">
+    {%- for e in tents %}{% include card.html e=e %}{% endfor %}
+  </div>
+</section>

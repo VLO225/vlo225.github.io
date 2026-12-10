@@ -19,9 +19,7 @@ milestones:
 tags:
   - missiles
   - cruise-missiles
-  - taurus
   - germany
-  - anti-ship
   - what-if
 pinned: false
 sources:

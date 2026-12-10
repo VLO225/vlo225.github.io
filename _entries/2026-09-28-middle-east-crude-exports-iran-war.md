@@ -6,12 +6,9 @@ link: https://x.com/VLO225/status/2104420146735714613
 image: /media/me-crude-exports-sep-2026.jpg
 series: "Iran War Crude"
 tags:
-  - crude
+  - oil
   - energy
   - iran
-  - hormuz
-  - oil-exports
-  - shipping
 pinned: false
 sources:
   - TankerTrackers

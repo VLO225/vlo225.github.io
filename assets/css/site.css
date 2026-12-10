@@ -366,3 +366,49 @@ button, input, select { font: inherit; color: inherit; }
 .theme-toggle { margin-left: 14px; }
 @media (max-width: 640px) { .topbar nav { margin-left: 0; } .theme-toggle { margin-left: 0; } }
 @media (max-width: 1000px) { .entry.has-series { align-items: stretch; } .entry-main { width: 100%; } }
+
+/* ── Homepage shelves: featured, topics, series ── */
+.shelf { padding-top: 26px; }
+.shelf-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); margin: 0 0 14px; padding-bottom: 6px; }
+.shelf-h h2 { font-family: var(--display); font-weight: 700; font-size: 26px; text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+.shelf-h > span, .shelf-h > a { font-size: 12px; color: var(--muted); letter-spacing: .04em; text-decoration: none; }
+.shelf-h > a:hover { color: var(--accent); }
+#archive { padding-top: 30px; }
+#archive .shelf-h { margin-bottom: 16px; }
+.featgrid { grid-template-columns: 1.5fr 1fr 1fr; padding-bottom: 0; align-items: stretch; }
+.featgrid .card:first-child h3 { font-size: 32px; }
+@media (max-width: 900px) { .featgrid { grid-template-columns: 1fr 1fr; } .featgrid .card:first-child { grid-column: 1 / -1; } }
+@media (max-width: 600px) {
+  .featgrid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .featgrid .card { scroll-snap-align: start; } .featgrid .card:first-child { grid-column: auto; } .featgrid .card:first-child h3 { font-size: 25px; }
+}
+
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.topic { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 118px; padding: 12px 14px; border-radius: 5px; overflow: hidden; text-decoration: none; color: #fff; background: #26332C; border: 1px solid var(--line); isolation: isolate; }
+.topic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .3s; }
+.topic::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(10, 16, 13, .92) 10%, rgba(10, 16, 13, .35) 70%, rgba(10, 16, 13, .2)); }
+.topic:hover img { transform: scale(1.04); }
+.topic b { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.05; text-transform: uppercase; }
+.topic .tn { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.topics + .tagline, .topic-mast .tagline { padding-top: 14px; }
+.topic-grid { padding-top: 22px; }
+
+.serieslist { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.sbox { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 5px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sbox-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sbox-h b { font-family: var(--display); font-weight: 600; font-size: 21px; text-transform: uppercase; line-height: 1.05; }
+.sbox-h span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.sbox ol { margin: 0; padding: 0; list-style: none; counter-reset: sp; }
+.sbox li { counter-increment: sp; border-top: 1px dashed var(--line); }
+.sbox li a { display: grid; grid-template-columns: 22px 64px 1fr; gap: 4px; align-items: baseline; padding: 5px 0; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.3; }
+.sbox li a::before { content: counter(sp); font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.sbox li a .kind { font-size: 11px; }
+.sbox li a:hover { color: var(--accent); }
+.sbox-go { margin-top: auto; font-size: 13px; font-weight: 500; text-decoration: none; padding-top: 4px; }
+
+.morebar { display: flex; justify-content: center; padding: 0 0 64px; margin-top: -40px; }
+.card .hit { -webkit-line-clamp: 4; font-size: 13.5px; color: var(--ink); background: var(--soft); border-left: 2px solid var(--accent); padding: 4px 8px; }
+.card .hit mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; padding: 0 1px; border-radius: 2px; }
+@media (max-width: 600px) {
+  .topics { grid-template-columns: 1fr 1fr; gap: 8px; } .topic { min-height: 92px; padding: 10px; } .topic b { font-size: 17px; }
+}

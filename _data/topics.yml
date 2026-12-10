@@ -1,0 +1,30 @@
+# Topic hubs. Each one collects every entry that carries ANY of its tags.
+# Add or edit a hub here; its page appears at /topics/<slug>/ on the next build.
+- slug: aegis-naval-air-defence
+  title: Aegis & naval air defence
+  blurb: How navies defend against aircraft and missiles at sea, from NTDS and CEC to Aegis, SPY-6 and the ships built around them.
+  tags: [aegis, naval-air-defense, combat-systems, sm-6, radar]
+- slug: warships
+  title: Warships & shipbuilding
+  blurb: Destroyers, frigates and the designs that never left the drawing board, plus the shipyards and navies behind them.
+  tags: [destroyers, frigates, ship-design, shipbuilding, submarines, amphibious, arleigh-burke, royal-navy, ran, jmsdf, rokn, rocn]
+- slug: missile-defence
+  title: Missile & air defence
+  blurb: Patriot, THAAD, SM-3, GMD and layered defence against ballistic, cruise and hypersonic threats.
+  tags: [missile-defense, air-defense, patriot, thaad, sm-3, s-400, ballistic-missiles]
+- slug: missiles-strike
+  title: Missiles & strike
+  blurb: Hypersonics, cruise missiles, air-to-air weapons and the industrial base that builds them.
+  tags: [missiles, hypersonics, cruise-missiles, air-to-air, industrial-base]
+- slug: aircraft
+  title: Aircraft
+  blurb: Fighters, tiltrotors, stealth and flight test, from the F-16 and F-35 to the V-22 and what-if variants.
+  tags: [aircraft, f-35, f-16, f-18, v-22, stealth, flight-test, engines, helicopters, cpfh]
+- slug: land-warfare
+  title: Land warfare
+  blurb: Armour, artillery and US Army modernisation programmes.
+  tags: [armor, artillery, us-army]
+- slug: energy-economics
+  title: Energy & economics
+  blurb: Oil, shipping and the economic side of conflict.
+  tags: [oil, energy, iran]

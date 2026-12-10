@@ -22,6 +22,7 @@
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
       <nav aria-label="Main">
         <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Archive</a>
+        <a href="{{ '/topics/' | relative_url }}"{% if page.url contains "/topics/" %} aria-current="page"{% endif %}>Topics</a>
         <a href="{{ '/timeline/' | relative_url }}"{% if page.url == "/timeline/" %} aria-current="page"{% endif %}>Timeline</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>

@@ -17,7 +17,6 @@ era: "early 2010s · HII LPD Flight II proposals"
 tags:
   - usn
   - amphibious
-  - lpd
   - missile-defense
   - ship-design
   - what-if

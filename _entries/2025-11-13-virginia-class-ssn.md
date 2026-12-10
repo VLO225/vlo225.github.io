@@ -7,8 +7,6 @@ image: /media/virginia-class/va-01.jpg
 tags:
   - submarines
   - usn
-  - virginia-class
-  - aukus
   - shipbuilding
 pinned: false
 sources:

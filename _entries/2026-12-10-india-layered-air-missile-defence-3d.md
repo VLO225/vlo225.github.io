@@ -10,7 +10,6 @@ tags:
   - missile-defense
   - air-defense
   - s-400
-  - bmd
   - pakistan
 pinned: true
 sources:

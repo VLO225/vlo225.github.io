@@ -8,7 +8,6 @@ image: /media/ntds/ntds-03.jpg
 tags:
   - usn
   - combat-systems
-  - datalinks
   - naval-air-defense
   - royal-navy
 pinned: false

@@ -7,8 +7,8 @@ image: /media/G6H34Z0bIAAgeJV-2.png
 year: 2025
 era: Modern
 tags:
-  - CPFH
-  - USA
+  - cpfh
+  - usaf
 pinned: false
 sources:
   - https://t.co/Ac90jdUhUh

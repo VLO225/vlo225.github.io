@@ -16,12 +16,9 @@ milestones:
 tags:
   - f-16
   - f-35
-  - jsf
   - engines
   - stealth
-  - infrared
-  - pratt-whitney
-  - experimental
+  - flight-test
 pinned: false
 sources:
   - "[F-16 LOAN: Low Observable Axisymmetric Nozzle](https://www.f-16.net/f-16_versions_article20.html), F-16.net"

@@ -1,0 +1,8 @@
+{%- comment -%} Returns `tents`: entries (newest first) sharing any tag with include.topic {%- endcomment -%}
+{%- assign tents = "" | split: "" -%}
+{%- assign _all = site.entries | sort: "date" | reverse -%}
+{%- for e in _all -%}
+  {%- assign hit = false -%}
+  {%- for t in e.tags -%}{%- assign tl = t | downcase -%}{%- if include.topic.tags contains tl -%}{%- assign hit = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- if hit -%}{%- assign tents = tents | push: e -%}{%- endif -%}
+{%- endfor -%}

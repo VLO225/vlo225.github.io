@@ -9,7 +9,6 @@ tags:
   - stealth
   - air-defense
   - f-35
-  - sead
   - s-400
 pinned: false
 sources:

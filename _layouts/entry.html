@@ -9,9 +9,9 @@ layout: default
   {%- for s in ser %}{% if s.url == page.url %}{% assign part = forloop.index %}{% endif %}{% endfor -%}
   {%- assign prevpart = part | minus: 2 -%}{%- assign nextpart = part -%}
 {%- endif -%}
-<article class="entry wrap k-{{ page.type }}{% if page.series %} has-series{% endif %}">
+<article class="entry wrap k-{{ page.type }}{% if page.series %} has-series{% endif %}" data-pagefind-body>
   <div class="entry-main">
-  <a class="back" href="{{ '/' | relative_url }}">← Back to the archive</a>
+  <a class="back" data-pagefind-ignore href="{{ '/' | relative_url }}">← Back to the archive</a>
 
   <div class="meta"><span class="kind {{ page.type }}">{{ cat }} · {{ label }}</span>{% if page.status == "proposal" %}<span class="proposal-tag">Unbuilt proposal</span>{% endif %}{% if page.pinned %}<span class="pin">Pinned</span>{% endif %}</div>
   <h1>{{ page.title }}</h1>
@@ -28,7 +28,7 @@ layout: default
     <div data-views="page" hidden><dt>Views</dt><dd class="mono">—</dd></div>
   </dl>
 
-  <div class="actions">
+  <div class="actions" data-pagefind-ignore="all">
     {%- if page.link %}<a class="btn primary" href="{{ page.link }}" target="_blank" rel="noopener">View original on X ↗</a>{% endif %}
     <button class="btn" type="button" data-copy="{{ page.url | absolute_url }}">Copy link</button>
     <button class="btn" type="button" data-copy="{{ site.author }}{% if site.x_handle %} (@{{ site.x_handle }}){% endif %}, “{{ page.title }},” {{ site.title }}, {{ page.date | date: '%-d %B %Y' }}, {{ page.url | absolute_url }}">Copy citation</button>
@@ -92,6 +92,7 @@ layout: default
   <div class="tags">{% for t in page.tags %}<a class="tag" href="{{ '/' | relative_url }}?tag={{ t | downcase | url_encode }}">#{{ t | downcase }}</a>{% endfor %}</div>
   {%- endif %}
 
+  <div data-pagefind-ignore="all">
   {%- if page.series %}
   <h2 class="section-h">Continue {{ page.series }}</h2>
   <nav class="series-next" aria-label="{{ page.series }}: previous and next">
@@ -118,9 +119,10 @@ layout: default
     {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Newer →</span>{{ page.next.title }}</a>{% endif -%}
   </nav>
   </div>
+  </div>
 
   {%- if page.series %}
-  <aside class="series-rail" aria-label="{{ page.series }} series">
+  <aside class="series-rail" data-pagefind-ignore="all" aria-label="{{ page.series }} series">
     <details class="sr" id="series-rail" open>
       <summary>
         <span class="sr-eyebrow mono">Series · part {{ part }} of {{ ser.size }}</span>

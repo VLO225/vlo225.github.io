@@ -10,7 +10,6 @@ gallery:
   - /media/ram-launchers/firing.jpg
   - /media/ram-launchers/exls-canisters.jpg
 tags:
-  - ram
   - naval-air-defense
   - missiles
   - usn

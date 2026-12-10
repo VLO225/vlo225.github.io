@@ -1,0 +1,11 @@
+<div class="topics">
+  {%- for tp in site.data.topics %}
+  {%- include topic-entries.html topic=tp -%}
+  {%- assign lead = nil -%}{%- for e in tents %}{% if e.image and e.auto_card != true %}{% assign lead = e %}{% break %}{% endif %}{% endfor %}
+  <a class="topic" href="{{ '/topics/' | append: tp.slug | append: '/' | relative_url }}">
+    {%- if lead %}<img src="{{ lead.image | relative_url }}" alt="" loading="lazy">{% endif %}
+    <span class="tn mono">{{ tents.size }} entr{% if tents.size == 1 %}y{% else %}ies{% endif %}</span>
+    <b>{{ tp.title }}</b>
+  </a>
+  {%- endfor %}
+</div>

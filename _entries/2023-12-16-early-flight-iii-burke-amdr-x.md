@@ -23,8 +23,6 @@ tags:
   - destroyers
   - arleigh-burke
   - radar
-  - amdr
-  - spy-6
   - what-if
 pinned: false
 sources:

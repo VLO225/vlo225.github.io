@@ -8,9 +8,7 @@ era: "c. 2000 · JSF Integrated Subsystems Technology (J/IST)"
 tags:
   - f-16
   - f-35
-  - jsf
   - flight-test
-  - experimental
   - lockheed-martin
 pinned: false
 sources:

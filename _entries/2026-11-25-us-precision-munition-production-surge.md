@@ -7,7 +7,6 @@ image: /media/HAYoDSgacAQoP7B-4.jpeg
 year: 2026
 era: Modern
 tags:
-  - Munitions
-  - Production
+  - industrial-base
 pinned: false
 ---

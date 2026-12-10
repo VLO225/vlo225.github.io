@@ -27,9 +27,7 @@ milestones:
     text: "Bell Boeing flight-tests a prototype V-22 aerial refuelling kit with F/A-18 Hornets"
 tags:
   - v-22
-  - tiltrotor
   - aircraft
-  - aew
   - what-if
   - royal-navy
   - usmc

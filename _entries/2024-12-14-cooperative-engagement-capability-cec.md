@@ -8,10 +8,8 @@ image: /media/cec/cec-02.jpg
 tags:
   - usn
   - aegis
-  - datalinks
-  - naval-air-defense
   - combat-systems
-  - nifc-ca
+  - naval-air-defense
 pinned: false
 sources:
   - https://secwww.jhuapl.edu/techdigest/content/techdigest/pdf/V16-N04/16-04-APLteam.pdf

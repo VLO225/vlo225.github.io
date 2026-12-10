@@ -14,8 +14,7 @@ milestones:
     text: "Future Armor Rearm System (FARS) automatic ammunition reloading planned for demonstration at Oak Ridge National Laboratory"
 tags:
   - us-army
-  - armored-vehicles
-  - tanks
+  - armor
   - artillery
   - cold-war
   - what-if

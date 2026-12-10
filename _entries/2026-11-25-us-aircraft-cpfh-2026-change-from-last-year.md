@@ -7,8 +7,8 @@ image: /media/HTPxIajb0AAAqO1.jpeg
 year: 2026
 era: "Modern "
 tags:
-  - CPFH
-  - USA
+  - cpfh
+  - usaf
 pinned: false
 sources:
   - https://t.co/k80AUFZseD

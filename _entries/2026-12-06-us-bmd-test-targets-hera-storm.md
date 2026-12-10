@@ -24,8 +24,6 @@ tags:
   - missile-defense
   - thaad
   - patriot
-  - mda
-  - test-targets
   - ballistic-missiles
 pinned: false
 sources:
