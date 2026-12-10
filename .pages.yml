@@ -79,7 +79,7 @@ content:
         options:
           multiple: true
           creatable: true
-          values: [aegis, air-defense, air-to-air, aircraft, amphibious, arleigh-burke, armor, artillery, ballistic-missiles, cold-war, combat-systems, cpfh, cruise-missiles, destroyers, energy, engines, f-111, f-15, f-16, f-18, f-35, flight-test, frigates, germany, helicopters, hypersonics, india, industrial-base, iran, jmsdf, lockheed-martin, missile-defense, missiles, naval-air-defense, oil, pakistan, patriot, radar, ran, rocn, rokn, royal-navy, s-400, ship-design, shipbuilding, sm-3, sm-6, stealth, submarines, thaad, us-army, usaf, usmc, usn, v-22, what-if]
+          values: [aegis, air-defense, air-to-air, aircraft, amphibious, arleigh-burke, armor, artillery, ballistic-missiles, cold-war, carriers, combat-systems, cpfh, cruise-missiles, destroyers, energy, engines, f-111, f-15, f-16, f-18, f-35, flight-test, frigates, germany, helicopters, hypersonics, india, industrial-base, iran, jmsdf, lockheed-martin, missile-defense, missiles, naval-air-defense, oil, pakistan, patriot, radar, ran, rocn, rokn, royal-navy, s-400, ship-design, shipbuilding, sm-3, sm-6, stealth, submarines, thaad, us-army, usaf, usmc, usn, v-22, what-if]
       - name: pinned
         label: Pin to top of the archive
         type: boolean
