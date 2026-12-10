@@ -1,0 +1,27 @@
+---
+title: Glossary
+description: Acronyms and terms used across the archive, explained in plain English.
+permalink: /glossary/
+---
+{%- assign terms = site.data.glossary | sort_natural: "term" -%}
+<section class="mast">
+  <div class="wrap">
+    <p class="eyebrow mono">Reference · {{ terms.size }} terms</p>
+    <h1>Glossary</h1>
+    <p class="lede">The acronyms and jargon used across the archive. On any entry, hover or tap an underlined term for a quick definition.</p>
+  </div>
+</section>
+<section class="wrap gloss">
+  <input class="search" id="gq" type="search" placeholder="Filter terms…" aria-label="Filter glossary terms">
+  <p class="status mono" id="gstatus" role="status"></p>
+  <dl class="glist" id="glist">
+    {%- for g in terms %}
+    {%- assign first = g.term | slice: 0 | upcase %}
+    <div class="gitem" id="{{ g.term | slugify }}" data-s="{{ g.term | downcase }} {{ g.full | downcase }} {{ g.def | downcase | escape }}">
+      <dt><b>{{ g.term }}</b> <span>{{ g.full }}</span></dt>
+      {%- if g.def %}<dd>{{ g.def }}</dd>{% endif %}
+      <dd class="gfind"><a class="mono" href="{{ '/' | relative_url }}?q={{ g.term | url_encode }}#archive">Find in the archive →</a></dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>

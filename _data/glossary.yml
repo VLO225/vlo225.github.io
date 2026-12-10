@@ -1,0 +1,116 @@
+# Acronyms and terms explained on hover across the site, and listed at /glossary/.
+# term: exactly as it appears in the text (case-sensitive, whole word)
+# full: what it stands for · def: one short plain-English line (optional)
+# Leave out acronyms with more than one meaning on the site (e.g. RAM).
+
+# ── Navies, ships and shipbuilding ──
+- { term: USN, full: United States Navy }
+- { term: RAN, full: Royal Australian Navy }
+- { term: JMSDF, full: Japan Maritime Self-Defense Force }
+- { term: ROKN, full: Republic of Korea Navy }
+- { term: ROCN, full: Republic of China Navy, def: "Taiwan's navy." }
+- { term: USS, full: United States Ship, def: "Prefix for commissioned US Navy ships." }
+- { term: DDG, full: Guided-missile destroyer, def: "US hull classification for destroyers armed with surface-to-air missiles." }
+- { term: CG, full: Guided-missile cruiser, def: "US hull classification; today the Ticonderoga class." }
+- { term: FFG, full: Guided-missile frigate }
+- { term: LCS, full: Littoral Combat Ship, def: "Small, fast US Navy ships built for near-shore missions with swappable mission packages." }
+- { term: LPD, full: Amphibious transport dock, def: "Ship that carries Marines, their vehicles and landing craft." }
+- { term: SSN, full: Nuclear-powered attack submarine }
+- { term: AWD, full: Air Warfare Destroyer, def: "Australia's program that produced the Hobart-class destroyers." }
+- { term: NFR-90, full: NATO Frigate Replacement for the 1990s, def: "Multinational frigate project cancelled in 1989-90." }
+- { term: FREMM, full: "Frégate européenne multi-mission", def: "French-Italian multi-mission frigate program." }
+- { term: HII, full: Huntington Ingalls Industries, def: "US shipbuilder that runs the Ingalls and Newport News yards." }
+- { term: VLS, full: Vertical Launching System, def: "Below-deck missile cells that fire straight up; the Mk 41 is the US standard." }
+- { term: VPM, full: Virginia Payload Module, def: "Extra hull section on Block V Virginia-class submarines with four large tubes for up to 28 Tomahawks." }
+- { term: CIWS, full: Close-In Weapon System, def: "Last-ditch gun or missile defence against threats that get close to a ship, e.g. Phalanx." }
+- { term: RAST, full: Recovery Assist, Secure and Traverse, def: "Haul-down system that pulls a helicopter onto a rolling deck and moves it into the hangar." }
+- { term: LM2500, full: GE LM2500 gas turbine, def: "Marine gas turbine powering many destroyers and frigates worldwide." }
+- { term: AUKUS, full: Australia-UK-US security partnership, def: "Includes Australia's nuclear-powered submarine program." }
+
+# ── Combat systems, radars and sensors ──
+- { term: Aegis, full: Aegis Combat System, def: "US Navy integrated radar, computer and missile system for fleet air and missile defence." }
+- { term: NTDS, full: Naval Tactical Data System, def: "1960s US Navy computerised combat direction system; the first shipboard tactical computers." }
+- { term: CEC, full: Cooperative Engagement Capability, def: "Network that fuses radar data across ships and aircraft so each sees a shared track picture." }
+- { term: DDS, full: Data Distribution System, def: "CEC's high-speed, jam-resistant radio link." }
+- { term: NIFC-CA, full: Naval Integrated Fire Control-Counter Air, def: "Lets a ship fire at targets seen by another sensor, such as an E-2D, beyond its own radar horizon." }
+- { term: ASMS, full: Advanced Surface Missile System, def: "1960s US Navy study that became Aegis." }
+- { term: SAGE, full: Semi-Automatic Ground Environment, def: "1950s US air-defence computer network; a forerunner of NTDS." }
+- { term: AMFAR, full: Advanced Multi-Function Array Radar, def: "APL's 1965–69 experimental phased-array radar for ASMS; the predecessor of SPY-1." }
+- { term: AMDR, full: Air and Missile Defense Radar, def: "The program that produced SPY-6 for Flight III Burkes." }
+- { term: SPY-1, full: AN/SPY-1 radar, def: "The original Aegis S-band phased-array radar." }
+- { term: SPY-1D, full: AN/SPY-1D radar, def: "Single-deckhouse Aegis radar version fitted to Arleigh Burke destroyers." }
+- { term: SPY-6, full: AN/SPY-6 radar, def: "Modular gallium-nitride Aegis radar on Flight III Burkes; much more sensitive than SPY-1." }
+- { term: APAR, full: Active Phased Array Radar, def: "Thales X-band multifunction radar used by Dutch, German and Danish frigates." }
+- { term: SMART-L, full: Thales SMART-L, def: "Long-range L-band volume-search radar, often paired with APAR." }
+- { term: AESA, full: Active electronically scanned array, def: "Radar with many small transmit/receive modules that steer the beam electronically." }
+- { term: VHF, full: Very high frequency, def: "30–300 MHz; low-band radars here can detect stealth aircraft but track them only coarsely." }
+- { term: IFF, full: Identification friend or foe }
+- { term: ECM, full: Electronic countermeasures, def: "Jamming and deception against enemy radars and seekers." }
+- { term: RCS, full: Radar cross-section, def: "How big a target looks to radar; stealth design shrinks it." }
+- { term: LO, full: Low observable, def: "Stealthy: hard to detect by radar, infrared or other sensors." }
+- { term: DSI, full: Diverterless supersonic inlet, def: "Engine inlet with a bump instead of a boundary-layer diverter; lighter and stealthier." }
+- { term: AEW, full: Airborne early warning }
+- { term: "AEW&C", full: Airborne early warning and control }
+- { term: IACCS, full: Integrated Air Command and Control System, def: "Indian Air Force network linking radars, airbases and air-defence units." }
+- { term: C2BMC, full: "Command and Control, Battle Management and Communications", def: "The US Missile Defense Agency's system tying BMD sensors and shooters together." }
+- { term: HBTSS, full: Hypersonic and Ballistic Tracking Space Sensor, def: "MDA satellites that track hypersonic glide vehicles from orbit." }
+
+# ── Missiles and missile defence ──
+- { term: BMD, full: Ballistic missile defence }
+- { term: MDA, full: Missile Defense Agency, def: "US agency that develops ballistic missile defence systems." }
+- { term: GMD, full: Ground-based Midcourse Defense, def: "US homeland ICBM defence using interceptors in Alaska and California." }
+- { term: GBI, full: Ground-Based Interceptor, def: "The GMD interceptor missile." }
+- { term: KEI, full: Kinetic Energy Interceptor, def: "Cancelled 2000s fast boost-phase/midcourse interceptor program." }
+- { term: GPI, full: Glide Phase Interceptor, def: "Planned US/Japan interceptor to hit hypersonic glide vehicles mid-flight." }
+- { term: THAAD, full: Terminal High Altitude Area Defense, def: "US Army interceptor that hits ballistic missiles in or just above the upper atmosphere." }
+- { term: PAC-3, full: Patriot Advanced Capability-3, def: "Hit-to-kill Patriot interceptor for ballistic missiles and aircraft." }
+- { term: MSE, full: Missile Segment Enhancement, def: "Longer-range, more agile version of PAC-3." }
+- { term: SM-2, full: Standard Missile-2, def: "US Navy area air-defence missile against aircraft and cruise missiles." }
+- { term: SM-3, full: Standard Missile-3, def: "Navy exo-atmospheric interceptor that hits ballistic missiles above the atmosphere." }
+- { term: SM-6, full: Standard Missile-6, def: "Long-range Navy missile for aircraft, cruise missiles and terminal ballistic defence." }
+- { term: ESSM, full: Evolved SeaSparrow Missile, def: "Medium-range ship self-defence missile; four fit in one Mk 41 cell." }
+- { term: SAM, full: Surface-to-air missile }
+- { term: ICBM, full: Intercontinental ballistic missile, def: "Range above 5,500 km." }
+- { term: IRBM, full: Intermediate-range ballistic missile, def: "Range roughly 3,000–5,500 km." }
+- { term: MRBM, full: Medium-range ballistic missile, def: "Range roughly 1,000–3,000 km." }
+- { term: TBM, full: Tactical (theatre) ballistic missile, def: "Short-range ballistic missile used within a theatre of war." }
+- { term: CEP, full: Circular error probable, def: "Radius within which half of the warheads are expected to land." }
+- { term: BGRV, full: Boost Glide Reentry Vehicle, def: "1960s US Air Force manoeuvring reentry vehicle test program." }
+- { term: AMRAAM, full: Advanced Medium-Range Air-to-Air Missile, def: "The AIM-120, the West's standard radar-guided air-to-air missile." }
+- { term: AAM, full: Air-to-air missile }
+- { term: BVR, full: Beyond visual range, def: "Air combat at distances where the target can't be seen by eye." }
+- { term: JATM, full: Joint Advanced Tactical Missile, def: "The AIM-260, AMRAAM's longer-range successor." }
+- { term: KEPD, full: Kinetic Energy Penetrator and Destroyer, def: "The warhead and missile family behind the Taurus KEPD 350 cruise missile." }
+- { term: TLAM, full: Tomahawk Land Attack Missile }
+- { term: ALCM, full: Air-launched cruise missile }
+- { term: GLCM, full: Ground-launched cruise missile }
+- { term: MRSAM, full: Medium-Range Surface-to-Air Missile, def: "Indian-Israeli Barak-8 derived air-defence system, about 70 km range." }
+- { term: QRSAM, full: Quick Reaction Surface-to-Air Missile, def: "Indian short-range mobile air-defence system, now called Anant Shastra." }
+- { term: VSHORADS, full: Very Short Range Air Defence System, def: "Man-portable air-defence missile, about 6 km range." }
+- { term: NASAMS, full: National Advanced Surface-to-Air Missile System, def: "Norwegian-US medium-range system that fires AMRAAMs from ground launchers." }
+- { term: TOW, full: "Tube-launched, Optically tracked, Wire-guided", def: "US anti-tank missile." }
+- { term: KEM, full: Kinetic Energy Missile, def: "Hypervelocity anti-tank missile developed under the LOSAT program." }
+- { term: SEAD, full: Suppression of enemy air defences }
+
+# ── Aircraft, engines and flight test ──
+- { term: USAF, full: United States Air Force }
+- { term: JSF, full: Joint Strike Fighter, def: "The program that produced the F-35." }
+- { term: LOAN, full: "Low Observable Axisymmetric Nozzle (also reported as Asymmetric)", def: "Stealthy F-16 exhaust nozzle tested in the 1990s for the JSF program." }
+- { term: J/IST, full: JSF Integrated Subsystems Technology, def: "Program that flight-tested the F-35's electric actuators and power system on an F-16." }
+- { term: DARPA, full: Defense Advanced Research Projects Agency, def: "The Pentagon's advanced research agency." }
+- { term: LRIP, full: Low-rate initial production }
+- { term: IOC, full: Initial operating capability, def: "When a system is first declared ready for operational use." }
+- { term: COTS, full: Commercial off-the-shelf }
+- { term: CFD, full: Computational fluid dynamics }
+- { term: CPFH, full: Cost per flying hour }
+
+# ── Land systems ──
+- { term: ASM, full: Armored Systems Modernization, def: "Late-Cold War US Army plan for a family of new heavy vehicles; mostly cancelled once the Soviet threat was gone." }
+- { term: CMV, full: Combat Mobility Vehicle, def: "ASM engineer vehicle on the common heavy chassis." }
+- { term: FARS, full: Future Armor Rearm System, def: "ASM-era automated ammunition resupply vehicle." }
+- { term: HFM, full: Heavy Force Modernization, def: "Other name for ASM, and its common heavy vehicle chassis." }
+
+# ── Organisations ──
+- { term: NATO, full: North Atlantic Treaty Organization }
+- { term: APL, full: Johns Hopkins Applied Physics Laboratory, def: "Navy research lab central to Typhon, Aegis and CEC." }
+- { term: USNI, full: United States Naval Institute }

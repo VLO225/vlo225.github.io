@@ -330,3 +330,80 @@ document.querySelectorAll(".email-reveal").forEach((box) => {
     box.replaceChildren(a, copy); a.focus();
   });
 });
+
+// ── Glossary: explain acronyms on entry pages (first use of each), and filter the glossary page ──
+(() => {
+  const glossRoots = [...document.querySelectorAll(".entry .body")];
+  if (glossRoots.length) {
+    fetch("/assets/data/glossary.json").then(r => r.ok ? r.json() : []).then(list => {
+      if (!list.length) return;
+      const byTerm = new Map(list.map(g => [g.term, g]));
+      const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const terms = [...byTerm.keys()].sort((a, b) => b.length - a.length).map(esc);
+      const re = new RegExp("(?<![A-Za-z0-9/&-])(" + terms.join("|") + ")s?(?![A-Za-z0-9&]|-[A-Za-z0-9])", "g");
+      const seen = new Set();
+      const skip = (n) => n.parentElement && n.parentElement.closest("a, code, pre, abbr, h1, h2, h3, button, .n, figcaption, script, style");
+      glossRoots.forEach(root => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+          if (skip(node)) return;
+          const text = node.nodeValue; re.lastIndex = 0;
+          let m, last = 0, frag = null;
+          while ((m = re.exec(text))) {
+            const term = m[1]; if (seen.has(term)) continue;
+            seen.add(term);
+            frag = frag || document.createDocumentFragment();
+            frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+            const ab = document.createElement("abbr");
+            ab.className = "gl"; ab.tabIndex = 0; ab.textContent = m[0]; ab.dataset.term = term;
+            ab.setAttribute("aria-label", m[0] + ": " + byTerm.get(term).full);
+            frag.appendChild(ab); last = m.index + m[0].length;
+          }
+          if (frag) { frag.appendChild(document.createTextNode(text.slice(last))); node.replaceWith(frag); }
+        });
+      });
+      const tip = document.createElement("div");
+      tip.className = "gtip"; tip.setAttribute("role", "tooltip"); tip.hidden = true;
+      document.body.appendChild(tip);
+      let cur = null, hideT;
+      const show = (ab) => {
+        clearTimeout(hideT); cur = ab;
+        const g = byTerm.get(ab.dataset.term), slug = g.term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        tip.innerHTML = "";
+        const h = document.createElement("b"); h.textContent = g.term; tip.appendChild(h);
+        const f = document.createElement("span"); f.className = "gfull"; f.textContent = g.full; tip.appendChild(f);
+        if (g.def) { const d = document.createElement("p"); d.textContent = g.def; tip.appendChild(d); }
+        const a = document.createElement("a"); a.href = "/glossary/#" + slug; a.textContent = "Glossary →"; tip.appendChild(a);
+        tip.hidden = false;
+        const r = ab.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
+        const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+        let y = r.top - hgt - 8; if (y < 8) y = r.bottom + 8;
+        tip.style.left = (x + scrollX) + "px"; tip.style.top = (y + scrollY) + "px";
+      };
+      const hide = () => { hideT = setTimeout(() => { tip.hidden = true; cur = null; }, 150); };
+      const hover = matchMedia("(hover: hover)");
+      document.addEventListener("mouseover", e => { if (!hover.matches) return; const ab = e.target.closest && e.target.closest("abbr.gl"); if (ab) show(ab); });
+      document.addEventListener("mouseout", e => { if (!hover.matches) return; const ab = e.target.closest && e.target.closest("abbr.gl"); if (ab) hide(); });
+      tip.addEventListener("mouseenter", () => clearTimeout(hideT));
+      tip.addEventListener("mouseleave", () => { if (hover.matches) hide(); });
+      document.addEventListener("keyup", e => { if (e.key === "Tab" && e.target.matches && e.target.matches("abbr.gl")) show(e.target); });
+      document.addEventListener("click", e => {
+        const ab = e.target.closest && e.target.closest("abbr.gl");
+        if (ab) { if (!hover.matches && cur === ab && !tip.hidden) { tip.hidden = true; cur = null; } else show(ab); }
+        else if (!tip.contains(e.target)) { tip.hidden = true; cur = null; }
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") { tip.hidden = true; cur = null; } });
+    }).catch(() => {});
+  }
+  const gq = document.getElementById("gq");
+  if (gq) {
+    const items = [...document.querySelectorAll(".gitem")], gs = document.getElementById("gstatus");
+    gq.addEventListener("input", () => {
+      const w = gq.value.trim().toLowerCase(); let n = 0;
+      items.forEach(it => { const ok = !w || it.dataset.s.includes(w); it.hidden = !ok; if (ok) n++; });
+      gs.textContent = w ? `${n} of ${items.length} terms` : "";
+    });
+    if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.classList.add("hit-term"); }
+  }
+})();

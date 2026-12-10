@@ -412,3 +412,22 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 600px) {
   .topics { grid-template-columns: 1fr 1fr; gap: 8px; } .topic { min-height: 92px; padding: 10px; } .topic b { font-size: 17px; }
 }
+
+/* ── Glossary ── */
+abbr.gl { text-decoration: underline dotted var(--muted); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+abbr.gl:hover, abbr.gl:focus { text-decoration-color: var(--accent); outline: none; }
+.gtip { position: absolute; z-index: 60; max-width: min(320px, calc(100vw - 16px)); background: var(--card); color: var(--ink); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 5px; padding: 9px 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); font-size: 14px; line-height: 1.45; }
+.gtip b { font-family: var(--mono); font-size: 13px; margin-right: 6px; }
+.gtip .gfull { font-weight: 600; }
+.gtip p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+.gtip a { display: block; margin-top: 6px; font-size: 12.5px; text-decoration: none; }
+.gloss { padding-bottom: 64px; }
+.gloss .search { width: 100%; max-width: 420px; margin-top: 20px; }
+.glist { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.gitem { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 10px 14px; scroll-margin-top: 80px; }
+.gitem.hit-term { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31, 76, 143, .18); }
+.gitem dt b { font-family: var(--mono); color: var(--accent); margin-right: 6px; }
+.gitem dt span { font-weight: 600; }
+.gitem dd { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+.gitem dd.gfind { font-size: 12px; }
+.gitem dd.gfind a { text-decoration: none; }
