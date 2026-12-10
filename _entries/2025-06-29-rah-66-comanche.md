@@ -244,6 +244,6 @@ Despite this Rah-66 still pioneered many technologies and we even had RAH-66 esq
 
 **Notes**
 
-- Tweets 16, 24, 25 and 26 didn't come through in the unroll, so they are missing here.
+- The tweet numbering jumps from 15 to 17 and from 23 to 27. That's a labelling slip; no tweets are missing.
 - Tweet 27: contemporary reports (the LA Times, AP, CNN and Government Executive) put the amount spent at about **$6.9 billion**. The BBC rounded it to $7 billion. The $8 billion figure may include termination costs, which the Army estimated at $450–680 million.
 - Tweet 22: the 650-aircraft buy came with the sixth restructure in October 2002, not by 2000. The whole programme was then estimated at about $39 billion. GlobalSecurity gives a unit cost of $32.2 million after that cut; $53–60 million figures count development costs spread over the smaller buy.
