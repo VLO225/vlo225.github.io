@@ -69,6 +69,28 @@ BMY Combat Systems won the **CMV advanced technology demonstrator** contract on 
 
 ![CMV arm and blade features, and system performance](/media/asm-1990s/cmv-arm-blade.jpg)
 
+## Before ASM: FMC's "modern howitzer concept" for AFAS (late 1980s)
+
+The Advanced Field Artillery System requirement predates ASM. In October 1986 the Army briefed industry at Dover, New Jersey, on an interim self-propelled howitzer to fill the gap between the M109 HIP upgrade and AFAS. In mid-1987 it set out what AFAS itself must do:
+
+- Range of at least 50 km.
+- A burst of more than four rounds in 15 seconds, and three rounds landing at once on one target.
+- Firing on the move.
+- Composite and reactive armour.
+- Air transport by C-5, C-141 and C-17.
+- Three to five days of operation without resupply.
+- A common chassis with the rest of the future manoeuvre force.
+
+FMC's Northern Ordnance Division answered with a new-start design shown as a model on its stand. It used neither the M109 nor the planned armoured family of vehicles chassis. Instead it sat on an **extended Bradley chassis with a seventh roadwheel each side**. The three crew rode in a sealed, armoured cab that turned with the **rear-facing, unmanned 155 mm gun**. The cab roof rose in action so the crew could see along the gun's line of fire. The model showed a unicharge autoloader with a sliding-block breech, though modular or liquid-propellant charges could also have been used. Shells and charges sat in bays on either side of the gun and could be bulk-loaded through the rear, with shields and blow-out panels to steer an ammunition explosion away from the crew. AFAS later merged into ASM and then became Crusader.
+
+![FMC's AFAS modern howitzer concept model, with the gun raised and the crew cab and dozer blade at the front](/media/asm-1990s/fmc-afas-model.jpg)
+
+![The FMC model seen from the side, showing the low profile](/media/asm-1990s/fmc-afas-model-side.jpg)
+
+![Show report describing FMC's modern howitzer concept for AFAS](/media/asm-1990s/fmc-afas-show-report.jpg)
+
+![Jane's entry on the Future American Self-propelled Artillery System (AFAS), with FMC's artist's impression and the 1987 system characteristics](/media/asm-1990s/afas-janes-page.jpg)
+
 ## What happened
 
 ASM was cancelled in the early 1990s as budgets fell after the Cold War. Pieces survived elsewhere: the AFAS self-propelled howitzer and FARV resupply vehicle went on as **Crusader** (itself cancelled in 2002), the KEM/hypervelocity-missile line became **LOSAT**, and the CMV's ideas fed the later **Grizzly** breacher and, eventually, the M1150 Assault Breacher Vehicle.
