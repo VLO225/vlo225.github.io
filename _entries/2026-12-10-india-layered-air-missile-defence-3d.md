@@ -3,7 +3,7 @@ title: "India's Layered Air & Missile Defence in 3D"
 type: interactive
 date: 2026-12-10
 embed: /interactives/india-layered-air-defence/
-embed_size: 1 MB
+embed_size: 2 MB
 image: /media/interactives/india-layered-air-defence.jpg
 tags:
   - india
@@ -28,11 +28,11 @@ sources:
   - "[Business Standard: Mission Sudarshan Chakra](https://www.business-standard.com/external-affairs-defence-security/news/pm-unveils-mission-sudarshan-chakra-pushes-for-made-in-india-jet-engines-125081501136_1.html)"
   - "S-400 launcher model by @VLO225; other models procedural"
 ---
-Six engagements run at once on one clock against Delhi's layered defences: **ballistic, cruise, quasi-ballistic, aircraft and drones**, from the BMD Phase I/II interceptors and S-400 down through MRSAM, Akash, QRSAM, VSHORADS, guns and lasers.
+Seven engagements run at once on one clock against Delhi's layered defences: **ballistic, cruise, quasi-ballistic, aircraft and drones**, from the BMD Phase I/II interceptors and S-400 down through MRSAM, Akash, QRSAM, VSHORADS, guns and lasers.
 
 **What you can do:**
 - Switch any engagement or layer off, and click a layer for its details and sources.
-- Jump between views: overview, the Delhi ring, cruise-missile lanes, and Sirsa/Punjab.
+- Jump between views: overview, the Delhi ring, cruise-missile lanes, Sirsa/Punjab and BMD, and switch between day, dusk and night lighting.
 - Show the **ground-radar blind zone** (where a low-flying cruise missile appears only about 48 km out) against **Netra AEW&C** coverage, and the sensor-to-shooter links through **IACCS and Akashteer**.
 - Tick **True scale** to see why both axes are log-scaled.
 
