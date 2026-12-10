@@ -19,6 +19,7 @@ tags:
   - engines
   - stealth
   - flight-test
+series: "F-16 Testbeds for the F-35"
 pinned: false
 sources:
   - "[F-16 LOAN: Low Observable Axisymmetric Nozzle](https://www.f-16.net/f-16_versions_article20.html), F-16.net"

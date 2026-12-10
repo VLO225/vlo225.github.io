@@ -94,6 +94,13 @@
 
 # ── Aircraft, engines and flight test ──
 - { term: USAF, full: United States Air Force }
+- { term: CFT, full: Conformal fuel tank, def: "Fuel tank shaped to the side of the fuselage, adding range with little extra drag." }
+- { term: CWB, full: Conformal Weapons Bay, def: "The Silent Eagle's CFT-shaped fairing that carried weapons internally." }
+- { term: JDAM, full: Joint Direct Attack Munition, def: "GPS/INS tail kit that turns an unguided bomb into a precision weapon." }
+- { term: SDB, full: Small Diameter Bomb, def: "250 lb-class precision glide bomb (GBU-39)." }
+- { term: SLAM-ER, full: Standoff Land Attack Missile-Expanded Response, def: "Long-range land-attack missile derived from Harpoon." }
+- { term: IRST, full: Infrared search and track, def: "Passive sensor that finds aircraft by their heat, without emitting." }
+- { term: JHMCS, full: Joint Helmet Mounted Cueing System, def: "Helmet display that lets the pilot point sensors and weapons by looking." }
 - { term: JSF, full: Joint Strike Fighter, def: "The program that produced the F-35." }
 - { term: LOAN, full: "Low Observable Axisymmetric Nozzle (also reported as Asymmetric)", def: "Stealthy F-16 exhaust nozzle tested in the 1990s for the JSF program." }
 - { term: J/IST, full: JSF Integrated Subsystems Technology, def: "Program that flight-tested the F-35's electric actuators and power system on an F-16." }

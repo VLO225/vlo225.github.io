@@ -10,6 +10,7 @@ tags:
   - f-35
   - flight-test
   - lockheed-martin
+series: "F-16 Testbeds for the F-35"
 pinned: false
 sources:
   - "Lockheed Martin chart, \"Affordable, High-Performance Baseline for PWSC\" (image shared by @VLO225)"
