@@ -2,6 +2,7 @@
 title: "F-15SE Silent Eagle: Boeing's Stealthy Strike Eagle"
 type: historical
 date: 2026-12-10 00:05:00
+link: https://x.com/VLO225/status/1764642532607029325
 image: /media/f-15se/f15se-01-overview.jpg
 year: 2009
 era: "2009–2013 · export F-15 offered to South Korea and Japan"
@@ -81,7 +82,7 @@ In 2009 Boeing pitched a **stealthier F-15** to export customers who couldn't bu
 
 ![Silent Eagle International F-15 versus 5th Gen](/media/f-15se/f15se-06-vs-5th-gen.jpg)
 
-Even Boeing only ever claimed stealth from the **front**, against fighter radars. Canted tails, coatings and internal bays can't hide the F-15's big inlets, its engine faces from other angles or its sheer size. The realistic best case, as someone I know put it, is roughly **F-16 ("Viper") level** frontal RCS: a real improvement for an F-15, but nowhere near an F-35.
+Even Boeing only ever claimed stealth from the **front**, against fighter radars. Canted tails, coatings and internal bays can't hide the F-15's big inlets, its engine faces from other angles or its sheer size. The realistic best case, as [@the_engi_nerd](https://x.com/the_engi_nerd), who worked in the industry, put it in a reply under the original post, is roughly a **"UHG Viper"**: an F-16 with the **Have Glass** radar-absorbent treatment. That's a real improvement for an F-15, but nowhere near an F-35.
 
 ---
 

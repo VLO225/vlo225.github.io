@@ -47,6 +47,7 @@
 - { term: IFF, full: Identification friend or foe }
 - { term: ECM, full: Electronic countermeasures, def: "Jamming and deception against enemy radars and seekers." }
 - { term: RCS, full: Radar cross-section, def: "How big a target looks to radar; stealth design shrinks it." }
+- { term: Have Glass, full: Have Glass, def: "US Air Force programme that coats F-16s with radar-absorbent material and a gold-tinted canopy to cut their radar cross-section." }
 - { term: LO, full: Low observable, def: "Stealthy: hard to detect by radar, infrared or other sensors." }
 - { term: DSI, full: Diverterless supersonic inlet, def: "Engine inlet with a bump instead of a boundary-layer diverter; lighter and stealthier." }
 - { term: AEW, full: Airborne early warning }
