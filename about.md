@@ -19,7 +19,7 @@ Every entry gets a file number by type:
 - **HX**: historical finds such as documents, photographs and archival material, placed on the [timeline]({{ '/timeline/' | relative_url }})
 - **IX**: interactives, explorable 3D models you can rotate and play through
 
-You can search everything, filter by type or tag, and follow new entries through the [RSS feed]({{ '/feed.xml' | relative_url }}).
+You can search the full text of every entry, filter by type or tag, browse by [topic]({{ '/topics/' | relative_url }}), read multi-part series in order, and follow new entries through the [RSS feed]({{ '/feed.xml' | relative_url }}).
 
 ## Sources and corrections
 

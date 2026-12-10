@@ -1,27 +1,21 @@
 # Defense Desk Archive
 
-A public, searchable archive of your threads, charts and historical finds. It's free to host on GitHub Pages and anyone can read it without an account.
+The public, searchable archive of [@VLO225](https://x.com/VLO225)'s threads, charts, historical finds and interactives, live at **https://vlo225.github.io**.
 
 ## What's in it
 
-- **Archive page**: search (press `/`), filter by Threads, Charts or Historical, filter by tag, and sort. Filters stay in the address, so `yoursite/?tag=artillery` is a shareable link.
-- **A page for every entry**, numbered TH-0001, CH-0001 or HX-0001. When you post the link on X it shows a large preview card with your cover image.
-- **Threads** are shown post by post, numbered 1/n, 2/n.
-- **Charts and photos** open in a lightbox with a download button.
-- **Timeline** of historical finds, ordered by year.
-- **Series**: give several entries the same series name and they link to each other ("part 2 of 4").
-- **Related entries** chosen by shared tags, plus Copy link and Copy citation buttons.
-- **RSS feed** at `/feed.xml` and a sitemap, so followers can subscribe and search engines can find entries.
+- **Homepage**: featured (pinned) entries, topic tiles, series reading lists, then every entry, 12 at a time.
+- **Search**: full text of every entry, typo tolerant, best matches first. Press `/` on any page. Filters stay in the address, so `?tag=aegis` is a shareable link.
+- **Topics** at `/topics/`: each topic collects every entry carrying any of its tags. Edit them in `_data/topics.yml`.
+- **A page for every entry**, numbered TH (threads), CH (charts), HX (historical) or IX (interactives), with a large preview card when posted on X.
+- **Threads** shown post by post; **charts and photos** open in a lightbox.
+- **Series**: entries with the same series name link to each other and get a side panel.
+- **Timeline** of key dates and historical finds.
+- **RSS feed** at `/feed.xml`, sitemap, visit counter (GoatCounter), dark mode.
 
-## One-time setup (about 10 minutes)
+## How it publishes
 
-1. **Create a GitHub account** if you don't have one.
-2. **Make a new repository** named `<your-username>.github.io` (public). With that name the site lives at `https://<your-username>.github.io`.
-3. **Upload these files**: on the repo page click *Add file → Upload files*, drag in everything from this folder, then commit. The `.pages.yml` file starts with a dot, so check it went up.
-4. **Turn on Pages**: go to *Settings → Pages*, set *Source* to "Deploy from a branch", choose the `main` branch and the `/ (root)` folder, then save. The site goes live in a minute or two.
-5. **Edit `_config.yml`** (click it, then the pencil icon): set `title`, `description`, `author`, `x_handle`, `twitter.username` and `url`.
-   If you named the repo something other than `<username>.github.io`, also set `baseurl: "/repo-name"`.
-6. Fill in `about.md` the same way.
+Every change to `main` (including saves from Pages CMS) runs `.github/workflows/pages.yml`, which makes the share cards, builds the site with Jekyll, builds the search index with Pagefind and publishes to GitHub Pages (*Settings → Pages → Source: GitHub Actions*). If a change doesn't show up, open the *Actions* tab and press *Run workflow*.
 
 ## Adding entries
 
@@ -34,11 +28,11 @@ Add a file to `_entries/` named like `2026-11-24-my-thread-title.md`:
 ```markdown
 ---
 title: "Why 155mm output still lags demand"
-type: thread            # thread | chart | historical
+type: thread            # thread | chart | historical | interactive
 date: 2026-11-24
 link: https://x.com/yourhandle/status/123
 image: /media/155-output.png     # upload images to the media/ folder
-tags: [artillery, production]
+tags: [industrial-base, missiles]   # pick from the existing tags where possible
 series: "Shell production"       # optional
 sources:
   - "Report name, publisher, date — https://link"
@@ -81,6 +75,8 @@ The entry page shows the screenshot with a **Launch interactive** button, so the
 
 ## Housekeeping
 
-- **Delete the three example entries** in `_entries/` (they're marked "delete me") and `media/example-chart.png`.
+- **Tags**: Pages CMS offers the existing tags as a dropdown. Reuse them where you can; a new tag only joins a topic once it's added to `_data/topics.yml`.
+- **Pinned** entries appear in the homepage's Featured strip (up to three).
 - File numbers are assigned by date order within each type. To fix one permanently, add `number: 12` to that entry.
+- Unbuilt proposals: add `status: proposal` to show the "Unbuilt proposal" label.
 - Images: PNG or JPG around 1200×675 make the best X preview cards.

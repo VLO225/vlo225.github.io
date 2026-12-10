@@ -27,7 +27,7 @@ Many entries include images, charts or excerpts from other sources, such as gove
 
 ## Third-party assets
 
-3D models in the interactives come from Sketchfab and were converted and reduced for the web. Each interactive also lists its credits in its own footer and on its entry page.
+Some 3D models in the interactives come from Sketchfab and were converted and reduced for the web; the rest were built by @{{ site.x_handle }} or generated in code. Each interactive also lists its credits in its own footer or Sources panel.
 
 **[Layered Defense in 3D (Advanced)]({{ '/entries/2026-11-30-layered-defense-in-3d-advanced/' | relative_url }})**
 
@@ -46,11 +46,17 @@ Many entries include images, charts or excerpts from other sources, such as gove
 - Weapons modelled from public photos
 - Terrain: Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA
 
+**[India's Layered Air & Missile Defence in 3D]({{ '/entries/2026-12-10-india-layered-air-missile-defence-3d/' | relative_url }})**
+
+- S-400 launcher model: built by @{{ site.x_handle }}; other models generated in code
+- Map: [Natural Earth](https://www.naturalearthdata.com/), public domain, with India's official boundary; terrain stylised, relief exaggerated
+
 **Software and fonts**
 
 - 3D rendering: [three.js](https://threejs.org/), MIT License
 - Fonts: Barlow, Barlow Condensed and IBM Plex, under the SIL Open Font License
 - Site built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages
+- Search: [Pagefind](https://pagefind.app/), MIT License
 
 ## Corrections
 
@@ -58,7 +64,7 @@ Spotted an error, or have a better source? Email (see [Contact]({{ '/about/#cont
 
 ## Privacy
 
-This site does not use cookies, does not ask you for any information, and has no accounts or comments.
+This site does not use cookies, does not ask you for any information, and has no accounts or comments. Search runs entirely in your browser; what you type is not sent anywhere.
 
 Visits are counted with [GoatCounter](https://www.goatcounter.com/), a privacy-friendly counter that stores no personal data and does not track you across other sites. The site is hosted on GitHub Pages, and fonts load from Google Fonts. As with any website, those services may log basic technical information such as your IP address under their own privacy policies.
 
