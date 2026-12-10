@@ -127,3 +127,10 @@
 - { term: SAC, full: Strategic Air Command, def: "USAF command for nuclear bombers and ICBMs until 1992." }
 - { term: AWG-9, full: Hughes AN/AWG-9 radar and fire-control system, def: "Long-range system built to guide the AIM-54 Phoenix; flew on the F-111B and F-14." }
 - { term: EMP, full: Electromagnetic pulse, def: "Surge from a nuclear burst that can damage unprotected electronics." }
+- { term: ONR, full: Office of Naval Research, def: "The US Navy's science and technology funding agency." }
+- { term: LRASM, full: Long Range Anti-Ship Missile, def: "AGM-158C, a stealthy subsonic anti-ship missile developed from JASSM-ER." }
+- { term: NTU, full: New Threat Upgrade, def: "1980s upgrade to US cruiser and destroyer air defence: SPS-48E/F radar, better fire control and SM-2." }
+- { term: CODOG, full: Combined diesel or gas turbine, def: "Diesels for cruising, gas turbines for speed, never both at once." }
+- { term: CODAD, full: Combined diesel and diesel, def: "Propulsion using diesel engines only, with extra diesels clutched in for speed." }
+- { term: ASW, full: Anti-submarine warfare }
+- { term: AAW, full: Anti-air warfare }
