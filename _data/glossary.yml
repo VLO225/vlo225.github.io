@@ -138,3 +138,10 @@
 - { term: AWACS, full: Airborne Warning and Control System, def: "Radar aircraft that watches the airspace and directs fighters, such as the E-3." }
 - { term: AFAS, full: Advanced Field Artillery System, def: "US Army future self-propelled howitzer requirement of the late 1980s; became Crusader." }
 - { term: NBC, full: Nuclear, biological and chemical }
+- { term: STOL, full: Short take-off and landing }
+- { term: AFTI, full: Advanced Fighter Technology Integration, def: "1970s–80s USAF flight-research programme for new fighter control modes; flown on the AFTI/F-16 and AFTI/F-111." }
+- { term: LANTIRN, full: Low Altitude Navigation and Targeting Infrared for Night, def: "Pair of pods (navigation and targeting) that let the F-15E and F-16 fly and attack at low level at night." }
+- { term: HARM, full: High-speed Anti-Radiation Missile, def: "AGM-88, a missile that homes on enemy radar emissions." }
+- { term: JTIDS, full: Joint Tactical Information Distribution System, def: "The jam-resistant radio terminal behind the Link 16 data link." }
+- { term: F-X, full: Fighter Experimental, def: "USAF 1965–69 requirement for an F-4 replacement; won by McDonnell Douglas and became the F-15. Not to be confused with South Korea's later F-X fighter buys." }
+- { term: TOGW, full: Take-off gross weight }
