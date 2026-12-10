@@ -145,3 +145,14 @@
 - { term: JTIDS, full: Joint Tactical Information Distribution System, def: "The jam-resistant radio terminal behind the Link 16 data link." }
 - { term: F-X, full: Fighter Experimental, def: "USAF 1965–69 requirement for an F-4 replacement; won by McDonnell Douglas and became the F-15. Not to be confused with South Korea's later F-X fighter buys." }
 - { term: TOGW, full: Take-off gross weight }
+- { term: ATF, full: Advanced Tactical Fighter, def: "USAF programme that began in the 1970s and produced the F-22." }
+- { term: NATF, full: Naval Advanced Tactical Fighter, def: "Planned Navy carrier version of the ATF, cancelled in 1991." }
+- { term: Dem/Val, full: Demonstration and validation, def: "Acquisition phase where competing designs are built or tested before one is picked for full development." }
+- { term: EMD, full: Engineering and manufacturing development, def: "Acquisition phase after a design is picked, where the production version is finished and tested." }
+- { term: RFI, full: Request for information }
+- { term: ORI, full: Operational Readiness Inspection }
+- { term: LHX, full: Light Helicopter Experimental, def: "1980s U.S. Army programme for a new light scout and attack helicopter; it produced the RAH-66 Comanche." }
+- { term: NOTAR, full: No tail rotor, def: "McDonnell Douglas anti-torque system that uses air blown through the tail boom instead of a tail rotor." }
+- { term: ARTI, full: Advanced Rotorcraft Technology Integration }
+- { term: SUAWACS, full: Soviet AWACS, def: "Shorthand in a 1980 SR-71 study for the Soviet airborne warning aircraft then coming, the A-50 Mainstay." }
+- { term: SIOP, full: Single Integrated Operational Plan, def: "The U.S. general nuclear war plan." }
