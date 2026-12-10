@@ -10,7 +10,7 @@ tags:
   - air-defense
   - f-35
   - s-400
-pinned: false
+pinned: true
 sources:
   - "Scenario after a widely shared 2011 industry briefing slide; network, ranges, losses and package sizes are notional"
   - "Weapons modelled from public photos and the 40N6E maker's sheet"
