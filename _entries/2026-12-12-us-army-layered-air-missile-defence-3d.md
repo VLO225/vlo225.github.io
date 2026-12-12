@@ -1,0 +1,39 @@
+---
+title: "US Army Layered Air & Missile Defence in 3D"
+type: interactive
+date: 2026-12-12
+embed: /interactives/us-army-air-defence/
+embed_size: 0.7 MB
+tags:
+  - us-army
+  - air-defense
+  - missile-defense
+  - patriot
+  - thaad
+  - sm-6
+pinned: true
+sources:
+  - "[CRS IF12397: Army short-range air defense](https://www.everycrsreport.com/files/2026-04-28_IF12397_135f31284ea6fe4ec88885aae6b4fd465f2ff712.html)"
+  - "[Army Recognition: SGT Stout M-SHORAD](https://www.armyrecognition.com/military-products/army/air-defense-systems/air-defense-vehicles/sgt-stout-m-shorad)"
+  - "[Defense News: NGSRI to replace Stinger, June 2026](https://www.defensenews.com/industry/techwatch/2026/06/05/the-us-army-wants-thousands-of-air-defense-missiles-to-replace-the-stinger/)"
+  - "[Army Recognition: Avenger still in Pacific service, 2026](https://www.armyrecognition.com/news/army-news/2026/u-s-army-still-relies-on-avenger-air-defense-for-mobile-short-range-protection-in-the-pacific)"
+  - "[Wikipedia: FIM-92 Stinger](https://en.wikipedia.org/wiki/FIM-92_Stinger)"
+  - "[army.mil: C-RAM](https://www.army.mil/article/78724) and [Wikipedia: Phalanx C-RAM](https://en.wikipedia.org/wiki/Phalanx_C-RAM)"
+  - "[Wikipedia: MIM-104 Patriot](https://en.wikipedia.org/wiki/MIM-104_Patriot)"
+  - "[Lockheed Martin: PAC-3 MSE fast facts](https://sustainability.lockheedmartin.com/content/dam/lockheed-martin/mfc/documents/business-area-landing/26-01176-IAMD-PAC-3-MSE-Fast-Facts.pdf)"
+  - "[Army Recognition: first Patriot battery certified on IBCS, Nov 2026](https://www.armyrecognition.com/news/army-news/2026/u-s-army-certifies-first-operational-patriot-air-defense-missile-battery-with-new-command-system)"
+  - "[CRS IF12645: THAAD](https://www.everycrsreport.com/files/2026-06-23_IF12645_bf58c974b8c231dea319df32665f04db86b83212.html)"
+  - "[CRS IF12135: Typhon / Mid-Range Capability](https://www.everycrsreport.com/files/2026-04-20_IF12135_404a169e1db52dd1793b0baf381f04f2dc9d938a.html)"
+  - "[Wikipedia: SM-6](https://en.wikipedia.org/wiki/RIM-174_Standard_ERAM)"
+  - "Models procedural"
+---
+Eight engagements run at once on one clock against a notional US Army airbase: **rockets, drones, an attack helicopter, a cruise missile, a strike jet and two ballistic missiles**, from the C-RAM gun and Stinger through Avenger, SGT Stout and Patriot (PAC-2 GEM-T and PAC-3 MSE) up to THAAD, with the Army's SM-6 (Typhon) shown for reference.
+
+**What you can do:**
+- Switch any engagement or layer off, and click a layer for its details and sources.
+- Jump between views: overview, the airbase, short range, Patriot and THAAD/BMD, and switch between day, dusk and night lighting.
+- Show the **ground-radar blind zone** (where a 50 m cruise missile appears only about 38 km from the Patriot radar), the sensor-to-shooter links through **IBCS and FAAD C2**, and clouds and atmosphere layers for where each layer fights.
+- Tick **True scale** to see why both axes are log-scaled, and **Earth curvature** to see the ground fall away.
+- Scroll or pinch to zoom toward the pointer, or double-click to fly in.
+
+*An educational visualisation, not a simulator. Envelopes are approximate and intercept geometry is illustrative; sources are as of December 2026.*
