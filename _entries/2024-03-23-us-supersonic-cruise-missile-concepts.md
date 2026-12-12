@@ -9,6 +9,7 @@ year: 2011
 era: "1997–2022 · US high-speed strike missile programmes"
 tags:
   - missiles
+  - ramjet
   - cruise-missiles
   - usn
   - hypersonics

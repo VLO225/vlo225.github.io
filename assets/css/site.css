@@ -316,10 +316,6 @@ button, input, select { font: inherit; color: inherit; }
 .topbar nav { align-items: center; }
 
 /* ── tweet images side by side, like X ── */
-.imggrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 12px 0; max-width: 640px; }
-.imggrid img { width: 100%; height: 100%; max-height: none; aspect-ratio: 4 / 3; object-fit: contain; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; margin: 0; display: block; }
-.imggrid.n3 img:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
-.imggrid.odd:not(.n3) img:last-child { grid-column: span 2; aspect-ratio: 8 / 3; }
 
 /* ── reading aids ── */
 .readbar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent; pointer-events: none; }
@@ -439,3 +435,37 @@ abbr.gl:hover, abbr.gl:focus { text-decoration-color: var(--accent); outline: no
 .body > table th, .body > table td { border-bottom: 1px solid var(--line); padding: 7px 16px 7px 0; text-align: left; vertical-align: top; white-space: nowrap; }
 .body > table th { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
 .body > table td:first-child { color: var(--muted); }
+
+/* ── Card thumbnails: drawings and charts on white are shown whole, not cropped ── */
+img.thumb.fit { object-fit: contain; background: #fff; padding: 6px; box-sizing: border-box; }
+
+/* ── Image runs inside entries: justified rows, equal heights, no letterboxing ── */
+.imggrid { display: flex; flex-direction: column; gap: 6px; margin: 14px 0; max-width: 100%; }
+.imgrow { display: flex; gap: 6px; }
+.imggrid .imgrow img { flex: 1.5 1 0; width: 0; min-width: 0; height: auto; max-height: none; aspect-ratio: 1.5; object-fit: cover; margin: 0; display: block; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; }
+
+/* ── Series shelf: first 6 (3 on phones) until "Show all" ── */
+.serieslist:not(.open) .sbox.sx6 { display: none; }
+.sl-more { display: flex; justify-content: center; margin-top: 14px; }
+@media (min-width: 701px) { .sl-more.fits { display: none; } }
+@media (max-width: 700px) { .serieslist:not(.open) .sbox.sx3 { display: none; } }
+
+/* ── Start here ── */
+.sh-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.sh { display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--t-thread); border-radius: 5px; overflow: hidden; color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.sh:hover { border-color: var(--hover-line); box-shadow: 0 6px 20px rgba(21, 32, 26, .07); }
+.sh.k-chart { border-top-color: var(--t-chart); } .sh.k-historical { border-top-color: var(--t-hist); } .sh.k-interactive { border-top-color: var(--t-ix); }
+.sh-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--soft); border-bottom: 1px solid var(--line); }
+.sh-txt { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px 12px; }
+.sh-n { font-size: 11px; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+.sh-txt b { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.08; text-wrap: balance; }
+.sh-why { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+@media (max-width: 980px) { .sh-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .sh-list { grid-template-columns: 1fr; gap: 8px; }
+  .sh { flex-direction: row; border-top-width: 1px; border-left: 3px solid var(--t-thread); }
+  .sh.k-chart { border-left-color: var(--t-chart); } .sh.k-historical { border-left-color: var(--t-hist); } .sh.k-interactive { border-left-color: var(--t-ix); }
+  .sh-img { width: 96px; flex: none; aspect-ratio: auto; height: auto; min-height: 84px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .sh-txt { padding: 8px 10px; gap: 3px; } .sh-txt b { font-size: 17px; }
+}
+.shelf-h h2 { white-space: nowrap; } .shelf-h { flex-wrap: wrap; }

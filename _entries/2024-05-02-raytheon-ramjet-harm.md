@@ -9,6 +9,8 @@ year: 2005
 era: "1997–2009 · ramjet HARM successor studies"
 tags:
   - missiles
+  - anti-radiation
+  - ramjet
   - usn
   - usaf
   - what-if

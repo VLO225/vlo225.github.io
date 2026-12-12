@@ -288,8 +288,22 @@ document.querySelectorAll(".embed").forEach((fig) => {
     const flush = () => {
       if (run.length > 1) {
         const g = document.createElement("div");
-        g.className = "imggrid n" + run.length + (run.length % 2 ? " odd" : "");
-        run[0].before(g); run.forEach((p) => { g.appendChild(p.firstElementChild); p.remove(); });
+        g.className = "imggrid n" + run.length;
+        run[0].before(g);
+        const imgs = run.map((p) => { const i = p.firstElementChild; p.remove(); return i; });
+        // rows of up to 3, as even as possible (4 → 2+2, 5 → 3+2, 7 → 3+2+2)
+        const rows = Math.ceil(imgs.length / 3), base = Math.floor(imgs.length / rows), extra = imgs.length % rows;
+        let at = 0;
+        for (let r = 0; r < rows; r++) {
+          const row = document.createElement("div"); row.className = "imgrow";
+          const take = base + (r < extra ? 1 : 0);
+          imgs.slice(at, at + take).forEach((i) => {
+            const fit = () => { if (i.naturalWidth) { const ar = i.naturalWidth / i.naturalHeight; i.style.flex = ar + " 1 0"; i.style.aspectRatio = ar; } };
+            if (i.complete) fit(); else i.addEventListener("load", fit, { once: true });
+            row.appendChild(i);
+          });
+          at += take; g.appendChild(row);
+        }
       }
       run = [];
     };
@@ -406,4 +420,38 @@ document.querySelectorAll(".email-reveal").forEach((box) => {
     });
     if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.classList.add("hit-term"); }
   }
+})();
+
+// ── Thumbnails: show drawings and charts (mostly white edges) whole instead of cropped ──
+(() => {
+  const c = document.createElement("canvas"); c.width = 40; c.height = 24;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  const check = (img) => {
+    try {
+      ctx.clearRect(0, 0, 40, 24); ctx.drawImage(img, 0, 0, 40, 24);
+      const d = ctx.getImageData(0, 0, 40, 24).data; let edge = 0, light = 0;
+      for (let y = 0; y < 24; y++) for (let x = 0; x < 40; x++) {
+        if (x > 1 && x < 38 && y > 1 && y < 22) continue;
+        const k = (y * 40 + x) * 4, r = d[k], g = d[k + 1], b = d[k + 2]; edge++;
+        if (Math.min(r, g, b) > 222 && Math.max(r, g, b) - Math.min(r, g, b) < 24) light++;
+      }
+      if (light / edge > 0.6) img.classList.add("fit");
+    } catch (e) { /* cross-origin or not decoded: leave as is */ }
+  };
+  document.querySelectorAll("img.thumb").forEach((img) => {
+    if (img.complete && img.naturalWidth) check(img); else img.addEventListener("load", () => check(img), { once: true });
+  });
+})();
+
+// ── Series shelf: show all ──
+(() => {
+  const b = document.getElementById("series-more"), list = document.querySelector(".serieslist");
+  if (!b || !list) return;
+  if (+b.dataset.n <= 6) b.parentElement.classList.add("fits");
+  b.addEventListener("click", () => {
+    const open = list.classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+    b.textContent = open ? "Show fewer series" : "Show all " + b.dataset.n + " series";
+    if (!open) list.scrollIntoView({ block: "nearest" });
+  });
 })();

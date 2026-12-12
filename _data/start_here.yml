@@ -1,0 +1,12 @@
+# "Start here" box on the home page: five entries for first-time visitors.
+# Each item names an entry file in _entries (without .md) and a one-line reason to read it.
+- entry: 2026-07-03-zumwalt-class-saga
+  why: "How a 32-ship stealth destroyer plan ended at three ships. The long-read X Article."
+- entry: 2024-08-01-typhon-radar-system
+  why: "Part 1 of Road to Aegis: the radar that came before Aegis."
+- entry: 2026-12-10-india-layered-air-missile-defence-3d
+  why: "A 3D model you can rotate, showing India's layered air defences in action."
+- entry: 2026-12-10-usn-combat-systems-evolution
+  why: "Seventy years of US Navy fleet air defence on one chart."
+- entry: 2023-12-16-original-arleigh-burke-flight-iii-proposal
+  why: "Where the unbuilt-designs files began: the first Flight III."

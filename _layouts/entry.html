@@ -101,14 +101,7 @@ layout: default
   </nav>
   {%- endif %}
 
-  {%- assign related = "" | split: "" -%}
-  {%- for other in site.entries -%}
-    {%- if other.url != page.url and related.size < 3 -%}
-      {%- assign hit = false -%}
-      {%- for t in page.tags %}{% if other.tags contains t %}{% assign hit = true %}{% endif %}{% endfor -%}
-      {%- if hit %}{% assign related = related | push: other %}{% endif -%}
-    {%- endif -%}
-  {%- endfor -%}
+  {%- assign related = page.related -%}
   {%- if related.size > 0 %}
   <h2 class="section-h">Related in the archive</h2>
   <div class="grid related">{% for r in related %}{% include card.html e=r %}{% endfor %}</div>

@@ -64,6 +64,28 @@ title: Archive
 {%- assign pinned = all | where: "pinned", true -%}
 {%- assign serieslist = site.entries | where_exp: "e", "e.series" | group_by: "series" -%}
 <div id="home-extra">
+  {%- if site.data.start_here %}
+  <section class="wrap shelf starthere" aria-labelledby="h-start">
+    <div class="shelf-h"><h2 id="h-start">Start here</h2><span class="mono">new to the archive? five good first reads</span></div>
+    <ol class="sh-list">
+      {%- for s in site.data.start_here %}
+      {%- assign surl = "/entries/" | append: s.entry | append: "/" -%}{%- assign e = site.entries | where: "url", surl | first -%}
+      {%- if e %}
+      {%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
+      <li><a class="sh k-{{ e.type }}" href="{{ e.url | relative_url }}">
+        {%- if e.image %}<img class="sh-img thumb" src="{{ e.image | relative_url }}" alt="" loading="lazy">{% endif %}
+        <span class="sh-txt">
+          <span class="sh-n mono">{{ forloop.index }} · <span class="kind {{ e.type }}">{{ cat }}</span></span>
+          <b>{{ e.title }}</b>
+          <span class="sh-why">{{ s.why }}</span>
+        </span>
+      </a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
   {%- if pinned.size > 0 %}
   <section class="wrap shelf" aria-labelledby="h-feat">
     <div class="shelf-h"><h2 id="h-feat">Featured</h2></div>
@@ -87,7 +109,7 @@ title: Archive
       {%- assign sgroups = serieslist | sort: "size" | reverse -%}
       {%- for g in sgroups %}
       {%- assign parts = g.items | sort: "date" -%}
-      <div class="sbox">
+      <div class="sbox{% if forloop.index > 3 %} sx3{% endif %}{% if forloop.index > 6 %} sx6{% endif %}">
         <div class="sbox-h"><b>{{ g.name }}</b><span class="mono">{{ parts.size }} parts</span></div>
         <ol>
           {%- for p in parts %}<li><a href="{{ p.url | relative_url }}"><span class="kind {{ p.type }} mono">{% include catno.html e=p %}</span> {{ p.title }}</a></li>{% endfor %}
@@ -96,6 +118,9 @@ title: Archive
       </div>
       {%- endfor %}
     </div>
+    {%- if sgroups.size > 3 %}
+    <div class="sl-more"><button class="btn" id="series-more" type="button" aria-expanded="false" data-n="{{ sgroups.size }}">Show all {{ sgroups.size }} series</button></div>
+    {%- endif %}
   </section>
   {%- endif %}
 </div>
