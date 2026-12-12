@@ -13,7 +13,7 @@
   g.append("path").datum(d3.geoGraticule10()).attr("class", "m-grat").attr("d", path);
   const land = g.append("g");
   const draw = async (file) => {
-    const topo = await (await fetch(base + "assets/vendor/" + file)).json();
+    const topo = await (await fetch(base + "assets/lib/" + file)).json();
     const fc = topojson.feature(topo, topo.objects.countries);
     land.selectAll("path").remove();
     land.selectAll("path").data(fc.features).join("path").attr("class", "m-land").attr("d", path);
