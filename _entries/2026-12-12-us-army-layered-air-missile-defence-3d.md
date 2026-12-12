@@ -4,6 +4,7 @@ type: interactive
 date: 2026-12-12
 embed: /interactives/us-army-air-defence/
 embed_size: 2.6 MB
+image: /media/interactives/us-army-air-defence.jpg
 tags:
   - us-army
   - air-defense
