@@ -5,6 +5,10 @@ date: 2026-12-10
 embed: /interactives/india-layered-air-defence/
 embed_size: 2 MB
 image: /media/interactives/india-layered-air-defence.jpg
+location:
+  lat: 28.61
+  lon: 77.21
+  name: "Delhi NCR, India"
 tags:
   - india
   - missile-defense

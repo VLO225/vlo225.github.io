@@ -1,0 +1,29 @@
+---
+title: Corrections
+description: Every correction and update made to archive entries, newest first.
+permalink: /corrections/
+---
+{%- assign rows = "" | split: "" -%}
+{%- for e in site.entries -%}{%- for c in e.corrections -%}
+  {%- capture r -%}{{ c.date | date: "%Y-%m-%d" }}~~{{ c.text }}~~{{ e.url }}{%- endcapture -%}
+  {%- assign rows = rows | push: r -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign rows = rows | sort | reverse -%}
+<section class="mast">
+  <div class="wrap">
+    <p class="eyebrow mono">Corrections log · {{ rows.size }} on record</p>
+    <h1>Corrections</h1>
+    <p class="lede">When I get something wrong, I fix it in the open. Each entry below was corrected or updated after it was first posted; the original mistake and the fix are explained on the entry itself.</p>
+  </div>
+</section>
+<section class="wrap">
+  {%- if rows.size == 0 %}<p>No corrections yet.</p>{% else %}
+  <ol class="fixlog">
+    {%- for r in rows %}{% assign p = r | split: "~~" %}{% assign e = site.entries | where: "url", p[2] | first %}
+    {%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
+    <li><time class="mono">{{ p[0] | date: "%d %b %Y" | upcase }}</time><div><a href="{{ e.url | relative_url }}"><span class="kind {{ e.type }} mono">{{ cat }}</span> <b>{{ e.title }}</b></a><p>{{ p[1] }}</p></div></li>
+    {%- endfor %}
+  </ol>
+  {%- endif %}
+  <p class="map-note mono">Spotted a mistake? <a href="{{ '/about/#contact' | relative_url }}">Tell me</a> and I'll check it.</p>
+</section>

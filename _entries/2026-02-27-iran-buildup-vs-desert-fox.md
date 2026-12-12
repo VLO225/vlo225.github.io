@@ -6,6 +6,13 @@ image: /media/iran-vs-desert-fox/iran-vs-desert-fox-air-roles.png
 gallery:
   - /media/iran-vs-desert-fox/iran-vs-desert-fox-air-types.png
   - /media/iran-vs-desert-fox/iran-vs-desert-fox-naval.png
+corrections:
+  - date: 2026-12-10
+    text: "Fixed figures from my original charts: 1998 stealth (0, not 36 F-117s), allied aircraft, EA-6Bs, tankers, carriers, destroyers and cruisers; 2026 stealth (53, not 68) and tankers."
+location:
+  lat: 26.5
+  lon: 52.0
+  name: "Persian Gulf"
 tags:
   - iran
   - usaf

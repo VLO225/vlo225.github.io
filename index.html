@@ -76,7 +76,7 @@ title: Archive
       {%- if e %}
       {%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
       <li><a class="sh k-{{ e.type }}" href="{{ e.url | relative_url }}">
-        {%- if e.image %}<img class="sh-img thumb" src="{{ e.image | relative_url }}" alt="" loading="lazy">{% endif %}
+        {%- assign timg = e.thumb | default: e.image -%}{%- if timg %}<img class="sh-img thumb" src="{{ timg | relative_url }}" alt="" loading="lazy">{% endif %}
         <span class="sh-txt">
           <span class="sh-n mono">{{ forloop.index }} · <span class="kind {{ e.type }}">{{ cat }}</span></span>
           <b>{{ e.title }}</b>
@@ -89,14 +89,28 @@ title: Archive
   </section>
   {%- endif %}
 
-  {%- if pinned.size > 0 %}
+  {%- comment -%} Featured: one of each kind where possible: newest pinned interactive, newest satellite map, newest pinned (or newest) thread/chart/historical {%- endcomment -%}
+  {%- assign f1 = pinned | where: "type", "interactive" | first -%}
+  {%- assign f2 = all | where: "type", "satellite" | first -%}
+  {%- assign f3 = nil -%}
+  {%- for e in pinned %}{% if f3 == nil and e.type != "interactive" and e.type != "satellite" %}{% assign f3 = e %}{% endif %}{% endfor -%}
+  {%- if f3 == nil %}{% for e in all %}{% if f3 == nil %}{% if e.type == "chart" or e.type == "thread" %}{% assign f3 = e %}{% endif %}{% endif %}{% endfor %}{% endif -%}
+  {%- assign feat = "" | split: "" -%}
+  {%- if f1 %}{% assign feat = feat | push: f1 %}{% endif -%}{%- if f2 %}{% assign feat = feat | push: f2 %}{% endif -%}{%- if f3 %}{% assign feat = feat | push: f3 %}{% endif -%}
+  {%- for e in pinned %}{% if feat.size < 3 %}{% unless feat contains e %}{% assign feat = feat | push: e %}{% endunless %}{% endif %}{% endfor -%}
+  {%- if feat.size > 0 %}
   <section class="wrap shelf" aria-labelledby="h-feat">
     <div class="shelf-h"><h2 id="h-feat">Featured</h2></div>
     <div class="grid featgrid">
-      {%- for e in pinned limit: 3 %}{% include card.html e=e %}{% endfor %}
+      {%- for e in feat limit: 3 %}{% include card.html e=e %}{% endfor %}
     </div>
   </section>
   {%- endif %}
+
+  <section class="wrap shelf otd" id="otd" aria-labelledby="h-otd" hidden>
+    <div class="shelf-h"><h2 id="h-otd">On this day</h2><span class="mono" id="otd-sub"></span></div>
+    <div class="otd-list" id="otd-list"></div>
+  </section>
 
   {%- if site.data.topics %}
   <section class="wrap shelf" aria-labelledby="h-topics">
@@ -129,7 +143,7 @@ title: Archive
 </div>
 
 <section class="wrap" id="archive">
-  <div class="shelf-h"><h2 id="h-all">All entries</h2><span class="mono" id="status" role="status"></span></div>
+  <div class="shelf-h"><h2 id="h-all">All entries</h2><span class="st-wrap"><span class="mono" id="status" role="status"></span><button class="st-clear mono" type="button" id="st-clear" hidden>✕ clear</button></span></div>
   {%- if site.entries.size == 0 %}
   <div class="empty">
     <h2>Nothing on file yet</h2>
@@ -139,7 +153,7 @@ title: Archive
   <div class="grid" id="grid">
     {%- for e in all %}{% include card.html e=e %}{% endfor %}
   </div>
-  <div class="empty" id="nomatch" hidden><p>No entries match. Clear the search or pick another filter.</p></div>
+  <div class="empty" id="nomatch" hidden><p>No entries match.</p><p class="nm-sugg" id="nm-sugg" hidden></p><p><button class="btn" type="button" id="nm-clear">Clear search and filters</button></p></div>
   <div class="morebar"><button class="btn" id="more" type="button" hidden>Show more</button></div>
   {%- endif %}
 </section>

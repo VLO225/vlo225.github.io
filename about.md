@@ -18,12 +18,20 @@ Every entry gets a file number by type:
 - **CH**: charts, with notes on the data and where it came from
 - **HX**: historical finds such as documents, photographs and archival material, placed on the [timeline]({{ '/timeline/' | relative_url }})
 - **IX**: interactives, explorable 3D models you can rotate and play through
+- **SI**: satellite imagery, before-and-after change maps of new bases and construction, also placed on the [map]({{ '/map/' | relative_url }})
 
-You can search the full text of every entry, filter by type or tag, browse by [topic]({{ '/topics/' | relative_url }}), read multi-part series in order, and follow new entries through the [RSS feed]({{ '/feed.xml' | relative_url }}).
+You can search the full text of every entry, filter by type or tag, browse by [topic]({{ '/topics/' | relative_url }}), read multi-part series in order, and follow new entries through a feed (see below).
+
+## Follow new entries {#feeds}
+
+A feed (RSS) is a free way to get new entries without checking the site: paste a feed link into a reader app such as Feedly, Inoreader or NetNewsWire and new entries show up there automatically. No account with me, no email list.
+
+- [Everything]({{ '/feed.xml' | relative_url }})
+- [Threads]({{ '/feeds/thread.xml' | relative_url }}) · [Charts]({{ '/feeds/chart.xml' | relative_url }}) · [Historical]({{ '/feeds/historical.xml' | relative_url }}) · [Interactive]({{ '/feeds/interactive.xml' | relative_url }}) · [Satellite]({{ '/feeds/satellite.xml' | relative_url }})
 
 ## Sources and corrections
 
-I cite sources on every entry where I can. If you spot an error or have a better source, email me or message [@VLO225](https://x.com/VLO225) on X. Corrections are welcome.
+I cite sources on every entry where I can. If you spot an error or have a better source, email me or message [@VLO225](https://x.com/VLO225) on X. Corrections are welcome, and every fix is listed on the [corrections log]({{ '/corrections/' | relative_url }}).
 
 ## Contact {#contact}
 

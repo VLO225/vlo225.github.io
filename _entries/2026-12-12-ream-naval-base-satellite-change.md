@@ -3,6 +3,19 @@ title: "Ream Naval Base, Cambodia: China-Funded Rebuild, 2019 vs 2026"
 type: satellite
 date: 2026-12-12 10:20
 image: /media/satellite/ream-naval-base-2019-2026.jpg
+thumb: /media/satellite/ream-naval-base-2019-2026-change.jpg
+compare:
+  before: /media/satellite/ream-naval-base-2019-2026-before.jpg
+  after: /media/satellite/ream-naval-base-2019-2026-after.jpg
+  before_label: "2019-12-10"
+  after_label: "2026-11-23"
+location:
+  lat: 10.511
+  lon: 103.62
+  name: "Ream, Cambodia"
+corrections:
+  - date: 2026-12-12
+    text: "The chart credits AMTI/CSIS for the 363 m pier length; the figure was first published by BlackSky / Craig Singleton (FDD) in July 2023."
 tags:
   - satellite-imagery
   - naval-bases

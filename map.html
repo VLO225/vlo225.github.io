@@ -1,0 +1,36 @@
+---
+title: Map
+description: Every archive entry tied to a place, on one world map. Click a pin to open the entry.
+permalink: /map/
+---
+{%- assign located = site.entries | where_exp: "e", "e.location" | sort: "date" | reverse -%}
+<section class="mast">
+  <div class="wrap">
+    <p class="eyebrow mono">Archive map · {{ located.size }} places</p>
+    <h1>Map</h1>
+    <p class="lede">Every entry tied to a place: new bases in satellite imagery, defended cities, theatres of operation. Scroll or pinch to zoom, drag to pan, click a pin to open the entry.</p>
+  </div>
+</section>
+<section class="wrap mapwrap">
+  <div class="map" id="map" role="application" aria-label="World map of archive entries">
+    <div class="map-btns"><button class="btn" id="map-in" type="button" aria-label="Zoom in">+</button><button class="btn" id="map-out" type="button" aria-label="Zoom out">−</button><button class="btn" id="map-reset" type="button" aria-label="Reset view">⟲</button></div>
+    <div class="map-pop" id="map-pop" hidden></div>
+  </div>
+  <p class="map-key mono"><span class="k-thread">● Thread</span> <span class="k-chart">● Chart</span> <span class="k-historical">● Historical</span> <span class="k-interactive">● Interactive</span> <span class="k-satellite">● Satellite</span></p>
+  <h2 class="section-h">All places</h2>
+  <ol class="map-list">
+    {%- for e in located %}
+    {%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
+    <li id="{{ e.slug }}"><a href="{{ e.url | relative_url }}" data-slug="{{ e.slug }}"><span class="kind {{ e.type }} mono">{{ cat }}</span> <b>{{ e.location.name }}</b> · {{ e.title }}</a></li>
+    {%- endfor %}
+  </ol>
+  <p class="map-note mono">Basemap: Natural Earth via world-atlas (public domain). Positions are the places the entries are about, not exact sites unless stated.</p>
+</section>
+<script id="map-data" type="application/json">[
+{%- for e in located %}{% capture cat %}{% include catno.html e=e %}{% endcapture %}{% assign timg = e.thumb | default: e.image %}
+{"slug": {{ e.slug | jsonify }}, "title": {{ e.title | jsonify }}, "place": {{ e.location.name | jsonify }}, "lat": {{ e.location.lat }}, "lon": {{ e.location.lon }}, "type": {{ e.type | jsonify }}, "cat": {{ cat | strip | jsonify }}, "url": {{ e.url | relative_url | jsonify }}, "img": {% if timg %}{{ timg | relative_url | jsonify }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]</script>
+<script src="{{ '/assets/vendor/d3-7.9.0.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/vendor/topojson-client-3.1.0.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/map.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

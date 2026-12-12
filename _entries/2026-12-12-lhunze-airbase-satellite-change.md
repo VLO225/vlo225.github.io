@@ -3,6 +3,16 @@ title: "Lhunze Airbase, Tibet: Farmland to Airbase Since 2018"
 type: satellite
 date: 2026-12-12 10:00
 image: /media/satellite/lhunze-airbase-2018-2026.jpg
+thumb: /media/satellite/lhunze-airbase-2018-2026-change.jpg
+compare:
+  before: /media/satellite/lhunze-airbase-2018-2026-before.jpg
+  after: /media/satellite/lhunze-airbase-2018-2026-after.jpg
+  before_label: "2018-10-19"
+  after_label: "2026-10-27"
+location:
+  lat: 28.425
+  lon: 92.349
+  name: "Lhunze, Tibet"
 tags:
   - satellite-imagery
   - airbases

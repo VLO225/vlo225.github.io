@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} · Satellite" href="{{ '/feeds/satellite.xml' | relative_url }}">
 </head>
 <body{% if site.goatcounter != "" and site.goatcounter %} data-gc="{{ site.goatcounter }}"{% endif %}>
   <header class="topbar">
@@ -24,6 +25,7 @@
         <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Archive</a>
         <a href="{{ '/topics/' | relative_url }}"{% if page.url contains "/topics/" %} aria-current="page"{% endif %}>Topics</a>
         <a href="{{ '/timeline/' | relative_url }}"{% if page.url == "/timeline/" %} aria-current="page"{% endif %}>Timeline</a>
+        <a href="{{ '/map/' | relative_url }}"{% if page.url == "/map/" %} aria-current="page"{% endif %}>Map</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         {%- if site.x_handle %}<a class="xlink" href="https://x.com/{{ site.x_handle }}" rel="me noopener" target="_blank">@{{ site.x_handle }}</a>{% endif %}
@@ -39,7 +41,7 @@
 
   <footer class="site-foot">
     <div class="wrap">
-      <span>© {{ site.time | date: "%Y" }} {{ site.author }} · {{ site.title }} · <a href="{{ '/about/#contact' | relative_url }}">Contact</a> · <a href="{{ '/glossary/' | relative_url }}">Glossary</a> · <a href="{{ '/notice/' | relative_url }}">Notice &amp; privacy</a></span>
+      <span>© {{ site.time | date: "%Y" }} {{ site.author }} · {{ site.title }} · <a href="{{ '/about/#contact' | relative_url }}">Contact</a> · <a href="{{ '/glossary/' | relative_url }}">Glossary</a> · <a href="{{ '/corrections/' | relative_url }}">Corrections</a> · <a href="{{ '/about/#feeds' | relative_url }}">Feeds</a> · <a href="{{ '/notice/' | relative_url }}">Notice &amp; privacy</a></span>
       <span class="mono">TH threads · CH charts · HX historical · IX interactive · SI satellite</span>
     </div>
   </footer>

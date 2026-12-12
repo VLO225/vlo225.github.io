@@ -3,6 +3,16 @@ title: "Ban Keun, Laos: China's New Joint Airfield Cut From Farmland in 2 Years"
 type: satellite
 date: 2026-12-12 10:10
 image: /media/satellite/ban-keun-laos-2024-2026.jpg
+thumb: /media/satellite/ban-keun-laos-2024-2026-change.jpg
+compare:
+  before: /media/satellite/ban-keun-laos-2024-2026-before.jpg
+  after: /media/satellite/ban-keun-laos-2024-2026-after.jpg
+  before_label: "2024-11-21"
+  after_label: "2026-11-28"
+location:
+  lat: 18.344
+  lon: 102.586
+  name: "Ban Keun, Laos"
 tags:
   - satellite-imagery
   - airbases

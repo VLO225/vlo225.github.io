@@ -128,6 +128,21 @@
       }
       if (extra) extra.hidden = filtered;
       nomatch.hidden = matched.length > 0;
+      const stc = document.getElementById("st-clear"); if (stc) stc.hidden = !filtered;
+      const sug = document.getElementById("nm-sugg");
+      if (sug) {
+        sug.textContent = ""; sug.hidden = true;
+        if (!matched.length && text) {
+          const tags = [...new Set(cards.flatMap(c => c.dataset.tags.split("|").filter(Boolean)))];
+          const ws = text.split(/\s+/).filter(w => w.length > 2);
+          const pick = tags.map(t => [Math.min(...ws.map(w => t.includes(w) || w.includes(t) ? 0 : near(w, t))), t]).filter(x => x[0] <= 2).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]);
+          if (pick.length) {
+            sug.append("Try a tag: ");
+            pick.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "tag"; b.textContent = "#" + t; b.addEventListener("click", () => { st.q = ""; q.value = ""; st.tag = t; apply(); }); sug.append(b, " "); });
+            sug.hidden = false;
+          }
+        }
+      }
       status.textContent = filtered ? `${matched.length} of ${cards.length}${st.tag ? " · #" + st.tag : ""}${text ? " · “" + st.q.trim() + "”" : ""}` : `${cards.length} on file`;
       syncUrl();
     }
@@ -145,6 +160,8 @@
     let timer; q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { st.q = q.value; apply(); }, 120); });
     q.addEventListener("focus", loadPf, { once: true });
     sort.addEventListener("change", () => { st.sort = sort.value; apply(); });
+    const clearAll = () => { st.q = ""; q.value = ""; st.tag = ""; st.type = "all"; apply(); };
+    ["st-clear", "nm-clear"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", clearAll); });
     apply();
   }
 
@@ -175,7 +192,38 @@
     const collect = () => [...document.querySelectorAll(".figs .zoom, .entry .body img, .embed-launch img")]
       .filter((el) => !el.closest(".embed-launch"))
       .map((el) => ({ src: el.dataset.full || el.currentSrc || el.src, alt: (el.querySelector && el.querySelector("img") ? el.querySelector("img").alt : el.alt) || "" }));
+    // Zoom and pan: wheel, pinch, double-click / double-tap, drag
+    let z = 1, tx = 0, ty = 0;
+    const ptrs = new Map(); let pinch0 = 0, z0 = 1, last = null, lastTap = 0;
+    const paint = () => { img.style.transform = z > 1 ? `translate(${tx}px,${ty}px) scale(${z})` : ""; img.classList.toggle("zoomed", z > 1); };
+    const clampPan = () => { const r = img.getBoundingClientRect(), w = r.width / z, h = r.height / z, mx = (w * z - w) / 2, my = (h * z - h) / 2; tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
+    const zoomAt = (nz, cx, cy) => {
+      nz = Math.max(1, Math.min(6, nz));
+      const r = img.getBoundingClientRect(), ox = cx - (r.left + r.width / 2), oy = cy - (r.top + r.height / 2);
+      tx = tx - ox * (nz / z - 1); ty = ty - oy * (nz / z - 1); z = nz;
+      if (z === 1) { tx = ty = 0; } clampPan(); paint();
+    };
+    const resetZoom = () => { z = 1; tx = ty = 0; paint(); };
+    img.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(z * (e.deltaY < 0 ? 1.25 : 0.8), e.clientX, e.clientY); }, { passive: false });
+    img.addEventListener("dblclick", (e) => { zoomAt(z > 1 ? 1 : 2.5, e.clientX, e.clientY); });
+    img.addEventListener("pointerdown", (e) => {
+      img.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); z0 = z; }
+      last = [e.clientX, e.clientY];
+      if (e.pointerType === "touch" && ptrs.size === 1) { const now = Date.now(); if (now - lastTap < 300) zoomAt(z > 1 ? 1 : 2.5, e.clientX, e.clientY); lastTap = now; }
+    });
+    img.addEventListener("pointermove", (e) => {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt(z0 * d / pinch0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); return; }
+      if (z > 1 && last) { tx += e.clientX - last[0]; ty += e.clientY - last[1]; clampPan(); paint(); }
+      last = [e.clientX, e.clientY];
+    });
+    const up = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; last = ptrs.size ? [...ptrs.values()][0] : null; };
+    img.addEventListener("pointerup", up); img.addEventListener("pointercancel", up);
+    lb.addEventListener("close", resetZoom);
     const show = (i) => {
+      resetZoom();
       at = Math.max(0, Math.min(list.length - 1, i));
       img.src = list[at].src; img.alt = list[at].alt; dl.href = list[at].src;
       count.textContent = list.length > 1 ? (at + 1) + " / " + list.length : "";
@@ -187,7 +235,13 @@
     document.addEventListener("click", (e) => { const t = e.target; if (t.tagName === "IMG" && t.closest(".entry .body")) open(t.currentSrc || t.src); });
     prev.addEventListener("click", () => show(at - 1));
     next.addEventListener("click", () => show(at + 1));
-    lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); } if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); } });
+    lb.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" && z === 1) { e.preventDefault(); show(at - 1); }
+      if (e.key === "ArrowRight" && z === 1) { e.preventDefault(); show(at + 1); }
+      if (e.key === "+" || e.key === "=") zoomAt(z * 1.25, innerWidth / 2, innerHeight / 2);
+      if (e.key === "-") zoomAt(z * 0.8, innerWidth / 2, innerHeight / 2);
+      if (e.key === "0") resetZoom();
+    });
     lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
   }
 })();
@@ -435,10 +489,31 @@ document.querySelectorAll(".email-reveal").forEach((box) => {
         const k = (y * 40 + x) * 4, r = d[k], g = d[k + 1], b = d[k + 2]; edge++;
         if (Math.min(r, g, b) > 222 && Math.max(r, g, b) - Math.min(r, g, b) < 24) light++;
       }
-      if (light / edge > 0.6) img.classList.add("fit");
+      if (light / edge > 0.6) { img.classList.add("fit"); trim(img); }
     } catch (e) { /* cross-origin or not decoded: leave as is */ }
   };
-  document.querySelectorAll("img.thumb").forEach((img) => {
+  // Wide charts with big white margins shrink to strips: crop the margins so the content fills the card
+  const trim = (img) => {
+    try {
+      const W = img.naturalWidth, H = img.naturalHeight, s = Math.min(1, 300 / W), w = Math.round(W * s), h = Math.round(H * s);
+      const t = document.createElement("canvas"); t.width = w; t.height = h;
+      const x = t.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h).data;
+      let x0 = w, y0 = h, x1 = 0, y1 = 0;
+      for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) {
+        const k = (y * w + i) * 4; if (Math.min(d[k], d[k + 1], d[k + 2]) < 215) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      if (x1 <= x0 || y1 <= y0) return;
+      const pad = 4; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+      const cw = (x1 - x0) / s, ch = (y1 - y0) / s;
+      if (cw * ch > W * H * 0.85) return;
+      const out = document.createElement("canvas"), k = Math.min(1, 900 / cw); out.width = Math.round(cw * k); out.height = Math.round(ch * k);
+      const o = out.getContext("2d"); o.fillStyle = "#fff"; o.fillRect(0, 0, out.width, out.height);
+      o.drawImage(img, x0 / s, y0 / s, cw, ch, 0, 0, out.width, out.height);
+      img.src = out.toDataURL("image/jpeg", 0.85);
+    } catch (e) { /* leave as is */ }
+  };
+  document.querySelectorAll("img.thumb:not(.cover)").forEach((img) => {
     if (img.complete && img.naturalWidth) check(img); else img.addEventListener("load", () => check(img), { once: true });
   });
 })();
@@ -454,4 +529,48 @@ document.querySelectorAll(".email-reveal").forEach((box) => {
     b.textContent = open ? "Show fewer series" : "Show all " + b.dataset.n + " series";
     if (!open) list.scrollIntoView({ block: "nearest" });
   });
+})();
+
+// ── Before / after slider ──
+document.querySelectorAll(".cmp").forEach((box) => {
+  const r = box.querySelector(".cmp-r");
+  const set = (v) => { box.style.setProperty("--pos", v + "%"); };
+  r.addEventListener("input", () => set(r.value));
+  // Tap or drag anywhere on the image, not only on the handle
+  let drag = false;
+  const at = (e) => { const b = box.getBoundingClientRect(); const v = Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)); r.value = v; set(v); };
+  box.addEventListener("pointerdown", (e) => { if (e.target === r) return; drag = true; box.setPointerCapture(e.pointerId); at(e); });
+  box.addEventListener("pointermove", (e) => { if (drag) at(e); });
+  box.addEventListener("pointerup", () => { drag = false; });
+});
+
+// ── On this day: entries posted on today's date in earlier years (or nearby dates) ──
+(() => {
+  const box = document.getElementById("otd"), list = document.getElementById("otd-list"), sub = document.getElementById("otd-sub");
+  const grid = document.getElementById("grid");
+  if (!box || !grid) return;
+  const now = new Date(), Y = now.getFullYear();
+  const cards = [...grid.querySelectorAll(".card")].filter(c => c.dataset.type !== "historical" && c.dataset.date);
+  const doy = (y, m, d) => (Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5;
+  const today = doy(Y, now.getMonth() + 1, now.getDate());
+  const scored = cards.map(c => { const [y, m, d] = c.dataset.date.split("-").map(Number); return { c, y, gap: Math.abs(doy(Y, m, d) - today) }; }).filter(x => x.y < Y);
+  let pick = scored.filter(x => x.gap === 0), label = "posted on " + now.toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + " in earlier years";
+  if (!pick.length) { pick = scored.filter(x => x.gap <= 4); label = "posted around this date in earlier years"; }
+  if (!pick.length) {
+    // Fall back to a different older entry each day
+    const old = cards.filter(c => (now - new Date(c.dataset.date)) / 864e5 > 120);
+    if (!old.length) return;
+    pick = [{ c: old[(Y * 400 + today) % old.length], y: 0 }]; label = "from the archive · a different one each day";
+  }
+  pick.sort((a, b) => a.gap - b.gap || b.y - a.y).slice(0, 3).forEach(x => {
+    const c = x.c, a = document.createElement("a");
+    a.className = "otd-item k-" + c.dataset.type; a.href = c.getAttribute("href");
+    const t = c.querySelector(".thumb"), k = c.querySelector(".kind");
+    if (t) { const i = document.createElement("img"); i.src = c.querySelector(".thumb").getAttribute("src"); i.alt = ""; i.loading = "lazy"; a.append(i); }
+    const s = document.createElement("span"); s.className = "otd-txt";
+    const m = document.createElement("span"); m.className = "otd-meta mono"; m.textContent = (x.y ? (Y - x.y) + (Y - x.y === 1 ? " year ago" : " years ago") + " · " : "") + (k ? k.textContent : "");
+    const b = document.createElement("b"); b.textContent = c.dataset.title;
+    s.append(m, b); a.append(s); list.append(a);
+  });
+  sub.textContent = label; box.hidden = false;
 })();

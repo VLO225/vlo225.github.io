@@ -25,6 +25,10 @@ layout: default
     {%- if page.series %}
       <div><dt>Series</dt><dd><a href="#series-rail">{{ page.series }}</a> · part {{ part }} of {{ ser.size }}</dd></div>
     {%- endif %}
+    {%- if page.corrections and page.corrections.size > 0 %}{% assign lastfix = page.corrections | sort: "date" | last %}
+    <div><dt>Updated</dt><dd class="mono"><a href="{{ '/corrections/' | relative_url }}">{{ lastfix.date | date: "%d %b %Y" | upcase }}</a></dd></div>
+    {%- endif %}
+    {%- if page.location %}<div><dt>Location</dt><dd><a href="{{ '/map/' | relative_url }}#{{ page.slug }}">{{ page.location.name }}</a></dd></div>{% endif %}
     <div data-views="page" hidden><dt>Views</dt><dd class="mono">—</dd></div>
   </dl>
 
@@ -59,6 +63,20 @@ layout: default
     </figure>
     {%- endfor %}
   </div>
+  {%- endif %}
+
+  {%- if page.compare %}
+  <figure class="compare" data-pagefind-ignore="all">
+    <div class="cmp" style="--pos:50%">
+      <img class="cmp-b" src="{{ page.compare.before | relative_url }}" alt="Before, {{ page.compare.before_label }}" loading="lazy" draggable="false">
+      <img class="cmp-a" src="{{ page.compare.after | relative_url }}" alt="After, {{ page.compare.after_label }}" loading="lazy" draggable="false">
+      <span class="cmp-l cmp-lb mono">Before · {{ page.compare.before_label }}</span>
+      <span class="cmp-l cmp-la mono">After · {{ page.compare.after_label }}</span>
+      <span class="cmp-h" aria-hidden="true"><i></i></span>
+      <input class="cmp-r" type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare before and after">
+    </div>
+    <figcaption>Drag the handle to wipe between before and after.</figcaption>
+  </figure>
   {%- endif %}
 
   {%- if page.type == "thread" and posts > 1 %}

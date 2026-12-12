@@ -1,0 +1,24 @@
+---
+layout: null
+permalink: /feeds/thread.xml
+feed_type: thread
+---
+{%- assign items = site.entries | where: "type", page.feed_type | sort: "date" | reverse -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title | xml_escape }} · {{ page.feed_type | capitalize }}</title>
+  <link href="{{ page.url | absolute_url }}" rel="self"/>
+  <link href="{{ '/' | absolute_url }}"/>
+  <id>{{ page.url | absolute_url }}</id>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.author | xml_escape }}</name></author>
+  {%- for e in items limit: 30 %}
+  <entry>
+    <title>{{ e.title | xml_escape }}</title>
+    <link href="{{ e.url | absolute_url }}"/>
+    <id>{{ e.url | absolute_url }}</id>
+    <updated>{{ e.date | date_to_xmlschema }}</updated>
+    <summary>{{ e.content | strip_html | normalize_whitespace | truncate: 300 | xml_escape }}</summary>
+  </entry>
+  {%- endfor %}
+</feed>

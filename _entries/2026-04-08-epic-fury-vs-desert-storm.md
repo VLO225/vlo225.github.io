@@ -5,6 +5,13 @@ date: 2026-04-08
 image: /media/epic-fury-vs-desert-storm/epic-fury-vs-desert-storm-sortie-rate.png
 gallery:
   - /media/epic-fury-vs-desert-storm/epic-fury-vs-desert-storm-attrition.png
+corrections:
+  - date: 2026-12-10
+    text: "Fixed figures from my original charts: Desert Storm sorties (about 98,100, not 47,510), the sortie-rate comparison, Epic Fury aircraft destroyed (8, not 14) and damaged (8, not 3), and Desert Storm air-to-air losses (one, not zero)."
+location:
+  lat: 32.4
+  lon: 53.7
+  name: "Iran"
 tags:
   - iran
   - usaf
