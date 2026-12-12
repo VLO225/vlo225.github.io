@@ -160,3 +160,10 @@
 - { term: ARTI, full: Advanced Rotorcraft Technology Integration }
 - { term: SUAWACS, full: Soviet AWACS, def: "Shorthand in a 1980 SR-71 study for the Soviet airborne warning aircraft then coming, the A-50 Mainstay." }
 - { term: SIOP, full: Single Integrated Operational Plan, def: "The U.S. general nuclear war plan." }
+
+# ── Satellite imagery ──
+- { term: NDVI, full: Normalized Difference Vegetation Index, def: "A satellite measure of how green a pixel is; a drop marks cleared or paved ground." }
+- { term: HAS, full: Hardened aircraft shelter, def: "A blast-resistant concrete hangar for one fighter." }
+- { term: PLAAF, full: People's Liberation Army Air Force }
+- { term: PLAN, full: People's Liberation Army Navy }
+- { term: AMTI, full: Asia Maritime Transparency Initiative, def: "CSIS project tracking South China Sea and regional bases with satellite imagery." }

@@ -33,6 +33,7 @@ content:
             - { value: chart, label: Chart }
             - { value: historical, label: Historical find }
             - { value: interactive, label: Interactive (3D / explorable) }
+            - { value: satellite, label: Satellite imagery (before / after) }
       - name: date
         label: Date posted
         type: date

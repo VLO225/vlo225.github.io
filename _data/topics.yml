@@ -28,3 +28,7 @@
   title: Energy & economics
   blurb: Oil, shipping and the economic side of conflict.
   tags: [oil, energy, iran]
+- slug: satellite-imagery
+  title: Satellite imagery
+  blurb: Before-and-after change maps of new airbases, naval bases and military construction, made from free Sentinel-2 imagery.
+  tags: [satellite-imagery, airbases, naval-bases]

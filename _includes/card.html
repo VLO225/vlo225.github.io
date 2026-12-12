@@ -1,6 +1,6 @@
 {%- assign e = include.e -%}
 {%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
-{%- assign label = "Thread" -%}{%- if e.type == "chart" -%}{%- assign label = "Chart" -%}{%- elsif e.type == "historical" -%}{%- assign label = "Historical" -%}{%- elsif e.type == "interactive" -%}{%- assign label = "Interactive" -%}{%- endif -%}
+{%- assign label = "Thread" -%}{%- if e.type == "chart" -%}{%- assign label = "Chart" -%}{%- elsif e.type == "historical" -%}{%- assign label = "Historical" -%}{%- elsif e.type == "interactive" -%}{%- assign label = "Interactive" -%}{%- elsif e.type == "satellite" -%}{%- assign label = "Satellite" -%}{%- endif -%}
 {%- assign posts = e.content | split: "<hr />" | size -%}
 <a class="card k-{{ e.type }}" href="{{ e.url | relative_url }}"
    data-type="{{ e.type }}" data-date="{{ e.date | date: '%Y-%m-%d' }}" data-year="{{ e.year }}"

@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- capture cat -%}{% include catno.html e=page %}{%- endcapture -%}
-{%- assign label = "Thread" -%}{%- if page.type == "chart" -%}{%- assign label = "Chart" -%}{%- elsif page.type == "historical" -%}{%- assign label = "Historical" -%}{%- elsif page.type == "interactive" -%}{%- assign label = "Interactive" -%}{%- endif -%}
+{%- assign label = "Thread" -%}{%- if page.type == "chart" -%}{%- assign label = "Chart" -%}{%- elsif page.type == "historical" -%}{%- assign label = "Historical" -%}{%- elsif page.type == "interactive" -%}{%- assign label = "Interactive" -%}{%- elsif page.type == "satellite" -%}{%- assign label = "Satellite" -%}{%- endif -%}
 {%- assign postlist = content | split: "<hr />" -%}{%- assign posts = postlist.size -%}
 {%- if page.series -%}
   {%- assign ser = site.entries | where: "series", page.series | sort: "date" -%}
