@@ -141,6 +141,10 @@
 - { term: STOL, full: Short take-off and landing }
 - { term: AFTI, full: Advanced Fighter Technology Integration, def: "1970s–80s USAF flight-research programme for new fighter control modes; flown on the AFTI/F-16 and AFTI/F-111." }
 - { term: LANTIRN, full: Low Altitude Navigation and Targeting Infrared for Night, def: "Pair of pods (navigation and targeting) that let the F-15E and F-16 fly and attack at low level at night." }
+- { term: AARGM, full: Advanced Anti-Radiation Guided Missile, def: "AGM-88E, an upgraded HARM with GPS/INS and a millimetre-wave radar seeker, so it can still hit a radar that switches off. AARGM-ER is the longer-range version." }
+- { term: HSAD, full: High Speed Anti-Radiation Missile Demonstrator, def: "US Navy 2000s test missile for a ramjet-powered HARM successor; flown from a QF-4 in August 2008." }
+- { term: ARMIGER, full: Anti Radiation Missile with Intelligent Guidance & Extended Range, def: "Diehl BGT's ramjet HARM replacement for Germany's Tornado ECR; stopped over cost in the mid-2000s." }
+- { term: VFDR, full: Variable-flow ducted rocket, def: "A ramjet-like motor whose solid-fuel gas generator can be throttled, used on Meteor and tested for HSAD." }
 - { term: HARM, full: High-speed Anti-Radiation Missile, def: "AGM-88, a missile that homes on enemy radar emissions." }
 - { term: JTIDS, full: Joint Tactical Information Distribution System, def: "The jam-resistant radio terminal behind the Link 16 data link." }
 - { term: F-X, full: Fighter Experimental, def: "USAF 1965–69 requirement for an F-4 replacement; won by McDonnell Douglas and became the F-15. Not to be confused with South Korea's later F-X fighter buys." }

@@ -2,7 +2,8 @@
 title: "Raytheon's Ramjet HARM"
 type: historical
 status: proposal
-date: 2026-12-12
+date: 2024-05-02 12:00
+link: https://x.com/VLO225/status/1786003347662688517
 image: /media/raytheon-ramjet-harm/mockup-studio.jpg
 year: 2005
 era: "1997–2009 · ramjet HARM successor studies"
@@ -23,6 +24,8 @@ milestones:
     text: "HSARM seeker work: a dual-mode anti-radiation seeker for a ramjet airframe completes flight testing"
   - date: "2008-08-15"
     text: "HSAD test vehicle with an Aerojet variable-flow ducted rocket launched from a QF-4 at White Sands; all objectives met"
+  - date: "2024-05-02"
+    text: "Posted on X, with HSAD in the reply below and ARMIGER in a separate tweet"
 sources:
   - "[In HARM's way](https://www.flightglobal.com/fixed-wing/1997/07/in-harms-way), Flight International, July 1997"
   - "[WD leads HSAD demo](https://www.navair.navy.mil/node/10816), NAVAIR, 2 September 2008"
@@ -43,6 +46,20 @@ The idea came back in the late 1990s. At the 1997 Paris Air Show, two rocket-ram
 
 ![Raytheon ramjet HARM mock-up against a black background, showing the intake and tail fins](/media/raytheon-ramjet-harm/mockup-studio.jpg)
 
+## HSAD
+
+The reply just below the tweet covered HSAD, the **High Speed Anti-Radiation Missile Demonstrator**. It was the Navy's flying test of the ramjet idea, run by NAVAIR's Weapons Division at China Lake. Instead of a solid rocket, it used a variable-flow ducted rocket, a kind of ramjet whose fuel flow can be throttled, which drew on Atlantic Research work (Aerojet bought ARC in 2003). The demonstrator was planned to launch from an F/A-18C, and was flown from a QF-4 drone at White Sands on 15 August 2008. The Navy reported that the test met all its objectives. HSAD was cancelled after that, like the other ramjet HARM successors.
+
+![QF-4 drone in flight over the desert, carrying the HSAD test vehicle under the wing](/media/raytheon-ramjet-harm/hsad-qf4-in-flight.jpg)
+
+![HSAD missile in NAVAIR, ATK and ARC markings on an F/A-18C baseline launcher](/media/raytheon-ramjet-harm/hsad-on-fa18c.jpg)
+
+![QF-4 on the ramp at dusk with the HSAD test vehicle loaded under the left wing](/media/raytheon-ramjet-harm/hsad-qf4-on-ramp.jpg)
+
+![HSAD firing from the QF-4, with the motor plume and smoke trail](/media/raytheon-ramjet-harm/hsad-launch.jpg)
+
+Germany tried the same idea with the ramjet [ARMIGER](/entries/2024-05-02-armiger/), posted in a separate tweet the same day.
+
 ---
 
-**Note:** these photos don't say which programme the mock-up was built for. Its Raytheon markings, side intake and HARM-sized body fit the Advanced Strike Weapon and HSARM line, but that is a best guess, not a confirmed identification.
+**Note:** the first two photos don't say which programme the mock-up was built for. Its Raytheon markings, side intake and HARM-sized body fit the Advanced Strike Weapon and HSARM line, but that is a best guess, not a confirmed identification.
