@@ -3,7 +3,7 @@ title: "US Army Layered Air & Missile Defence in 3D"
 type: interactive
 date: 2026-12-12
 embed: /interactives/us-army-air-defence/
-embed_size: 0.7 MB
+embed_size: 2.6 MB
 tags:
   - us-army
   - air-defense
