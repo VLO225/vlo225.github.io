@@ -24,7 +24,7 @@ permalink: /map/
     <li id="{{ e.slug }}"><a href="{{ e.url | relative_url }}" data-slug="{{ e.slug }}"><span class="kind {{ e.type }} mono">{{ cat }}</span> <b>{{ e.location.name }}</b> · {{ e.title }}</a></li>
     {%- endfor %}
   </ol>
-  <p class="map-note mono">Basemap: Natural Earth via world-atlas (public domain). Positions are the places the entries are about, not exact sites unless stated.</p>
+  <p class="map-note mono">Basemap: Natural Earth (public domain), India point-of-view boundaries; disputed areas dotted. Positions are the places the entries are about, not exact sites unless stated.</p>
 </section>
 <script id="map-data" type="application/json">[
 {%- for e in located %}{% capture cat %}{% include catno.html e=e %}{% endcapture %}{% assign timg = e.thumb | default: e.image %}

@@ -18,8 +18,12 @@
     land.selectAll("path").remove();
     land.selectAll("path").data(fc.features).join("path").attr("class", "m-land").attr("d", path);
     land.append("path").datum(topojson.mesh(topo, topo.objects.countries, (a, b) => a !== b)).attr("class", "m-border").attr("d", path);
+    if (disp) land.append("path").datum(disp).attr("class", "m-disp").attr("d", path);
   };
-  await draw("countries-110m.json");
+  // Disputed areas involving India, outlined dotted (Natural Earth breakaway/disputed areas)
+  let disp = null;
+  try { const dt = await (await fetch(base + "assets/lib/disputed-in.json")).json(); disp = topojson.mesh(dt, dt.objects.disputed); } catch (e) {}
+  await draw("countries-110m-in.json");
   let fine = false;
   const pg = g.append("g");
   const nodes = pg.selectAll("g").data(pins).join("g").attr("class", d => "m-pin k-" + d.type)
@@ -34,7 +38,7 @@
     k = ev.transform.k; g.attr("transform", ev.transform);
     nodes.attr("transform", d => `translate(${proj([d.lon, d.lat])}) scale(${1 / k})`);
     declutter();
-    if (!fine && k > 2.5) { fine = true; draw("countries-50m.json"); }
+    if (!fine && k > 2.5) { fine = true; draw("countries-50m-in.json"); }
     hidePop();
   });
   svg.call(zoom).on("dblclick.zoom", null);

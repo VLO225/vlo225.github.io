@@ -514,6 +514,7 @@ img.thumb.fit { object-fit: contain; background: #fff; padding: 6px; box-sizing:
 .m-grat { fill: none; stroke: var(--line); stroke-width: .5; vector-effect: non-scaling-stroke; }
 .m-land { fill: color-mix(in srgb, var(--ink) 16%, var(--card)); stroke: color-mix(in srgb, var(--ink) 28%, var(--card)); stroke-width: .4; vector-effect: non-scaling-stroke; }
 .m-border { fill: none; stroke: var(--card); stroke-width: .8; vector-effect: non-scaling-stroke; }
+.m-disp { fill: none; stroke: var(--ink, currentColor); stroke-opacity: .55; stroke-width: 1; stroke-dasharray: 1.5 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .m-pin { cursor: pointer; outline: none; }
 .m-dot { fill: var(--t-thread); stroke: #fff; stroke-width: 1.5; }
 .m-halo { fill: var(--t-thread); opacity: .22; }
