@@ -25,13 +25,16 @@ sources:
   - "[CRS IF12645: THAAD](https://www.everycrsreport.com/files/2026-06-23_IF12645_bf58c974b8c231dea319df32665f04db86b83212.html)"
   - "[CRS IF12135: Typhon / Mid-Range Capability](https://www.everycrsreport.com/files/2026-04-20_IF12135_404a169e1db52dd1793b0baf381f04f2dc9d938a.html)"
   - "[Wikipedia: SM-6](https://en.wikipedia.org/wiki/RIM-174_Standard_ERAM)"
-  - "Models procedural"
+  - "[CRS IF12421: IFPC system, Nov 2026](https://www.everycrsreport.com/files/2026-11-18_IF12421_616bd387009eea36a48ae6de897e0969740c3c08.html)"
+  - "[The Defense Post: Enduring Shield](https://thedefensepost.com/2025/10/20/lockheed-interceptor-enduring-shield/)"
+  - "[TWZ: Enduring Shield second interceptor, Sep 2026](https://www.twz.com/land/one-of-these-missiles-is-set-to-be-the-armys-next-mid-tier-anti-air-interceptor)"
+  - "Models procedural except the THAAD launcher: [THAAD](https://skfb.ly/py8Ft) by Chenzoss, [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/)"
 ---
-Eight engagements run at once on one clock against a notional US Army airbase: **rockets, drones, an attack helicopter, a cruise missile, a strike jet and two ballistic missiles**, from the C-RAM gun and Stinger through Avenger, SGT Stout and Patriot (PAC-2 GEM-T and PAC-3 MSE) up to THAAD, with the Army's SM-6 (Typhon) shown for reference.
+Nine engagements run at once on one clock against a notional US Army airbase: **rockets, drones, an attack helicopter, two cruise missiles, a strike jet and two ballistic missiles**, from the C-RAM gun and Stinger through Avenger, SGT Stout, IFPC (Enduring Shield) and Patriot (PAC-2 GEM-T and PAC-3 MSE) up to THAAD, with the Army's SM-6 (Typhon) shown for reference.
 
 **What you can do:**
 - Switch any engagement or layer off, and click a layer for its details and sources.
-- Jump between views: overview, the airbase, short range, Patriot and THAAD/BMD, and switch between day, dusk and night lighting.
+- Jump between views: overview, the airbase, short range, Patriot, IFPC and THAAD/BMD, turn on a 360° turntable, and switch between day, dusk and night lighting.
 - Show the **ground-radar blind zone** (where a 50 m cruise missile appears only about 38 km from the Patriot radar), the sensor-to-shooter links through **IBCS and FAAD C2**, and clouds and atmosphere layers for where each layer fights.
 - Tick **True scale** to see why both axes are log-scaled, and **Earth curvature** to see the ground fall away.
 - Scroll or pinch to zoom toward the pointer, or double-click to fly in.
