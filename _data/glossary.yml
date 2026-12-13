@@ -167,3 +167,7 @@
 - { term: PLAAF, full: People's Liberation Army Air Force }
 - { term: PLAN, full: People's Liberation Army Navy }
 - { term: AMTI, full: Asia Maritime Transparency Initiative, def: "CSIS project tracking South China Sea and regional bases with satellite imagery." }
+- { term: RAAF, full: Royal Australian Air Force }
+- { term: CNMI, full: Commonwealth of the Northern Mariana Islands }
+- { term: NAVFAC, full: Naval Facilities Engineering Systems Command, def: "The US Navy command that plans, builds and maintains Navy and Marine Corps bases." }
+- { term: CSSC, full: China State Shipbuilding Corporation }

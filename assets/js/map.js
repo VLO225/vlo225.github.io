@@ -45,14 +45,21 @@
   // Hide labels that would overlap one drawn earlier (satellite and newer entries first)
   const prio = { satellite: 0, interactive: 1, chart: 2, thread: 3, historical: 4 };
   function declutter() {
-    const placed = [];
+    const placed = [], box = svg.node().getBoundingClientRect();
+    // labels may not cover other pins or run off the map edge
+    const dots = []; nodes.each(function () { dots.push([this, this.querySelector(".m-dot").getBoundingClientRect()]); });
+    const over = (r, q) => !(r.right < q.left || r.left > q.right || r.bottom < q.top || r.top > q.bottom);
     nodes.sort((a, b) => (prio[a.type] ?? 9) - (prio[b.type] ?? 9)).each(function () {
-      const t = this.querySelector(".m-lbl"); t.style.display = "";
-      const hits = (r) => placed.some(q => !(r.right < q.left || r.left > q.right || r.bottom < q.top || r.top > q.bottom));
-      t.setAttribute("x", 8); t.setAttribute("text-anchor", "start");
-      let r = t.getBoundingClientRect();
-      if (hits(r)) { t.setAttribute("x", -8); t.setAttribute("text-anchor", "end"); r = t.getBoundingClientRect(); }
-      if (hits(r)) t.style.display = "none"; else placed.push(r);
+      const t = this.querySelector(".m-lbl"), self = this; t.style.display = "";
+      const hits = (r) => r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom ||
+        placed.some(q => over(r, q)) || dots.some(([n, q]) => n !== self && over(r, q));
+      // try right, left, above, below
+      let r = null;
+      for (const [x, y, a] of [[8, 3.5, "start"], [-8, 3.5, "end"], [0, -9, "middle"], [0, 16, "middle"]]) {
+        t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", a);
+        r = t.getBoundingClientRect(); if (!hits(r)) break; r = null;
+      }
+      if (r) placed.push(r); else t.style.display = "none";
     });
   }
   // Start framed on the pins, not the whole world
@@ -60,8 +67,12 @@
     if (!pins.length) return d3.zoomIdentity;
     const xy = pins.map(d => proj([d.lon, d.lat]));
     const [x0, x1] = d3.extent(xy, p => p[0]), [y0, y1] = d3.extent(xy, p => p[1]);
-    const pad = 140, s = Math.max(1, Math.min(4, Math.min(W / (x1 - x0 + pad * 2), H / (y1 - y0 + pad * 2))));
-    return d3.zoomIdentity.translate(W / 2 - s * (x0 + x1) / 2, H / 2 - s * (y0 + y1) / 2).scale(s);
+    // the svg uses "slice", so only part of the viewBox shows on narrow screens
+    const ew = el.clientWidth || W, eh = el.clientHeight || H, f = Math.max(ew / W, eh / H), vw = ew / f, vh = eh / f;
+    const pad = 140, s = Math.max(1, Math.min(4, Math.min(vw / (x1 - x0 + pad * 2), vh / (y1 - y0 + pad * 2))));
+    // if the pins do not fit, centre on where most of them are
+    const cx = (x1 - x0) * s > vw ? d3.median(xy, p => p[0]) : (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    return d3.zoomIdentity.translate(W / 2 - s * cx, H / 2 - s * cy).scale(s);
   })();
   svg.call(zoom.transform, home);
 
