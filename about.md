@@ -41,4 +41,8 @@ For questions, corrections, sources or anything else, email is the most reliable
 
 You can also find me on X at [@VLO225](https://x.com/VLO225).
 
+## Support {#support}
+
+The archive is free and stays free, with no ads and no paywall. If you find it useful and want to chip in, there's a [Ko-fi page](https://ko-fi.com/vlo225). Completely optional, and thank you.
+
 </div>

@@ -66,7 +66,7 @@ Spotted an error, or have a better source? Email (see [Contact]({{ '/about/#cont
 
 This site does not use cookies, does not ask you for any information, and has no accounts or comments. Search runs entirely in your browser; what you type is not sent anywhere.
 
-Visits are counted with [GoatCounter](https://www.goatcounter.com/), a privacy-friendly counter that stores no personal data and does not track you across other sites. The site is hosted on GitHub Pages, and fonts load from Google Fonts. As with any website, those services may log basic technical information such as your IP address under their own privacy policies.
+Visits are counted with [GoatCounter](https://www.goatcounter.com/), a privacy-friendly counter that stores no personal data and does not track you across other sites. The site is hosted on GitHub Pages, and fonts load from Google Fonts. As with any website, those services may log basic technical information such as your IP address under their own privacy policies. The Ko-fi link is a plain link: nothing from Ko-fi loads on this site unless you click through to it.
 
 ## Copyright
 
