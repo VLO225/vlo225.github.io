@@ -2,7 +2,9 @@
 
 Runs before `jekyll build` (see .github/workflows/pages.yml). Writes:
   cards/site.png              - default card for the homepage and other pages
-  cards/<entry-file-name>.png - one card per entry that has no cover image
+  cards/<entry-file-name>.png - one card per entry (.png text card when the entry
+                                has no cover image, otherwise a .jpg with the cover photo on
+                                top with the same file-number / title panel below
 The cards/ folder is generated on every build and is not committed.
 """
 import pathlib
@@ -28,7 +30,9 @@ TYPE = {
     "chart": ("CH", "CHART", "#A35C0E"),
     "historical": ("HX", "HISTORICAL", "#4E6A1E"),
     "interactive": ("IX", "INTERACTIVE", "#6B3FA0"),
+    "satellite": ("SI", "SATELLITE", "#0E6B6B"),
 }
+PHOTO_H = 356  # height of the cover-photo band on photo cards
 
 
 def font(name, size):
@@ -107,12 +111,65 @@ def render(path, eyebrow, title, accent, site):
     img.save(path, optimize=True)
 
 
+def cover_crop(im, w, h):
+    """Scale and centre-crop an image to exactly w x h."""
+    im = im.convert("RGB")
+    s = max(w / im.width, h / im.height)
+    nw, nh = max(w, round(im.width * s)), max(h, round(im.height * s))
+    im = im.resize((nw, nh), Image.LANCZOS)
+    x, y = (nw - w) // 2, (nh - h) // 2
+    return im.crop((x, y, x + w, y + h))
+
+
+def render_photo(path, eyebrow, title, accent, site, photo):
+    img = Image.new("RGB", (W, H), CARD)
+    img.paste(cover_crop(Image.open(photo), W, PHOTO_H), (0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, PHOTO_H, W, PHOTO_H + 10], fill=accent)
+
+    mono = font("IBMPlexMono-Medium.woff", 24)
+    d.text((PAD - 16, PHOTO_H + 32), eyebrow, font=mono, fill=accent)
+
+    width = W - 2 * PAD + 32
+    for size in (62, 58, 54, 50, 46, 42):
+        fnt = font("BarlowCondensed-Bold.woff", size)
+        lines = wrap(d, title.upper(), fnt, width, 2)
+        if not lines[-1].endswith("…"):
+            break
+    lh = int(size * 0.98)
+    y = PHOTO_H + 76 + (2 - len(lines)) * lh // 2
+    for line in lines:
+        d.text((PAD - 16, y), line, font=fnt, fill=INK)
+        y += lh
+
+    foot = font("IBMPlexMono-Medium.woff", 21)
+    handle = f"@{site['x_handle']}" if site.get("x_handle") else ""
+    d.text((PAD - 16, H - 46), site.get("title", "").upper(), font=foot, fill=MUTED)
+    if handle:
+        tw = d.textlength(handle, font=foot)
+        d.text((W - PAD + 16 - tw, H - 46), handle, font=foot, fill=INK)
+    img.save(path, quality=88, optimize=True, progressive=True)
+
+
 def main():
     site = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8")) or {}
     OUT.mkdir(exist_ok=True)
 
     render(OUT / "site.png", "DEFENSE ANALYSIS ARCHIVE",
            site.get("title", "Archive"), "#1F4C8F", site)
+    # site card: the top bar split into the five type colours, with a key
+    img = Image.open(OUT / "site.png").convert("RGB")
+    d = ImageDraw.Draw(img)
+    seg = (W - 80) / len(TYPE)
+    for i, (_, _, col) in enumerate(TYPE.values()):
+        d.rectangle([40 + round(i * seg), 40, 40 + round((i + 1) * seg), 52], fill=col)
+    key = font("IBMPlexMono-Medium.woff", 24)
+    x = PAD + 8
+    for _, label, col in TYPE.values():
+        d.ellipse([x, H - 196, x + 16, H - 180], fill=col)
+        d.text((x + 24, H - 202), label, font=key, fill=MUTED)
+        x += 24 + d.textlength(label, font=key) + 34
+    img.save(OUT / "site.png", optimize=True)
 
     entries = sorted((ROOT / "_entries").glob("*.md"))
     # numbering matches _includes/catno.html: by date order within each type
@@ -128,14 +185,21 @@ def main():
     for t, items in by_type.items():
         code, label, accent = TYPE[t]
         for i, (_, p, fm) in enumerate(sorted(items, key=lambda x: x[0]), start=1):
-            if fm.get("image"):
-                continue  # entries with their own cover image use that instead
             num = fm.get("number") or i
             eyebrow = f"{code}-{int(num):04d} · {label}"
             if t == "historical" and (fm.get("era") or fm.get("year")):
                 eyebrow += f" · {fm.get('era') or fm.get('year')}"
-            render(OUT / f"{p.stem}.png", eyebrow.upper(),
-                   str(fm.get("title") or "Untitled"), accent, site)
+            title = str(fm.get("title") or "Untitled")
+            cover = str(fm.get("thumb") or fm.get("image") or "")
+            photo = ROOT / cover.lstrip("/") if cover.startswith("/") else None
+            if photo and photo.is_file():
+                try:
+                    render_photo(OUT / f"{p.stem}.jpg", eyebrow.upper(), title, accent, site, photo)
+                    made += 1
+                    continue
+                except Exception as e:  # unreadable image: fall back to the text card
+                    print(f"  {p.name}: photo card failed ({e}), using text card", file=sys.stderr)
+            render(OUT / f"{p.stem}.png", eyebrow.upper(), title, accent, site)
             made += 1
     print(f"Share cards: site card + {made} entry card(s) written to cards/")
 
