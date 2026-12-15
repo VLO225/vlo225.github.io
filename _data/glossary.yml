@@ -171,3 +171,7 @@
 - { term: CNMI, full: Commonwealth of the Northern Mariana Islands }
 - { term: NAVFAC, full: Naval Facilities Engineering Systems Command, def: "The US Navy command that plans, builds and maintains Navy and Marine Corps bases." }
 - { term: CSSC, full: China State Shipbuilding Corporation }
+- { term: SHORAD, full: Short-range air defence, def: "The innermost layer: guns, short-range missiles, lasers and microwaves against drones, cruise missiles and low fliers." }
+- { term: CASIC, full: China Aerospace Science and Industry Corporation, def: "State missile maker behind the HQ-9, HQ-19 and HQ-17 families." }
+- { term: LPAR, full: Large phased-array radar, def: "A building-sized fixed early-warning radar that watches for ballistic missiles thousands of kilometres out." }
+- { term: CCTV, full: China Central Television, def: "China's state broadcaster; often the first public source for PLA test footage." }
