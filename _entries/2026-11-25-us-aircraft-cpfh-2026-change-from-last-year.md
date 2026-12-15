@@ -12,4 +12,8 @@ tags:
 pinned: false
 sources:
   - https://t.co/k80AUFZseD
+data:
+  - file: /media/data/us-aircraft-rcpfh-2024-2026.csv
+    label: "Download data (CSV, 2024–2026)"
+    note: "Transcribed from the values printed on the charts and checked against their year-on-year differences"
 ---

@@ -33,6 +33,7 @@ sources:
   - "Misbar, [Satellite images show increased US military presence at Diego Garcia](https://www.misbar.com/en/editorial/2026/04/20/satellite-images-show-increased-us-military-presence-diego-garcia), 20 April 2026"
   - "Army Recognition, [US F-16 deployment to Diego Garcia](https://armyrecognition.com/news/aerospace-news/2026/u-s-f-16-deployment-to-diego-garcia-highlights-indian-ocean-base-security-amid-iran-tensions), 2026"
 pinned: false
+checked: 2026-12-13
 ---
 A before-and-after change map of **Diego Garcia**, the US–UK base in the Indian Ocean, from free Sentinel-2 10 m imagery: **30 March 2019** against **3 December 2026**. The answer is a quiet one: **small additions, same footprint**.
 

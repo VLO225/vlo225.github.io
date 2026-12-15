@@ -84,6 +84,9 @@ content:
       - name: pinned
         label: Pin to top of the archive
         type: boolean
+      - name: checked
+        label: Sources last checked (optional; shows on the entry page)
+        type: date
       - name: sources
         label: Sources (one per item)
         type: string

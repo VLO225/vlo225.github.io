@@ -25,6 +25,19 @@
   try { const dt = await (await fetch(base + "assets/lib/disputed-in.json")).json(); disp = topojson.mesh(dt, dt.objects.disputed); } catch (e) {}
   await draw("countries-110m-in.json");
   let fine = false;
+  // Engagement-range rings for interactives (front matter `rings`), drawn under the pins
+  const rg = g.append("g").attr("class", "m-rings");
+  // labels alternate between the top and bottom of each pin's rings so close radii don't collide
+  const rdat = pins.flatMap(p => (Array.isArray(p.rings) ? p.rings : []).map(r => ({ p, name: r.name, km: +r.km }))
+    .filter(r => r.km > 0).sort((a, b) => b.km - a.km).map((r, i) => ({ ...r, s: i % 2 ? -1 : 1 })));
+  rg.selectAll("path").data(rdat).join("path").attr("class", r => "m-ring k-" + r.p.type)
+    .attr("d", r => path(d3.geoCircle().center([r.p.lon, r.p.lat]).radius(r.km / 111.195).precision(1)()));
+  const rl = rg.selectAll("text").data(rdat).join("text").attr("class", "m-rlbl").attr("text-anchor", "middle")
+    .text(r => r.name + " · " + r.km + " km");
+  const placeRl = () => rl.attr("transform", r => `translate(${proj([r.p.lon, r.p.lat + r.s * r.km / 111.195])}) scale(${1 / k})`)
+    .attr("y", r => r.s > 0 ? -3 : 10).style("display", r => (r.km / 111.195) * k * 2.2 > 18 ? "" : "none");
+  const rt = document.getElementById("map-rings");
+  if (rt) { const set = () => rg.attr("display", rt.checked ? null : "none"); rt.addEventListener("change", set); set(); } else rg.attr("display", "none");
   const pg = g.append("g");
   const nodes = pg.selectAll("g").data(pins).join("g").attr("class", d => "m-pin k-" + d.type)
     .attr("transform", d => `translate(${proj([d.lon, d.lat])})`).attr("tabindex", 0).attr("role", "button")
@@ -37,7 +50,7 @@
   const zoom = d3.zoom().scaleExtent([1, 24]).translateExtent([[0, 0], [W, H]]).on("zoom", (ev) => {
     k = ev.transform.k; g.attr("transform", ev.transform);
     nodes.attr("transform", d => `translate(${proj([d.lon, d.lat])}) scale(${1 / k})`);
-    declutter();
+    placeRl(); declutter();
     if (!fine && k > 2.5) { fine = true; draw("countries-50m-in.json"); }
     hidePop();
   });

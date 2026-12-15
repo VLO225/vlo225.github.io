@@ -37,6 +37,7 @@ sources:
   - "The Aviationist, [Exclusive photos show WWII B-29 base on Tinian being revived](https://theaviationist.com/2026/12/03/exclusive-photos-tinian/), 3 December 2026"
   - "Tinian Mayor's Office, [Phase 1 of Tinian Divert Airfield project](https://tinianmayor.cnmi.gov/?p=2528), and CPA, cited on the chart"
 pinned: false
+checked: 2026-12-13
 ---
 A before-and-after change map of **Tinian International Airport** in the Northern Marianas, where the US Air Force is building a **divert airfield** in case Guam is knocked out, from free Sentinel-2 10 m imagery: **3 December 2022** against **7 December 2026**.
 

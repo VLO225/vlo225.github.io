@@ -36,6 +36,7 @@ sources:
   - "Fox10, [Austal USA expands submarine manufacturing capabilities with phase one of new facility](https://www.fox10tv.com/2026/06/04/austal-usa-expands-submarine-manufacturing-capabilities-with-phase-one-new-facility/), 4 June 2026"
   - "USNI News (Oct 2026) and Austal USA, cited on the chart"
 pinned: false
+checked: 2026-12-13
 ---
 A before-and-after change map of **Austal USA's yard in Mobile, Alabama**, now building modules for the US Navy's Columbia- and Virginia-class submarines, from free Sentinel-2 10 m imagery: **5 October 2019** against **12 November 2026**.
 

@@ -39,6 +39,7 @@ sources:
   - "CNN, [This old CIA airfield is now a Chinese base](https://www.cnn.com/2026/10/08/asia/laos-china-airbase-cia-intl-hnk-ml), 8 October 2026"
   - "The Diplomat, [China's Military Opens New Logistics and Training Facility in Laos](https://thediplomat.com/2026/10/chinas-military-open-new-logistics-and-training-facility-in-laos), 1 October 2026"
   - "Radio Free Asia, [China-Laos air base could be another Southeast Asian forward outpost](https://www.rfa.org/english/laos/2026/10/20/china-laos-air-base-ban-keun-ream-cambodia/), 20 October 2026 (imagery analyst Jacob Bogle)"
+checked: 2026-12-12
 ---
 A before-and-after change map of **Ban Keun**, about 50 km north of Vientiane in Laos, where China and Laos opened a joint support and training centre on **29 September 2026**. Sentinel-2 10 m imagery, same tile and season: **21 November 2024** against **28 November 2026**.
 

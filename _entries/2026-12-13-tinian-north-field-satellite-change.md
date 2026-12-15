@@ -35,6 +35,7 @@ sources:
   - "The Aviationist, [Exclusive photos show WWII B-29 base on Tinian being revived](https://theaviationist.com/2026/12/03/exclusive-photos-tinian/), 3 December 2026"
   - "Joint Region Marianas (December 2025) and The Air Current, [Historic Tinian North Field](https://theaircurrent.com/defense/historic-tinian-north-field-pentagon-pacific-usaf-china/) (2026), cited on the chart"
 pinned: false
+checked: 2026-12-13
 ---
 A before-and-after change map of **North Field on Tinian**, the WWII B-29 base the US is bringing back as a dispersal airfield, from free Sentinel-2 10 m imagery: **23 November 2022** against **7 December 2026**.
 

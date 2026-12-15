@@ -37,6 +37,7 @@ sources:
   - "Lowy Institute, The Interpreter, [Australia's $30 billion base boom needs scrutiny too](https://www.lowyinstitute.org/the-interpreter/australia-s-usd30-billion-base-boom-needs-scrutiny-too), 2026"
   - "Australian Defence (2022, February 2026) and PACAF, cited on the chart"
 pinned: false
+checked: 2026-12-13
 ---
 A before-and-after change map of **RAAF Tindal** in Australia's Northern Territory, where a US-funded apron now hosts B-52 bomber rotations, from free Sentinel-2 10 m imagery of the same dry season: **1 July 2019** against **14 September 2026**, during **Bomber Task Force 26-3** (B-52Hs arrived 1 September).
 

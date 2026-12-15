@@ -46,6 +46,7 @@ sources:
   - "Radio Free Asia, [Speedy expansion of Ream naval base includes pier that can accommodate warships](https://www.rfa.org/english/news/cambodia/ream-base-expansion-07112023040618.html), July 2023 (Tom Shugart, CNAS)"
   - "BlackSky, [Imagery of near-complete Chinese military naval station in Cambodia](https://blacksky.com/press-releases/blacksky-releases-imagery-of-near-complete-chinese-military-naval-station-in-cambodia), July 2023 (363 m pier figure, Craig Singleton, FDD)"
   - "AMTI/CSIS, [A Tale of Two Reams](https://amti.csis.org/a-tale-of-two-reams-questions-remain-at-cambodias-growing-naval-base), May 2025"
+checked: 2026-12-12
 ---
 A before-and-after change map of **Ream Naval Base** on Cambodia's coast, rebuilt with Chinese money. Sentinel-2 10 m imagery, same tile and season: **10 December 2019** against **23 November 2026**.
 

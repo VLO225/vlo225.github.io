@@ -5,6 +5,15 @@ date: 2026-12-12
 embed: /interactives/us-army-air-defence/
 embed_size: 4.3 MB
 image: /media/interactives/us-army-air-defence.jpg
+location:
+  lat: 50.11
+  lon: 22.02
+  name: "Rzeszów-Jasionka, Poland"
+rings:
+  - { name: "THAAD", km: 200 }
+  - { name: "Patriot GEM-T", km: 160 }
+  - { name: "IFPC Inc 2", km: 16 }
+checked: 2026-12-12
 tags:
   - us-army
   - air-defense

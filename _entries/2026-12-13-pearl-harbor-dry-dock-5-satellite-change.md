@@ -37,6 +37,7 @@ sources:
   - "DVIDS, [Dry Dock 5 construction progress: July 2026](https://www.dvidshub.net/news/571305/dry-dock-5-construction-progress-july-2026)"
   - "NAVFAC / DVIDS Dry Dock 5 updates (November 2026) and Honolulu Star-Advertiser, cited on the chart"
 pinned: false
+checked: 2026-12-13
 ---
 A before-and-after change map of **Pearl Harbor Naval Shipyard**, where the Navy is building **Dry Dock 5** to replace Dry Dock 3 for Virginia-class submarines, from free Sentinel-2 10 m imagery: **10 December 2019** against **23 November 2026**.
 

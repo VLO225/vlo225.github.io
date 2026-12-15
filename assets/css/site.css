@@ -583,3 +583,9 @@ main { animation: page-in .35s ease-out both; }
   .card:hover, .sh:hover, .otd-item:hover, .tl-item:hover { transform: none; }
   .card:hover .tw .thumb { transform: none; }
 }
+
+/* map: engagement-range rings from the 3D interactives */
+.m-ring { fill: color-mix(in srgb, var(--t-ix) 7%, transparent); stroke: var(--t-ix); stroke-opacity: .75; stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.m-rlbl { font: 500 9px var(--mono); fill: var(--t-ix); paint-order: stroke; stroke: var(--card); stroke-width: 3px; pointer-events: none; }
+.map-rtog { display: inline-flex; align-items: center; gap: 6px; color: var(--t-ix); cursor: pointer; margin-left: auto; }
+.map-rtog input { accent-color: var(--t-ix); margin: 0; }

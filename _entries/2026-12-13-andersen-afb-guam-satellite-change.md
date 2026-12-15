@@ -35,6 +35,7 @@ sources:
   - "Al Jazeera, [Super Typhoon Sinlaku bears down on Northern Mariana Islands, Guam](https://www.aljazeera.com/news/2026/4/14/super-typhoon-sinlaku-bears-down-on-northern-mariana-islands-guam), 14 April 2026"
   - "36th Wing Public Affairs (2026), cited on the chart"
 pinned: false
+checked: 2026-12-13
 ---
 A before-and-after change map of **Andersen Air Force Base on Guam**, home of US bomber rotations in the western Pacific, from free Sentinel-2 10 m imagery of the same tile and season. The "before" is a cloud-free composite of four scenes (December 2019 to January 2020); the "after" is **30 November 2026**.
 

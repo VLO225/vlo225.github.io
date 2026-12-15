@@ -28,6 +28,7 @@ layout: default
     {%- if page.corrections and page.corrections.size > 0 %}{% assign lastfix = page.corrections | sort: "date" | last %}
     <div><dt>Updated</dt><dd class="mono"><a href="{{ '/corrections/' | relative_url }}">{{ lastfix.date | date: "%d %b %Y" | upcase }}</a></dd></div>
     {%- endif %}
+    {%- if page.checked %}<div title="When the facts and sources in this entry were last checked against reporting"><dt>Sources checked</dt><dd class="mono">{{ page.checked | date: "%d %b %Y" | upcase }}</dd></div>{% endif %}
     {%- if page.location %}<div><dt>Location</dt><dd><a href="{{ '/map/' | relative_url }}#{{ page.slug }}">{{ page.location.name }}</a></dd></div>{% endif %}
     <div data-views="page" hidden><dt>Views</dt><dd class="mono">—</dd></div>
   </dl>
@@ -35,6 +36,16 @@ layout: default
   <div class="actions" data-pagefind-ignore="all">
     {%- if page.link %}<a class="btn primary" href="{{ page.link }}" target="_blank" rel="noopener">View original on X ↗</a>{% endif %}
     <button class="btn" type="button" data-copy="{{ page.url | absolute_url }}">Copy link</button>
+    {%- for d in page.data %}<a class="btn" href="{{ d.file | relative_url }}" download{% if d.note %} title="{{ d.note | escape }}"{% endif %}>↓ {{ d.label | default: "Download data (CSV)" }}</a>{% endfor %}
+    {%- capture credit %}“{{ page.title | escape }}” by <a href="https://x.com/{{ site.x_handle }}">@{{ site.x_handle }}</a>, <a href="{{ page.url | absolute_url }}">{{ site.title }}</a>{% endcapture -%}
+    {%- if page.embed -%}
+      {%- capture snip %}<iframe src="{{ page.embed | absolute_url }}" title="{{ page.title | escape }}" width="100%" height="600" style="border:0;max-width:100%" loading="lazy" allowfullscreen></iframe>
+<p style="font-size:13px">{{ credit }}</p>{% endcapture -%}
+    {%- elsif page.image and page.auto_card != true -%}
+      {%- capture snip %}<a href="{{ page.url | absolute_url }}"><img src="{{ page.image | absolute_url }}" alt="{{ page.title | escape }}" style="max-width:100%"></a>
+<p style="font-size:13px">{{ credit }}</p>{% endcapture -%}
+    {%- else -%}{%- assign snip = nil -%}{%- endif %}
+    {%- if snip and page.type != "thread" %}<button class="btn" type="button" data-copy="{{ snip | escape }}" title="Copies HTML you can paste into a website or newsletter; the credit and link come with it">Copy embed code</button>{% endif %}
     <button class="btn" type="button" data-copy="{{ site.author }}{% if site.x_handle %} (@{{ site.x_handle }}){% endif %}, “{{ page.title }},” {{ site.title }}, {{ page.date | date: '%-d %B %Y' }}, {{ page.url | absolute_url }}">Copy citation</button>
   </div>
 

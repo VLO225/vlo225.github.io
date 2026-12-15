@@ -41,6 +41,7 @@ sources:
   - "Admiralty Trilogy, [Bohai Shipyard expansion](https://www.admiraltytrilogy.com/pdf/Bohai.pdf)"
   - "The War Zone (September 2026), cited on the chart"
 pinned: false
+checked: 2026-12-13
 ---
 A before-and-after change map of the **Bohai Shipyard at Huludao**, where China builds its nuclear submarines, from free Sentinel-2 10 m imagery: **24 October 2017** against **22 October 2026**.
 

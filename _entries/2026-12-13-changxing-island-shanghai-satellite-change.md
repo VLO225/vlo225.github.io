@@ -38,6 +38,7 @@ sources:
   - "Janes, [Hudong-Zhonghua shipyard to relocate to Changxing Island near Shanghai](https://www.janes.com/defence-news/hudong-zhonghua-shipyard-to-relocate-to-changxing-island-near-shanghai/)"
   - "Seatrade Maritime / PortNews (Hudong-Zhonghua Changxing base), cited on the chart"
 pinned: false
+checked: 2026-12-13
 ---
 A before-and-after change map of **Changxing Island in Shanghai**, home of the Jiangnan Shipyard and now of **Hudong-Zhonghua's new yard** next door, from free Sentinel-2 10 m imagery: **10 December 2019** against **30 November 2026**.
 

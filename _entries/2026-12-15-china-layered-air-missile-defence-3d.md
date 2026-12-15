@@ -9,6 +9,11 @@ location:
   lat: 39.90
   lon: 116.40
   name: "Beijing, China"
+rings:
+  - { name: "S-400", km: 400 }
+  - { name: "HQ-9B", km: 250 }
+  - { name: "HQ-16F", km: 70 }
+checked: 2026-12-15
 tags:
   - china
   - missile-defense

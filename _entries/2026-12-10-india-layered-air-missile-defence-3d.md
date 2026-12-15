@@ -9,6 +9,11 @@ location:
   lat: 28.61
   lon: 77.21
   name: "Delhi NCR, India"
+rings:
+  - { name: "S-400", km: 400 }
+  - { name: "MRSAM", km: 70 }
+  - { name: "Akash", km: 25 }
+checked: 2026-12-10
 tags:
   - india
   - missile-defense

@@ -37,6 +37,7 @@ sources:
   - "CSIS ChinaPower, [How Is China Expanding its Infrastructure to Project Power Along its Western Borders?](https://chinapower.csis.org/china-tibet-xinjiang-border-india-military-airport-heliport), March 2022"
   - "NDTV (Vishnu Som, with Damien Symon), [6 Airbases, 1 Big Move: China's Play Against India](https://www.ndtv.com/world-news/exclusive-6-airbases-1-big-move-chinas-play-against-india-8225899), April 2025"
   - "NDTV (Vishnu Som), [36 Hardened Aircraft Shelters Near Arunachal](https://www.ndtv.com/world-news/exclusive-china-builds-36-aircraft-shelters-40-km-from-arunachal-border-9523393), October 2025"
+checked: 2026-12-12
 ---
 A before-and-after change map of **Lhunze (Lhuntse)** in Tibet, across the mountains from Arunachal Pradesh, using free Sentinel-2 10 m imagery from the same tile and season: **19 October 2018** against **27 October 2026**.
 
