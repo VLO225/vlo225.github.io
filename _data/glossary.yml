@@ -175,3 +175,6 @@
 - { term: CASIC, full: China Aerospace Science and Industry Corporation, def: "State missile maker behind the HQ-9, HQ-19 and HQ-17 families." }
 - { term: LPAR, full: Large phased-array radar, def: "A building-sized fixed early-warning radar that watches for ballistic missiles thousands of kilometres out." }
 - { term: CCTV, full: China Central Television, def: "China's state broadcaster; often the first public source for PLA test footage." }
+- { term: SWERVE, full: Sandia Winged Energetic Reentry Vehicle Experiment, def: "Sandia's 1980s hypersonic glide test vehicle, launched from Kauai; ancestor of today's US glide bodies." }
+- { term: ROTHR, full: Relocatable Over-the-Horizon Radar, def: "US Navy HF radar that bounces signals off the ionosphere to see aircraft thousands of kilometres away, but only roughly." }
+- { term: BIM, full: Ballistic Intercept Missile, def: "DARPA's early-1980s concept for a ballistic missile carrying a glider to kill bombers far from the fleet." }
