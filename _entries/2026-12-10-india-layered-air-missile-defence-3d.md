@@ -3,7 +3,7 @@ title: "India's Layered Air & Missile Defence in 3D"
 type: interactive
 date: 2026-12-10
 embed: /interactives/india-layered-air-defence/
-embed_size: 2 MB
+embed_size: 2.8 MB
 image: /media/interactives/india-layered-air-defence.jpg
 location:
   lat: 28.61
@@ -40,9 +40,11 @@ sources:
 Seven engagements run at once on one clock against Delhi's layered defences: **ballistic, cruise, quasi-ballistic, aircraft and drones**, from the BMD Phase I/II interceptors and S-400 down through MRSAM, Akash, QRSAM, VSHORADS, guns and lasers.
 
 **What you can do:**
+- **Follow engagements one by one** (or click ◎ next to any one): the camera tracks a single threat, with its range, altitude, which radar has it and a radar-track-to-intercept countdown. **Solo** hides the others, and **Link** copies a URL that opens straight into that engagement.
 - Switch any engagement or layer off, and click a layer for its details and sources.
-- Jump between views: overview, the Delhi ring, cruise-missile lanes, Sirsa/Punjab and BMD, and switch between day, dusk and night lighting.
-- Show the **ground-radar blind zone** (where a low-flying cruise missile appears only about 48 km out) against **Netra AEW&C** coverage, and the sensor-to-shooter links through **IACCS and Akashteer**.
+- Jump between views: overview, the Delhi ring, cruise-missile lanes, Sirsa/Punjab and BMD, and switch between day, dusk and night lighting. **Capital Dome** opens a true-scale close-up of Delhi's inner ring.
+- Show the **ground-radar blind zone** (where a low-flying cruise missile appears only about 45 km out), then untick **Netra airborne radar** to see what the defence loses if the AEW&C isn't flying. The sensor-to-shooter links run through **IACCS and Akashteer**.
 - Tick **True scale** to see why both axes are log-scaled.
+- Shrink the menu and time bar with **–**, or fold the menu sections away. On phones the menu sits behind a **Menu** button.
 
 *An educational visualisation, not a simulator. Envelopes are approximate and intercept geometry is illustrative; sources are as of December 2026.*
