@@ -121,6 +121,11 @@ layout: default
   <div class="tags">{% for t in page.tags %}<a class="tag" href="{{ '/' | relative_url }}?tag={{ t | downcase | url_encode }}">#{{ t | downcase }}</a>{% endfor %}</div>
   {%- endif %}
 
+  <aside class="support-box" data-pagefind-ignore="all">
+    <div><b>Found this useful?</b> The archive is free, with no ads or paywall. Research, fact-checking and the 3D work are done in my spare time; if you'd like to help keep it going, you can chip in on Ko-fi.</div>
+    <a class="kofi-btn" href="https://ko-fi.com/vlo225" rel="noopener" target="_blank">☕ Support on Ko-fi</a>
+  </aside>
+
   <div data-pagefind-ignore="all">
   {%- if page.series %}
   <h2 class="section-h">Continue {{ page.series }}</h2>
