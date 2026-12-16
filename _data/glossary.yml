@@ -178,3 +178,11 @@
 - { term: SWERVE, full: Sandia Winged Energetic Reentry Vehicle Experiment, def: "Sandia's 1980s hypersonic glide test vehicle, launched from Kauai; ancestor of today's US glide bodies." }
 - { term: ROTHR, full: Relocatable Over-the-Horizon Radar, def: "US Navy HF radar that bounces signals off the ionosphere to see aircraft thousands of kilometres away, but only roughly." }
 - { term: BIM, full: Ballistic Intercept Missile, def: "DARPA's early-1980s concept for a ballistic missile carrying a glider to kill bombers far from the fleet." }
+- { term: HIMARS, full: M142 High Mobility Artillery Rocket System, def: "The Army's wheeled rocket launcher: one pod of six GMLRS rockets, or one ATACMS, or two PrSM." }
+- { term: GMLRS, full: Guided Multiple Launch Rocket System, def: "GPS-guided rocket fired from HIMARS and M270, about 70 km range; ER GMLRS reaches 150 km." }
+- { term: ATACMS, full: Army Tactical Missile System, def: "The Army's ~300 km ballistic missile since 1991, now being replaced by PrSM." }
+- { term: PrSM, full: Precision Strike Missile, def: "ATACMS's successor, 500+ km, two per HIMARS pod; later increments add a ship-hunting seeker and a 1,000 km ramjet version." }
+- { term: LRHW, full: Long-Range Hypersonic Weapon, def: "The Army's Dark Eagle: a booster carrying a hypersonic glide body, reported range 2,775 km." }
+- { term: NMESIS, full: Navy-Marine Expeditionary Ship Interdiction System, def: "Two Naval Strike Missiles on an unmanned JLTV; the Marines' land-based anti-ship launcher." }
+- { term: INF, full: Intermediate-Range Nuclear Forces Treaty, def: "1987 US-Soviet treaty banning ground-launched missiles of 500 to 5,500 km; the US left it in 2019." }
+- { term: MLR, full: Marine Littoral Regiment, def: "Marine Corps regiment built to operate from islands within an adversary's missile range." }
