@@ -3,7 +3,7 @@ title: "US Long-Range Strike on NATO's Eastern Flank in 3D"
 type: interactive
 date: 2026-12-16
 embed: /interactives/us-long-range-strike/
-embed_size: 4.9 MB
+embed_size: 5.8 MB
 image: /media/interactives/us-long-range-strike.jpg
 location:
   lat: 54.98
@@ -41,7 +41,10 @@ Every US ground-launched strike weapon, fired on one clock across real geography
 **What you can do:**
 - Switch between **NATO's eastern flank** and the **Luzon Strait**. Launcher sites are notional, placed where these systems have exercised or were planned.
 - **Follow flights one by one** (or click ◎ next to any one), filter by status from *in service* to *test programmes*, and click any weapon for its range, speed, profile and sources.
-- Open the **flight-profile chart**: altitude against range on log scales for every weapon. Hover a line to pick it out, or click it for details.
+- Turn on **reach mode** for full range circles around every launcher, and click a launcher to isolate it.
+- Open **⏱ Time to target**: a bar chart of the flights as shown, fastest first. Click a bar for that weapon's card.
+- Open the **flight-profile chart**: altitude against range for every weapon, with the Kármán line marked. Switch between log and linear scales and between km and feet/miles. Hover a line to pick it out, or click it for details.
+- Switch on **sound** for synthesised launch and impact effects (off until you turn it on).
 - Change the view (Baltic flank, Germany, maritime, deep strike, side-on, from orbit), the time of day, and the clock (staged, or a real-time race at ×60). Save a PNG of any view with its labels and credit.
 
 **Checked against reporting before filing.** Two card details were tightened:
