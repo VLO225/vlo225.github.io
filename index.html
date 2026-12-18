@@ -12,7 +12,7 @@ title: Archive
   {%- if heroes and heroes.size > 0 %}{% assign h0 = heroes.first %}
   <div class="hero-bg" aria-hidden="true">
     <img id="hero-img" alt="" decoding="async" fetchpriority="high">
-    <script>(function(){var H={{ heroes | jsonify }},b={{ site.baseurl | jsonify }},d=Math.floor(Date.now()/864e5),h=H[d%H.length],i=document.getElementById("hero-img"),z=innerWidth<=640&&h.zoom_s||100;i.src=b+(innerWidth<700?h.img_s:h.img);i.style.objectPosition=innerWidth<=640?h.pos_s:innerWidth<=1100?(h.pos_m||h.pos):h.pos;if(z>100){i.style.width=z+"%";i.style.marginLeft=(100-z)/2+"%"}i.alt=h.alt;window.__hero=h})();</script>
+    <script>(function(){var H={{ heroes | jsonify }},b={{ site.baseurl | jsonify }},q=/[?&]hero=(\d+)/.exec(location.search),d=q?+q[1]:Math.floor(Date.now()/864e5),h=H[d%H.length],i=document.getElementById("hero-img"),W=innerWidth,z=W<=640&&h.zoom_s||100;document.querySelector(".hero").classList.add("hero-"+(h.layout||"full"));i.src=b+(W<700&&h.img_s?h.img_s:h.img);i.style.objectPosition=W<=640?h.pos_s:W<=1100?(h.pos_m||h.pos):h.pos;if(z>100){i.style.width=z+"%";i.style.marginLeft=(100-z)/2+"%"}i.alt=h.alt;window.__hero=h})();</script>
     <noscript><img src="{{ h0.img | relative_url }}" alt="{{ h0.alt }}" style="object-position:{{ h0.pos }}"></noscript>
   </div>
   {%- endif %}
@@ -33,7 +33,10 @@ title: Archive
   </div>
   {%- if heroes and heroes.size > 0 %}
   <p class="hero-cap mono" id="hero-cap"><a href="{{ h0.source }}" rel="noopener" target="_blank">{{ h0.caption }} · {{ h0.credit }}</a></p>
-  <script>(function(){var h=window.__hero,c=document.querySelector("#hero-cap a");if(h&&c){c.textContent=h.caption+" · "+h.credit;c.href=h.source}})();</script>
+  <script>(function(){var h=window.__hero,c=document.querySelector("#hero-cap a");if(h&&c){c.textContent=h.caption+" · "+h.credit;c.href=h.source}
+  // gentle parallax: the photo drifts slower than the page as you scroll
+  var bg=document.querySelector(".hero-bg"),hero=document.querySelector(".hero");if(!bg||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var t=0;
+  addEventListener("scroll",function(){if(t)return;t=requestAnimationFrame(function(){t=0;var y=scrollY,hh=hero.offsetHeight;if(y<hh)bg.style.transform="translate3d(0,"+(y*.3).toFixed(1)+"px,0)"})},{passive:true})})();</script>
   {%- endif %}
 </section>
 

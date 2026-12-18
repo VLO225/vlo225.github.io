@@ -1,6 +1,8 @@
-# Homepage header images. One is shown per day, in turn.
+# Homepage header images. One is shown per day, in turn (add ?hero=0, 1, 2 to the URL to preview one).
+# layout: full (photo fills the header) or side (photo on the right, text on the left; wide screens only)
 # pos / pos_m / pos_s: CSS object-position on wide screens, 641–1100 px, phones. zoom_s: phone zoom in %.
 - id: b21
+  layout: full
   img: /media/hero/b21.jpg
   img_s: /media/hero/b21-1000.jpg
   alt: "A B-21 Raider towed out of an open hangar at dusk"
@@ -11,3 +13,24 @@
   pos_m: "50% 72%"
   pos_s: "50% 40%"
   zoom_s: 150
+- id: f47
+  layout: side
+  img: /media/hero/f47.jpg
+  alt: "Artist's rendering of the F-47 fighter's nose emerging from a fog-filled hangar"
+  caption: "F-47, artist's rendering (design details deliberately altered), March 2025"
+  credit: "U.S. Air Force graphic"
+  source: "https://www.af.mil/News/Photos/igphoto/2003674021/mediaid/9070001"
+  pos: "50% 45%"
+  pos_m: "50% 40%"
+  pos_s: "50% 38%"
+  zoom_s: 120
+- id: kongo
+  layout: side
+  img: /media/hero/kongo.jpg
+  alt: "The Japanese Aegis destroyer JS Kongo launches a Standard Missile-3"
+  caption: "JS Kongo fires an SM-3 in Japan's first Aegis missile-defence test, Dec 2007"
+  credit: "U.S. Navy / Missile Defense Agency photo"
+  source: "https://www.dvidshub.net/image/69339/japan-us-missile-defense-flight-test-successful"
+  pos: "50% 38%"
+  pos_m: "50% 42%"
+  pos_s: "50% 40%"
