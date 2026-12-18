@@ -1,0 +1,13 @@
+# Homepage header images. One is shown per day, in turn.
+# pos / pos_m / pos_s: CSS object-position on wide screens, 641–1100 px, phones. zoom_s: phone zoom in %.
+- id: b21
+  img: /media/hero/b21.jpg
+  img_s: /media/hero/b21-1000.jpg
+  alt: "A B-21 Raider towed out of an open hangar at dusk"
+  caption: "B-21 Raider, Edwards AFB, April 2024"
+  credit: "U.S. Air Force courtesy photo"
+  source: "https://www.af.mil/News/Photos/igphoto/2003472530/mediaid/8823422"
+  pos: "50% 100%"
+  pos_m: "50% 72%"
+  pos_s: "50% 40%"
+  zoom_s: 150

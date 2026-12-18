@@ -7,25 +7,34 @@ title: Archive
 {%- assign nHist = site.entries | where: "type", "historical" | size -%}
 {%- assign nIx = site.entries | where: "type", "interactive" | size -%}
 {%- assign nSat = site.entries | where: "type", "satellite" | size -%}
-<section class="mast">
-  <div class="wrap">
+{%- assign heroes = site.data.hero -%}
+<section class="mast hero" aria-label="Defense Desk Archive">
+  {%- if heroes and heroes.size > 0 %}{% assign h0 = heroes.first %}
+  <div class="hero-bg" aria-hidden="true">
+    <img id="hero-img" alt="" decoding="async" fetchpriority="high">
+    <script>(function(){var H={{ heroes | jsonify }},b={{ site.baseurl | jsonify }},d=Math.floor(Date.now()/864e5),h=H[d%H.length],i=document.getElementById("hero-img"),z=innerWidth<=640&&h.zoom_s||100;i.src=b+(innerWidth<700?h.img_s:h.img);i.style.objectPosition=innerWidth<=640?h.pos_s:innerWidth<=1100?(h.pos_m||h.pos):h.pos;if(z>100){i.style.width=z+"%";i.style.marginLeft=(100-z)/2+"%"}i.alt=h.alt;window.__hero=h})();</script>
+    <noscript><img src="{{ h0.img | relative_url }}" alt="{{ h0.alt }}" style="object-position:{{ h0.pos }}"></noscript>
+  </div>
+  {%- endif %}
+  <div class="wrap hero-in">
     <p class="eyebrow mono">Open-source defense analysis · {{ site.entries.size }} on file{% if all.first %} · last filed {{ all.first.date | date: "%d %b %Y" | upcase }}{% endif %}</p>
     <h1>{{ site.title }}</h1>
     <p class="lede">{{ site.description }}</p>
     <p class="mast-support">Free to read, no ads, no paywall. <a class="kofi-btn" href="https://ko-fi.com/vlo225" rel="noopener" target="_blank">☕ Support the archive on Ko-fi</a></p>
+    <div class="tally" aria-label="Archive totals">
+      <div><b>{{ site.entries.size }}</b><span>Entries</span></div>
+      <div><b>{{ nThread }}</b><span>Threads</span></div>
+      <div><b>{{ nChart }}</b><span>Charts</span></div>
+      <div><b>{{ nHist }}</b><span>Historical</span></div>
+      <div><b>{{ nIx }}</b><span>Interactive</span></div>
+      <div><b>{{ nSat }}</b><span>Satellite</span></div>
+      <div class="visits" data-views="TOTAL" hidden><b>—</b><span>Site visits</span></div>
+    </div>
   </div>
-</section>
-
-<section class="tally" aria-label="Archive totals">
-  <div class="wrap">
-    <div><b>{{ site.entries.size }}</b><span>Entries</span></div>
-    <div><b>{{ nThread }}</b><span>Threads</span></div>
-    <div><b>{{ nChart }}</b><span>Charts</span></div>
-    <div><b>{{ nHist }}</b><span>Historical</span></div>
-    <div><b>{{ nIx }}</b><span>Interactive</span></div>
-    <div><b>{{ nSat }}</b><span>Satellite</span></div>
-    <div class="visits" data-views="TOTAL" hidden><b>—</b><span>Site visits</span></div>
-  </div>
+  {%- if heroes and heroes.size > 0 %}
+  <p class="hero-cap mono" id="hero-cap"><a href="{{ h0.source }}" rel="noopener" target="_blank">{{ h0.caption }} · {{ h0.credit }}</a></p>
+  <script>(function(){var h=window.__hero,c=document.querySelector("#hero-cap a");if(h&&c){c.textContent=h.caption+" · "+h.credit;c.href=h.source}})();</script>
+  {%- endif %}
 </section>
 
 <section class="tools">

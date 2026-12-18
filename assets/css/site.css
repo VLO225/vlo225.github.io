@@ -670,3 +670,39 @@ main { animation: page-in .35s ease-out both; }
 .otd-line a .kind { font-size: 11.5px; margin-right: 4px; }
 .otd-line a:hover b { color: var(--accent); }
 @media (max-width: 700px) { .sh-img { aspect-ratio: auto; } .sh-why { -webkit-line-clamp: 2; } .ss-item b { font-size: 17px; } .otd.one { padding-top: 40px; } }
+
+/* ── Hero: rotating photo header on the homepage ── */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #0b1220; color: #fff; min-height: min(86vh, 780px); display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-bg { position: absolute; inset: 0; z-index: -2; }
+.hero-bg img { width: 100%; max-width: none; height: 100%; object-fit: cover; display: block; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6, 10, 20, .35) 0, rgba(6, 10, 20, .05) 30%, rgba(6, 10, 20, .25) 55%, rgba(6, 10, 20, .88) 100%); }
+.hero .wrap.hero-in { width: 100%; padding-block: 120px 44px; }
+.hero h1 { color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
+.hero .eyebrow { color: rgba(255, 255, 255, .78); }
+.hero .lede { color: rgba(255, 255, 255, .88); text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
+.hero .mast-support { color: rgba(255, 255, 255, .8); }
+.hero .kofi-btn { color: #fff; }
+.hero .tally { display: flex; flex-wrap: wrap; gap: 6px 0; margin-top: 26px; padding: 0; border: 0; background: none; }
+.hero .tally > div { display: flex; align-items: baseline; gap: 6px; }
+.hero .tally > div + div::before { content: "·"; color: rgba(255, 255, 255, .5); margin: 0 12px; }
+.hero .tally b { display: inline; font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1; color: #fff; }
+.hero .tally span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
+.hero .tally .visits b { color: #ffd98a; }
+.hero-cap { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: 12px; margin: 0; font-size: 10.5px; letter-spacing: .03em; }
+.hero-cap a { color: rgba(255, 255, 255, .62); text-decoration: none; }
+.hero-cap a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 1100px) { .hero-cap { position: static; padding: 0 max(18px, env(safe-area-inset-left)) 12px; } }
+@media (max-width: 1100px) {
+  .hero { min-height: 0; justify-content: flex-start; }
+  .hero-bg { position: relative; inset: auto; height: min(40vw, 420px); overflow: hidden; }
+  .hero::before { bottom: auto; height: min(40vw, 420px); background: linear-gradient(180deg, rgba(6, 10, 20, .1) 0, rgba(6, 10, 20, 0) 50%, #0b1220 100%); }
+  .hero .wrap.hero-in { padding-block: 0 26px; margin-top: -24px; }
+}
+@media (max-width: 640px) {
+  .hero-bg, .hero::before { height: 64vw; }
+  .hero .wrap.hero-in { padding-block: 0 18px; margin-top: -18px; }
+  .hero .tally { display: flex; margin-top: 18px; }
+  .hero .tally > div + div::before { margin: 0 8px; }
+  .hero .tally b { font-size: 20px; }
+  .hero .tally span { font-size: 10px; }
+}
