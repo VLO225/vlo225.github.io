@@ -21,7 +21,7 @@
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-      <nav aria-label="Main">
+      <nav aria-label="Main" id="main-nav">
         <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Archive</a>
         <a href="{{ '/topics/' | relative_url }}"{% if page.url contains "/topics/" %} aria-current="page"{% endif %}>Topics</a>
         <a href="{{ '/timeline/' | relative_url }}"{% if page.url == "/timeline/" %} aria-current="page"{% endif %}>Timeline</a>
@@ -31,6 +31,7 @@
         {%- if site.x_handle %}<a class="xlink" href="https://x.com/{{ site.x_handle }}" rel="me noopener" target="_blank">@{{ site.x_handle }}</a>{% endif %}
         <a class="kofi-nav" href="https://ko-fi.com/vlo225" rel="noopener" target="_blank" title="Support the archive on Ko-fi">☕ Support</a>
       </nav>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
     </div>
     {%- if page.collection == "entries" %}<div class="readbar" aria-hidden="true"><span id="readbar"></span></div>{% endif %}

@@ -119,10 +119,17 @@
       sorted.forEach(c => grid.appendChild(c));
       const filtered = !!(st.type !== "all" || st.tag || text);
       // Paging: only when browsing everything
-      let shown = 0;
-      sorted.forEach(c => { if (matched.includes(c)) { shown++; c.hidden = !filtered && shown > limit; } });
+      // Featured cards already show above; skip them in the list until a filter or search is on
+      const feat = new Set([...document.querySelectorAll(".featgrid .card")].map(c => c.getAttribute("href")));
+      let shown = 0, left = 0;
+      sorted.forEach(c => {
+        if (!matched.includes(c)) return;
+        if (!filtered && feat.has(c.getAttribute("href"))) { c.hidden = true; return; }
+        shown++; c.hidden = !filtered && shown > limit; if (c.hidden) left++;
+      });
+      const hAll = document.getElementById("h-all");
+      if (hAll) hAll.textContent = filtered ? "Results" : (feat.size && st.sort === "new" ? "Latest" : "All entries");
       if (moreBtn) {
-        const left = filtered ? 0 : matched.length - limit;
         moreBtn.hidden = left <= 0;
         moreBtn.textContent = `Show ${Math.min(left, PAGE)} more · ${left} left`;
       }
@@ -573,4 +580,11 @@ document.querySelectorAll(".cmp").forEach((box) => {
     s.append(m, b); a.append(s); list.append(a);
   });
   sub.textContent = label; box.hidden = false;
+})();
+
+// Phone menu
+(() => {
+  const b = document.getElementById("menu-btn"), bar = document.querySelector(".topbar");
+  if (!b || !bar) return;
+  b.addEventListener("click", () => { const o = bar.classList.toggle("open"); b.setAttribute("aria-expanded", String(o)); b.textContent = o ? "Close" : "Menu"; });
 })();

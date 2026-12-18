@@ -599,3 +599,51 @@ main { animation: page-in .35s ease-out both; }
 .mast-support { margin: 16px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--muted); font-size: 14.5px; }
 .support-box { display: flex; align-items: center; gap: 14px 20px; flex-wrap: wrap; margin: 30px 0 8px; padding: 16px 18px; background: color-mix(in srgb, var(--kofi) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--kofi) 30%, var(--line)); border-left: 4px solid var(--kofi); border-radius: 6px; }
 .support-box div { flex: 1 1 340px; font-size: 15px; color: var(--ink); }
+
+/* ── Polish 1: more breathing room, fewer frames ── */
+.mast .wrap { padding-block: 64px 36px; }
+.mast .lede { max-width: 60ch; }
+/* totals: one quiet line instead of a boxed bar */
+.tally { border: 0; background: transparent; }
+.tally .wrap { display: flex; flex-wrap: wrap; gap: 4px 0; padding-block: 0 8px; }
+.tally .wrap > div, .tally .wrap > div:first-child { display: flex; align-items: baseline; gap: 6px; padding: 0; border: 0; }
+.tally .wrap > div + div::before { content: "·"; color: var(--muted); margin: 0 12px; }
+.tally b { display: inline; font-size: 22px; }
+.tally span { font-size: 11px; }
+.tools { padding-block: 28px 0; }
+.tagline { padding-top: 12px; }
+/* sections: more space between, no rule under the heading */
+.shelf { padding-top: 80px; }
+#archive { padding-top: 80px; }
+.shelf-h { border-bottom: 0; padding-bottom: 0; margin-bottom: 20px; }
+#archive .shelf-h { margin-bottom: 20px; }
+/* cards: shadow and tint instead of a full border; keep the type-colour top edge */
+.grid { gap: 28px 24px; padding-bottom: 72px; }
+.featgrid { padding-bottom: 0; }
+.card, .sh, .sbox, .otd-item { border-color: transparent; box-shadow: 0 1px 2px var(--shadow), 0 4px 14px color-mix(in srgb, var(--shadow) 45%, transparent); }
+.card { border-top-color: var(--tc); }
+.sh { border-top-color: var(--tc, var(--t-thread)); }
+.sbox { border-left-color: var(--accent); }
+.otd-item { border-left-color: var(--tc); }
+.card .tw, .card .thumb { border-bottom: 0; }
+.card .in { padding: 18px 20px 20px; gap: 10px; }
+.sh-list, .topics, .serieslist, .otd-list { gap: 20px; }
+.sbox { padding: 16px 18px; }
+.sbox li { border-top-color: color-mix(in srgb, var(--line) 70%, transparent); }
+.topic { border: 0; }
+.morebar { margin-top: -24px; }
+/* phones: collapse the menu, drop the totals line, bring search up */
+.menu-btn { display: none; }
+@media (max-width: 640px) {
+  .menu-btn { display: inline-grid; place-items: center; order: 2; border: 1px solid var(--line); background: var(--card); color: var(--ink); height: 34px; padding: 0 12px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; margin-right: 8px; }
+  .theme-toggle { order: 3; }
+  .topbar nav { order: 4; display: none; padding: 6px 0 4px; gap: 10px 18px; }
+  .topbar.open nav { display: flex; }
+  .mast .wrap { padding-block: 32px 18px; }
+  .mast .lede { font-size: 16px; }
+  .mast-support { margin-top: 12px; }
+  .tally { display: none; }
+  .tools { padding-block: 8px 0; }
+  .shelf, #archive { padding-top: 52px; }
+  .grid { gap: 20px; }
+}
