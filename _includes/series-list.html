@@ -1,0 +1,14 @@
+{%- assign serieslist = site.entries | where_exp: "e", "e.series" | group_by: "series" -%}
+    <div class="serieslist">
+      {%- assign sgroups = serieslist | sort: "size" | reverse -%}
+      {%- for g in sgroups %}
+      {%- assign parts = g.items | sort: "date" -%}
+      <div class="sbox" id="{{ g.name | slugify }}">
+        <div class="sbox-h"><b>{{ g.name }}</b><span class="mono">{{ parts.size }} parts</span></div>
+        <ol>
+          {%- for p in parts %}<li><a href="{{ p.url | relative_url }}"><span class="kind {{ p.type }} mono">{% include catno.html e=p %}</span> {{ p.title }}</a></li>{% endfor %}
+        </ol>
+        <a class="sbox-go" href="{{ parts.first.url | relative_url }}">Start with part 1 →</a>
+      </div>
+      {%- endfor %}
+    </div>

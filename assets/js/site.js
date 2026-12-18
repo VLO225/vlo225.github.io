@@ -569,7 +569,20 @@ document.querySelectorAll(".cmp").forEach((box) => {
     if (!old.length) return;
     pick = [{ c: old[(Y * 400 + today) % old.length], y: 0 }]; label = "from the archive · a different one each day";
   }
-  pick.sort((a, b) => a.gap - b.gap || b.y - a.y).slice(0, 3).forEach(x => {
+  pick.sort((a, b) => a.gap - b.gap || b.y - a.y);
+  if (pick.length === 1) {
+    // Just one: a slim line instead of a whole section
+    const x = pick[0], c = x.c, k = c.querySelector(".kind");
+    box.classList.add("one");
+    const p = document.createElement("p"); p.className = "otd-line";
+    const lab = document.createElement("span"); lab.className = "mono"; lab.textContent = x.y ? "On this day · " + (Y - x.y) + (Y - x.y === 1 ? " year ago" : " years ago") : "From the archive";
+    const a = document.createElement("a"); a.className = "k-" + c.dataset.type; a.href = c.getAttribute("href");
+    const kk = document.createElement("span"); kk.className = "kind mono " + c.dataset.type; kk.textContent = k ? k.textContent.split(" · ")[0] : "";
+    const b = document.createElement("b"); b.textContent = c.dataset.title;
+    a.append(kk, " ", b, " →"); p.append(lab, a); list.replaceWith(p); box.hidden = false;
+    return;
+  }
+  pick.slice(0, 3).forEach(x => {
     const c = x.c, a = document.createElement("a");
     a.className = "otd-item k-" + c.dataset.type; a.href = c.getAttribute("href");
     const t = c.querySelector(".thumb"), k = c.querySelector(".kind");

@@ -1,0 +1,16 @@
+---
+title: Series
+description: Reading paths through the archive, in order.
+permalink: /series/
+---
+{%- assign serieslist = site.entries | where_exp: "e", "e.series" | group_by: "series" -%}
+<section class="mast">
+  <div class="wrap">
+    <p class="eyebrow mono">Read in order · {{ serieslist.size }} series</p>
+    <h1>Series</h1>
+    <p class="lede">Threads and files that belong together, listed part by part. Start with part 1, or jump to the part you need.</p>
+  </div>
+</section>
+<section class="wrap series-page">
+  {% include series-list.html %}
+</section>

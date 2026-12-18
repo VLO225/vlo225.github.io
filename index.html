@@ -121,24 +121,13 @@ title: Archive
   {%- endif %}
 
   {%- if serieslist.size > 0 %}
-  <section class="wrap shelf" aria-labelledby="h-series">
-    <div class="shelf-h"><h2 id="h-series">Series</h2><span class="mono">read in order</span></div>
-    <div class="serieslist">
-      {%- assign sgroups = serieslist | sort: "size" | reverse -%}
-      {%- for g in sgroups %}
-      {%- assign parts = g.items | sort: "date" -%}
-      <div class="sbox{% if forloop.index > 3 %} sx3{% endif %}{% if forloop.index > 6 %} sx6{% endif %}">
-        <div class="sbox-h"><b>{{ g.name }}</b><span class="mono">{{ parts.size }} parts</span></div>
-        <ol>
-          {%- for p in parts %}<li><a href="{{ p.url | relative_url }}"><span class="kind {{ p.type }} mono">{% include catno.html e=p %}</span> {{ p.title }}</a></li>{% endfor %}
-        </ol>
-        <a class="sbox-go" href="{{ parts.first.url | relative_url }}">Start with part 1 →</a>
-      </div>
-      {%- endfor %}
+  {%- assign sgroups = serieslist | sort: "size" | reverse -%}
+  <section class="wrap shelf seriesstrip" aria-labelledby="h-series">
+    <div class="shelf-h"><h2 id="h-series">Series</h2><a class="mono" href="{{ '/series/' | relative_url }}">All {{ sgroups.size }} series →</a></div>
+    <p class="ss-lede">Reading paths you take in order.</p>
+    <div class="ss-list">
+      {%- for g in sgroups limit: 6 %}<a class="ss-item" href="{{ '/series/' | relative_url }}#{{ g.name | slugify }}"><b>{{ g.name }}</b><span class="mono">{{ g.items.size }} parts</span></a>{% endfor %}
     </div>
-    {%- if sgroups.size > 3 %}
-    <div class="sl-more"><button class="btn" id="series-more" type="button" aria-expanded="false" data-n="{{ sgroups.size }}">Show all {{ sgroups.size }} series</button></div>
-    {%- endif %}
   </section>
   {%- endif %}
 </div>
