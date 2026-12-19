@@ -186,3 +186,8 @@
 - { term: NMESIS, full: Navy-Marine Expeditionary Ship Interdiction System, def: "Two Naval Strike Missiles on an unmanned JLTV; the Marines' land-based anti-ship launcher." }
 - { term: INF, full: Intermediate-Range Nuclear Forces Treaty, def: "1987 US-Soviet treaty banning ground-launched missiles of 500 to 5,500 km; the US left it in 2019." }
 - { term: MLR, full: Marine Littoral Regiment, def: "Marine Corps regiment built to operate from islands within an adversary's missile range." }
+- { term: LSM, full: Landing Ship Medium, def: "New US Navy landing ship, based on Damen's LST-100 design, built to move Marine Littoral Regiments between islands." }
+- { term: MSRA, full: Master Ship Repair Agreement, def: "Navy certification that lets a private yard bid for complex repair work on Navy surface ships." }
+- { term: MARAD, full: Maritime Administration, def: "US Department of Transportation agency for shipping and shipbuilding; it publishes the yearly shipyard survey." }
+- { term: BRAC, full: Base Realignment and Closure, def: "US process that closed or merged military bases, including four naval shipyards from 1991 to 1996." }
+- { term: NHHC, full: Naval History and Heritage Command }
