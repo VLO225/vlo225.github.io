@@ -191,3 +191,6 @@
 - { term: MARAD, full: Maritime Administration, def: "US Department of Transportation agency for shipping and shipbuilding; it publishes the yearly shipyard survey." }
 - { term: BRAC, full: Base Realignment and Closure, def: "US process that closed or merged military bases, including four naval shipyards from 1991 to 1996." }
 - { term: NHHC, full: Naval History and Heritage Command }
+- { term: SBI, full: Space-based interceptor, def: "A satellite carrying a small rocket meant to hit a ballistic missile from orbit, ideally while its motor is still burning." }
+- { term: APS, full: American Physical Society, def: "US physicists' society; its 2003 and 2025 studies assessed boost-phase and national missile defence." }
+- { term: FPRI, full: Foreign Policy Research Institute }
