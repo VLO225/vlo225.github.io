@@ -1,0 +1,134 @@
+{
+  "_readme": "One entry per downloaded asset. Written by the tools/fetch_* and tools/bake_terrain scripts; tools/credits.mjs and tools/build.mjs read it.",
+  "assets": [
+    {
+      "id": "polyhaven/aerial_beach_01",
+      "name": "Aerial Beach 01",
+      "source": "Poly Haven",
+      "author": "Rob Tuytel",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/aerial_beach_01",
+      "files": [
+        "polyhaven/aerial_beach_01/aerial_beach_01_diffuse_1k.jpg",
+        "polyhaven/aerial_beach_01/aerial_beach_01_normal_1k.jpg",
+        "polyhaven/aerial_beach_01/aerial_beach_01_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 30×30 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/asphalt_02",
+      "name": "Asphalt 02",
+      "source": "Poly Haven",
+      "author": "Rob Tuytel",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/asphalt_02",
+      "files": [
+        "polyhaven/asphalt_02/asphalt_02_diffuse_1k.jpg",
+        "polyhaven/asphalt_02/asphalt_02_normal_1k.jpg",
+        "polyhaven/asphalt_02/asphalt_02_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 3.000000238418579×3 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/blue_metal_plate",
+      "name": "Blue Metal Plate",
+      "source": "Poly Haven",
+      "author": "Rob Tuytel",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/blue_metal_plate",
+      "files": [
+        "polyhaven/blue_metal_plate/blue_metal_plate_diffuse_1k.jpg",
+        "polyhaven/blue_metal_plate/blue_metal_plate_normal_1k.jpg",
+        "polyhaven/blue_metal_plate/blue_metal_plate_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, diffuse desaturated for tinting, re-encoded at quality 80 (normals 90). Real-world size 2.5×2.5 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/concrete_floor_worn_001",
+      "name": "Concrete Floor Worn 001",
+      "source": "Poly Haven",
+      "author": "Dimitrios Savva, Rico Cilliers",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "files": [
+        "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_diffuse_1k.jpg",
+        "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_normal_1k.jpg",
+        "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 3×3.000000238418579 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/gravel_road",
+      "name": "Gravel Road",
+      "source": "Poly Haven",
+      "author": "Amal Kumar",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/gravel_road",
+      "files": [
+        "polyhaven/gravel_road/gravel_road_diffuse_1k.jpg",
+        "polyhaven/gravel_road/gravel_road_normal_1k.jpg",
+        "polyhaven/gravel_road/gravel_road_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 2×2 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/metal_plate_02",
+      "name": "Metal Plate 02",
+      "source": "Poly Haven",
+      "author": "Rob Tuytel",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "files": [
+        "polyhaven/metal_plate_02/metal_plate_02_diffuse_1k.jpg",
+        "polyhaven/metal_plate_02/metal_plate_02_normal_1k.jpg",
+        "polyhaven/metal_plate_02/metal_plate_02_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 2×2 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "terrain/andersen-afb",
+      "name": "Terrain close-up: andersen-afb (13.58, 144.93)",
+      "source": "three-map-terrain bake",
+      "author": "Mapzen/AWS (elevation); EOX (imagery); OpenStreetMap contributors (features)",
+      "licence": "CC BY 4.0 (imagery); ODbL (features)",
+      "url": "https://github.com/whidrubeld/three-map-terrain",
+      "files": [
+        "terrain/andersen-afb.glb"
+      ],
+      "credit": "Terrain: AWS Terrain Tiles (Mapzen and others) · Imagery: Sentinel-2 cloudless 2016 by EOX (contains modified Copernicus Sentinel data 2016), CC BY 4.0 · OpenFreeMap © OpenMapTiles © OpenStreetMap contributors",
+      "bake": {
+        "lat": 13.58,
+        "lon": 144.93,
+        "radius_km": 6,
+        "zoom": 14,
+        "grid": {
+          "minX": 14785,
+          "minY": 7565,
+          "maxX": 14790,
+          "maxY": 7570
+        },
+        "units": "meters, Y up, origin at lat/lon, sea level y=0",
+        "layers": {
+          "buildings": true,
+          "roads": true,
+          "water": false,
+          "trees": false
+        }
+      },
+      "notes": "EOX licence checked 2026-12-20 in tiles.maps.eox.at WMTSCapabilities: s2cloudless_3857 (2016) is CC BY 4.0; 2018–2025 layers are CC BY-NC-SA 4.0, so only 2016 is used. Library attributions: Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016) | Terrain Tiles by Mapzen on AWS Open Data | OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. Raw 29.64 MB, optimised 2.41 MB.",
+      "downloaded": "2026-12-20"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "vlo225-site-tools",
+  "private": true,
+  "type": "module",
+  "description": "Asset pipeline and single-file builder for the 3D interactives. Not part of the Jekyll site.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "credits": "node tools/credits.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "meshoptimizer": "^1.3.0",
+    "three": "^0.187.0",
+    "three-map-terrain": "^3.5.7",
+    "undici": "^8.14.1"
+  }
+}
