@@ -52,4 +52,4 @@ plugins:
   - jekyll-sitemap
 
 markdown: kramdown
-exclude: [README.md, Gemfile, Gemfile.lock, .pages.yml, vendor, _cards]
+exclude: [README.md, Gemfile, Gemfile.lock, .pages.yml, vendor, _cards, tools, src, node_modules, package.json, package-lock.json, assets/vendor]
