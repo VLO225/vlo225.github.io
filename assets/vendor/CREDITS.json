@@ -2,6 +2,102 @@
   "_readme": "One entry per downloaded asset. Written by the tools/fetch_* and tools/bake_terrain scripts; tools/credits.mjs and tools/build.mjs read it.",
   "assets": [
     {
+      "id": "polyhaven/aerial_beach_01",
+      "name": "Aerial Beach 01",
+      "source": "Poly Haven",
+      "author": "Rob Tuytel",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/aerial_beach_01",
+      "files": [
+        "polyhaven/aerial_beach_01/aerial_beach_01_diffuse_1k.jpg",
+        "polyhaven/aerial_beach_01/aerial_beach_01_normal_1k.jpg",
+        "polyhaven/aerial_beach_01/aerial_beach_01_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 30×30 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/asphalt_02",
+      "name": "Asphalt 02",
+      "source": "Poly Haven",
+      "author": "Rob Tuytel",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/asphalt_02",
+      "files": [
+        "polyhaven/asphalt_02/asphalt_02_diffuse_1k.jpg",
+        "polyhaven/asphalt_02/asphalt_02_normal_1k.jpg",
+        "polyhaven/asphalt_02/asphalt_02_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 3.000000238418579×3 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/blue_metal_plate",
+      "name": "Blue Metal Plate",
+      "source": "Poly Haven",
+      "author": "Rob Tuytel",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/blue_metal_plate",
+      "files": [
+        "polyhaven/blue_metal_plate/blue_metal_plate_diffuse_1k.jpg",
+        "polyhaven/blue_metal_plate/blue_metal_plate_normal_1k.jpg",
+        "polyhaven/blue_metal_plate/blue_metal_plate_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, diffuse desaturated for tinting, re-encoded at quality 80 (normals 90). Real-world size 2.5×2.5 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/concrete_floor_worn_001",
+      "name": "Concrete Floor Worn 001",
+      "source": "Poly Haven",
+      "author": "Dimitrios Savva, Rico Cilliers",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "files": [
+        "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_diffuse_1k.jpg",
+        "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_normal_1k.jpg",
+        "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 3×3.000000238418579 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/gravel_road",
+      "name": "Gravel Road",
+      "source": "Poly Haven",
+      "author": "Amal Kumar",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/gravel_road",
+      "files": [
+        "polyhaven/gravel_road/gravel_road_diffuse_1k.jpg",
+        "polyhaven/gravel_road/gravel_road_normal_1k.jpg",
+        "polyhaven/gravel_road/gravel_road_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 2×2 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
+      "id": "polyhaven/metal_plate_02",
+      "name": "Metal Plate 02",
+      "source": "Poly Haven",
+      "author": "Rob Tuytel",
+      "licence": "CC0",
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "files": [
+        "polyhaven/metal_plate_02/metal_plate_02_diffuse_1k.jpg",
+        "polyhaven/metal_plate_02/metal_plate_02_normal_1k.jpg",
+        "polyhaven/metal_plate_02/metal_plate_02_arm_1k.jpg"
+      ],
+      "credit": "Textures: Poly Haven (CC0)",
+      "notes": "1k JPG, re-encoded at quality 80 (normals 90). Real-world size 2×2 m.",
+      "downloaded": "2026-12-20"
+    },
+    {
       "id": "terrain/andersen-afb",
       "name": "Terrain close-up: andersen-afb (13.58, 144.93)",
       "source": "three-map-terrain bake",
