@@ -4,6 +4,8 @@
 # Leave out acronyms with more than one meaning on the site (e.g. RAM).
 
 # ── Navies, ships and shipbuilding ──
+- { term: MCM, full: Mine countermeasures, def: "Finding and clearing sea mines; also the US Navy's Avenger-class minehunters." }
+- { term: AGS, full: Advanced Gun System, def: "The Zumwalt class's 155mm guns, left without ammunition when LRLAP was cancelled in 2016." }
 - { term: USN, full: United States Navy }
 - { term: RAN, full: Royal Australian Navy }
 - { term: JMSDF, full: Japan Maritime Self-Defense Force }
@@ -57,6 +59,7 @@
 - { term: HBTSS, full: Hypersonic and Ballistic Tracking Space Sensor, def: "MDA satellites that track hypersonic glide vehicles from orbit." }
 
 # ── Missiles and missile defence ──
+- { term: CPS, full: Conventional Prompt Strike, def: "US Navy hypersonic boost-glide missile, first to go on the Zumwalt-class destroyers." }
 - { term: BMD, full: Ballistic missile defence }
 - { term: MDA, full: Missile Defense Agency, def: "US agency that develops ballistic missile defence systems." }
 - { term: GMD, full: Ground-based Midcourse Defense, def: "US homeland ICBM defence using interceptors in Alaska and California." }
@@ -120,6 +123,9 @@
 - { term: HFM, full: Heavy Force Modernization, def: "Other name for ASM, and its common heavy vehicle chassis." }
 
 # ── Organisations ──
+- { term: NORTHCOM, full: US Northern Command, def: "US military command for the homeland, including the southern-border maritime mission." }
+- { term: GAO, full: Government Accountability Office, def: "US Congress's audit and investigation agency." }
+- { term: RIMPAC, full: Rim of the Pacific Exercise, def: "The world's largest maritime exercise, held off Hawaii every two years." }
 - { term: NATO, full: North Atlantic Treaty Organization }
 - { term: APL, full: Johns Hopkins Applied Physics Laboratory, def: "Navy research lab central to Typhon, Aegis and CEC." }
 - { term: USNI, full: United States Naval Institute }
