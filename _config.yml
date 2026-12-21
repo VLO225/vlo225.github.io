@@ -39,8 +39,6 @@ defaults:
     values: { layout: entry }
   - scope: { path: "" }
     values: { layout: default }
-  - scope: { path: "interactives/golden-dome/preview.html" }
-    values: { sitemap: false }
 
 feed:
   path: /posts-feed.xml
