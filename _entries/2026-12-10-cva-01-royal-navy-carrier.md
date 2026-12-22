@@ -60,4 +60,4 @@ The 1966 Defence White Paper said CVA-01 "could not come into service before 197
 
 The Navy kept fixed-wing flying alive through the "through-deck cruisers" of the *Invincible* class and the Sea Harrier. The name came back nearly 50 years later, on the new **HMS Queen Elizabeth**, named in July 2014.
 
-The US Navy's [CVV](/entries/2026-12-10-cvv-medium-carrier/) a decade later was almost the same size, and met the same fate.
+The US Navy's [CVV](/entries/2026-12-10-cvv-medium-carrier/) a decade later was almost the same size, and met the same fate. See both ships side by side in the [3D comparison](/entries/2026-12-22-unbuilt-carriers-compared/).

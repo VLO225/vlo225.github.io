@@ -67,4 +67,4 @@ The argument against it was simple: a big carrier is more efficient per aircraft
 
 In 1978 Congress added a Nimitz to the defense bill anyway. Carter **vetoed** the bill on 17 August 1978 over that one ship, and the House upheld the veto, but he promised a CVV in the next budget. Congress refused again, and funded a fourth Nimitz, **CVN-71 Theodore Roosevelt**, in the FY1980 program. The CVV never got past preliminary design.
 
-Britain had a near-twin on paper a decade earlier: see [CVA-01](/entries/2026-12-10-cva-01-royal-navy-carrier/), which was about the same size and was also cancelled before it was built.
+Britain had a near-twin on paper a decade earlier: see [CVA-01](/entries/2026-12-10-cva-01-royal-navy-carrier/), which was about the same size and was also cancelled before it was built. See both ships side by side in the [3D comparison](/entries/2026-12-22-unbuilt-carriers-compared/).
