@@ -25,7 +25,7 @@ var EU_VERT = `
 #include <common>
 #include <logdepthbuf_pars_vertex>
 varying vec3 vN; varying vec3 vW; varying vec2 vUv;
-void main(){ vUv = uv; vN = normalize(position); vW = position; gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);
+void main(){ vUv = uv; vN = normalize(position);  vW = position; gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);
 #include <logdepthbuf_vertex>
 }`;
 /* uExpo: close to the exposure earth-upgrade was tuned for (0.9), applied to these materials only so the rest of the page keeps its look. */
@@ -36,11 +36,11 @@ var EU_END = `
 }`;
 var EU_CLOUD = `
 uniform sampler2D tBRC; uniform float uDrift, uDetail;
-float cloudAt(vec2 uv, vec3 n, float fine){
-  float c = texture2D(tBRC, uv + vec2(uDrift,0.)).b;
+float cloudFrom(float c, vec3 n, float fine){
   if (uDetail > .5 && fine > .01) { float d = fbm(n*260.)-.47; c += d*.42*fine*smoothstep(.06,.4,c)*(1.-.5*smoothstep(.7,1.,c)); }
   return smoothstep(.12,.92,c);
-}`;
+}
+float cloudAt(vec2 uv, vec3 n, float fine){ return cloudFrom(texture2D(tBRC, uv + vec2(uDrift,0.)).b, n, fine); }`;
 
 var EU_earthMat = new bt({ uniforms: EU_U, vertexShader: EU_VERT, fragmentShader: EU_COMMON + EU_CLOUD + `
 uniform sampler2D tDay, tNight; uniform vec3 uSun; uniform vec2 uTexel; uniform float uClouds, uLights;
@@ -70,9 +70,10 @@ void main(){
   float ripple = uDetail>.5 ? .75+.5*noise(n*300.) : 1.;
   col += sun*sea*fr*(pow(nh,90.)*9.+pow(nh,700.)*30.)*ripple*smoothstep(0.,.1,mu)*(1.-.9*sh);
   float night = 1.-smoothstep(-.16,.04,mu);
-  vec3 nt = texture2D(tNight, vUv).rgb;
-  float lum = max(nt.r - .010, 0.);
-  col += vec3(1.,.66,.33)*(lum*2.2+lum*lum*7.)*night*uLights*(1.-.8*cloudAt(vUv,n,fine)*uClouds);
+  if (night > 0.) {
+    float lum = max(textureGrad(tNight, vUv, dFdx(vUv), dFdy(vUv)).r - .010, 0.);
+    if (lum > 0.) col += vec3(1.,.66,.33)*(lum*2.2+lum*lum*7.)*night*uLights*(1.-.8*cloudFrom(brc.b,n,fine)*uClouds); /* same texel as above: uDrift is 0 */
+  }
   col += (alb+.05)*vec3(.030,.045,.085)*night;
   gl_FragColor = vec4(col,1.);` + EU_END });
 
@@ -126,12 +127,12 @@ void main(){
   gl_FragColor = vec4(8.*uAtm*inside*(R*BR*pr+M*BM*ph), mix(1., dot(T,vec3(.3,.45,.25)), inside));` + EU_END;
 /* CustomBlending: one * src + srcAlpha * dst. Front faces from outside the shell, back faces from inside it. */
 var EU_atmOpts = side => ({ uniforms: EU_U, vertexShader: EU_VERT, fragmentShader: EU_atmFrag, transparent: true, depthWrite: false, side,
-  defines: { N: me ? 10 : 18, L: me ? 3 : 5 }, blending: 5, blendSrc: 201, blendDst: 204, blendEquation: 100 });
+  defines: { N: me ? 6 : 18, L: me ? 2 : 5 }, blending: 5, blendSrc: 201, blendDst: 204, blendEquation: 100 });
 
 /* Swap the page's Earth, clouds and atmosphere for the new ones, keeping the same objects (the clouds toggle and night button still drive them). */
 t5.geometry.dispose(); t5.geometry = new Un(1, me ? 256 : 384, me ? 128 : 192); t5.scale.setScalar(EU_R); t5.material = EU_earthMat;
 ku.geometry.dispose(); ku.geometry = new Un(1 + 12 / 6371, /* the page's cloud height, 12 km, keeps markers above it */ me ? 192 : 256, me ? 96 : 160); ku.scale.setScalar(EU_R); ku.material = EU_cloudMat;
-Iu.geometry.dispose(); Iu.geometry = new Un(1.025, me ? 128 : 192, me ? 64 : 128); Iu.scale.setScalar(EU_R); Iu.material = new bt(EU_atmOpts(0));
+Iu.geometry.dispose(); Iu.geometry = new Un(1.025, me ? 96 : 192, me ? 48 : 128); Iu.scale.setScalar(EU_R); Iu.material = new bt(EU_atmOpts(0));
 var EU_atmIn = new et(Iu.geometry, new bt(EU_atmOpts(1))); EU_atmIn.scale.setScalar(EU_R); EU_atmIn.renderOrder = 3; EU_atmIn.visible = false; ct.add(EU_atmIn);
 
 /* Sun disc and glow, far beyond the stars (camera far plane is 20,000). Same angular size as in earth-upgrade. */
@@ -174,5 +175,25 @@ void main(){
 function EU_up() {
   const c = EU_U.uCam.value.copy(BA.position).divideScalar(EU_R);
   EU_U.uSun.value.copy(vr); EU_U.uClouds.value = ku.visible ? 1 : 0; EU_sun.position.copy(vr).multiplyScalar(EU_SD);
-  const inside = c.length() < 1.025; Iu.visible = !inside; EU_atmIn.visible = inside;
+  /* Below 1.003 radii the atmosphere shader fades to exactly nothing, so skip drawing it. */
+  const d = c.length(), inside = d < 1.025; Iu.visible = !inside; EU_atmIn.visible = inside && d > 1.003;
+  if (me) EU_phone();
+}
+
+/* Phones: half-size night and relief/cloud textures (less memory; the day texture stays full size), and if frames
+   are slow, lower the drawing resolution in steps. It only ever steps down, so the picture never flickers between sizes. */
+var EU_small = [$0, A5], EU_pr = [1, .85, .7], EU_t = 0, EU_n = 0, EU_sum = 0;
+function EU_phone() {
+  for (let i = EU_small.length - 1; i >= 0; i--) {
+    const t = EU_small[i], im = t.image; if (!im || !im.width) continue;
+    EU_small.splice(i, 1); if (im.width <= 2048) continue;
+    const c = document.createElement('canvas'); c.width = 2048; c.height = 1024;
+    const x = c.getContext('2d'); if (!x) continue; x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, 2048, 1024);
+    t.dispose(); t.image = c; t.needsUpdate = true;
+  }
+  const now = performance.now(), dt = now - EU_t; EU_t = now;
+  if (!EU_pr.length || EU_small.length || dt > 1000 || document.hidden) return; /* loading, or back from another tab */
+  EU_sum += dt; if (++EU_n < 45) return;
+  const avg = EU_sum / EU_n; EU_sum = EU_n = 0;
+  if (avg > 36) { const p = EU_pr.shift(); if (p < Xt.getPixelRatio()) { Xt.setPixelRatio(p); if (Pn) Pn.setPixelRatio(p); } }
 }

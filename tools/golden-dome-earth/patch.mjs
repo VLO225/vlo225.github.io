@@ -25,7 +25,7 @@ swapData('rd', ',', '', 'unused texture removed');
 rep('L7=oa(rd,!1)', 'L7=null', 'skip unused texture');
 
 // Composer: HalfFloat render target with MSAA, as in earth-upgrade. Bloom settings from earth-upgrade by default.
-rep('Pn=new bl(Xt),', 'Pn=new bl(Xt,new It(1,1,{type:Zt,samples:me?2:4})),', 'composer MSAA');
+rep('Pn=new bl(Xt),', 'Pn=me?new bl(Xt):new bl(Xt,new It(1,1,{type:Zt,samples:4})),', 'composer MSAA');
 rep('gu=new gr(new hA(1,1),.55,.45,.82)', `gu=new gr(new hA(1,1),${bloom})`, 'bloom ' + bloom);
 
 rep('Iu.renderOrder=3;ct.add(Iu);', 'Iu.renderOrder=3;ct.add(Iu);' + fs.readFileSync(path.join(here, 'inject-earth.js'), 'utf8').replace(/<\/script/g, '<\\/script') + '\n', 'Earth, clouds, atmosphere, Sun');

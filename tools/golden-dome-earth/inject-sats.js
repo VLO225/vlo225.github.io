@@ -10,9 +10,9 @@
     part(new ue(1.1, 1.3, 1.5), 0),
     part(new ue(1.14, .12, 1.54), 2, at(0, .6, 0)),
     ...[-1, 1].flatMap(s => [part(new ue(3.6, .05, 1.35), 1, at(s * 2.75, 0, 0, -.75)), part(new ue(.5, .08, .08), 2, at(s * .75, 0, 0))]),
-    part(new Un(.62, 24, 8, 0, 6.2832, 0, 1.05), 2, new At().makeTranslation(0, -1.2, .1)),
-    part(new Mn(.03, .03, .8, 6), 2, at(0, -1, .1)),
-    part(new Mn(.16, .2, .4, 16), 2, at(.3, -.8, -.5)),
+    part(new Un(.62, me ? 8 : 24, me ? 2 : 8, 0, 6.2832, 0, 1.05), 2, new At().makeTranslation(0, -1.2, .1)),
+    part(new Mn(.03, .03, .8, me ? 3 : 6), 2, at(0, -1, .1)),
+    part(new Mn(.16, .2, .4, me ? 6 : 16), 2, at(.3, -.8, -.5)),
   ]);
   geo.scale(.18, .18, .18); /* about the old model's span: wings reach ~0.8 either side */
   const mat = new bt({ uniforms: EU_U, side: 2,
