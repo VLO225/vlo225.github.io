@@ -33,6 +33,8 @@ milestones:
     text: "USS Zumwalt enters Ingalls for the CPS hypersonic missile conversion"
   - date: "2026-01-18"
     text: "Zumwalt leaves Pascagoula for sea trials, the first US surface warship fitted for a hypersonic weapon to get underway"
+  - date: "2026-12-08"
+    text: "HII announces that the Zumwalt conversion is complete"
 sources:
   - "[Zumwalt-class destroyer](https://en.wikipedia.org/wiki/Zumwalt-class_destroyer), Wikipedia"
   - "[USS Zumwalt](https://en.wikipedia.org/wiki/USS_Zumwalt), Wikipedia"
@@ -51,6 +53,15 @@ sources:
   - "[Bath Iron Works Starts Building $2.2B Arleigh Burke Destroyer Amid Cruiser Cutbacks](https://www.themainewire.com/2026/05/bath-iron-works-starts-building-2-2b-arleigh-burke-destroyer-amid-cruiser-cutbacks/), The Maine Wire, May 2026"
   - "[Lawmakers Move to Boost Destroyer Production Despite Navy Cutback](https://news.clearancejobs.com/2026/05/28/lawmakers-move-to-boost-destroyer-production-despite-navy-cutback/), ClearanceJobs, May 2026"
   - "CPS conversion graphic by H I Sutton for Naval News"
+  - "[DDG 1000 report](https://www.dote.osd.mil/Portals/97/pub/reports/FY2013/navy/2013ddg1000.pdf), Director, Operational Test and Evaluation, FY2013 (radar)"
+  - "[USS Zumwalt Completes Hypersonic Missile Modernization](https://www.navalnews.com/naval-news/2026/12/uss-zumwalt-ddg-1000-completes-cps-modernization/), Naval News, December 2026"
+  - "[U.S. Navy Prepares for Third Zumwalt Hypersonic Upgrade](https://www.navalnews.com/naval-news/2026/11/u-s-navy-prepares-for-third-zumwalt-hypersonic-upgrade/), Naval News, November 2026"
+  - "[Zumwalt hypersonic missile upgrade slips two years](https://defence-industry.eu/us-navy-zumwalt-destroyer-hypersonic-missile-upgrade-slips-two-years-as-costs-testing-delays-and-sustainment-risks-mount/), Defence Industry Europe, July 2026 (GAO report)"
+  - "[New Warship's Big Guns Have No Bullets](https://www.defensenews.com/breaking-news/2016/11/07/new-warships-big-guns-have-no-bullets/), Defense News, November 2016"
+checked: 2026-12-22
+corrections:
+  - date: 2026-12-22
+    text: "The Zumwalt class never got the SPY-4 half of the Dual Band Radar; it was cut in 2010."
 ---
 *First published as an X Article.*
 
@@ -101,3 +112,13 @@ This was made in contect of constellation class FFG but i guess changing CONOPS 
 Flight III Burke with latest Sewip block will be really chonky
 
 ![Meme: the 'zumwalt-raptor cycle' of starting a programme, cutting orders and cancelling it](/media/zumwalt-saga/meme-zumwalt-raptor-cycle.jpg)
+
+---
+
+**Notes**
+
+- **Radar:** the Zumwalts never carried the full Dual Band Radar. The S-band half (SPY-4) was cut from the design in June 2010 to save money, and SPY-3 was modified to search as well. Only the carrier *Gerald R. Ford* has both.
+- **LRLAP range:** Lockheed Martin's figure was more than 63 nautical miles. Other sources give 74, 83 or 100, so the 80–100 in the article is at the high end.
+- **Update, December 2026:** HII announced on 8 December that Zumwalt's conversion at Ingalls was complete. The first missile firing from the ship is planned for 2027.
+- **Update, Michael Monsoor:** the conversion is now scheduled from May 2028 to August 2030, not 2027.
+- **Update, Lyndon B. Johnson:** delivery is expected in 2028. In July 2026 the GAO said its mission systems work, including the missile installation, was 54% complete as of January.

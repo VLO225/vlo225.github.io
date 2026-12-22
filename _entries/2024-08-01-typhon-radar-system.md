@@ -32,6 +32,10 @@ milestones:
     text: "BuWeps terminates the Typhon LR and MR missile programs; Norton Sound recommissioned for radar tests"
   - date: "1965"
     text: "Norton Sound Typhon tests end and the Typhon program is terminated"
+checked: 2026-12-22
+corrections:
+  - date: 2026-12-22
+    text: "The medium-range Typhon missile grew out of Super Tartar, not Super Terrier as the thread says."
 ---
 THREAD 🧵 ( TYPHON RADAR SYSTEM)
 
@@ -154,3 +158,9 @@ Which would later evolve into what we now know as AEGIS
 P.S , Couldn't add dates due to twitter word limit but this timeline should help
 
 ![Table 1: Chronology of the Typhon weapon system program, 1957–1965](/media/typhon/typhon-28.jpg)
+
+---
+
+**Notes**
+
+- The two missiles were first called Super Talos and **Super Tartar**, not Super Terrier. They were renamed Typhon LR and Typhon MR when the programme was combined in 1960.

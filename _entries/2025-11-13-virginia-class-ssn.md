@@ -20,14 +20,29 @@ sources:
   - https://crsreports.congress.gov/product/pdf/IF/IF11826
   - https://news.usni.org/2018/10/19/analysis-of-navy-shipbuilding-plan-hints-at-return-to-blue-sea-great-power-competition
   - https://en.wikipedia.org/wiki/Seawolf-class_submarine
+  - "[Virginia-Class Submarine Program and AUKUS](https://www.everycrsreport.com/reports/RL32418.html), Congressional Research Service, 2026 (build rate, Block IV)"
+  - "[Virginia Subs Will Hit 2-A-Year Build Rate in 2030s](https://news.usni.org/2026/05/12/virginia-subs-will-hit-2-a-year-build-rate-in-2030s-cno-caudle-says), USNI News, May 2026"
+  - "[USS Georgia Heading Into Retirement](https://www.twz.com/sea/prized-ohio-class-guided-missile-submarine-uss-georgia-heading-into-retirement), The War Zone, July 2026"
+  - "[Navy Awards Block V Virginia-Class Submarine Contract](https://www.navsea.navy.mil/Media/News/Article/2030052/navy-awards-block-v-virginia-class-submarine-contract/), Naval Sea Systems Command"
+  - "[DoD audit memo on Seawolf](https://apps.dtic.mil/sti/tr/pdf/ADA360609.pdf), Defense Technical Information Center"
 milestones:
   - date: "1991"
-    text: "Soviet collapse; Congress kills Seawolf mass production and the Navy launches the Centurion Study, the start of Virginia"
+    text: "Soviet collapse; the Navy launches the Centurion Study, the start of Virginia"
+  - date: "1992-01"
+    text: "President Bush ends Seawolf after one boat; Congress restores the second in May"
   - date: "2011"
-    text: "Virginia class reaches a sustained build rate of 2 boats a year"
-  - date: "2026"
-    text: "Ohio-class SSGNs begin retiring (2026–2028), removing >60% of US undersea strike capacity"
+    text: "Navy starts buying 2 Virginia-class boats a year (deliveries have never reached that rate)"
+  - date: "2027-07"
+    text: "USS Georgia due to begin inactivation; the other three Ohio-class SSGNs follow by fiscal 2029"
     planned: true
+checked: 2026-12-22
+corrections:
+  - date: 2026-12-22
+    text: "Two boats a year is the rate the Navy buys Virginias, not the rate they are built."
+  - date: 2026-12-22
+    text: "Seawolf was ended by President Bush in January 1992; Congress saved the second boat rather than killing the class."
+  - date: 2026-12-22
+    text: "Ohio-class SSGN retirements now run from 2027 to 2029, not 2026 to 2028."
 ---
 THREAD 🧵 Virginia Class SSN
 
@@ -213,3 +228,13 @@ This likely means displacement exceeding 9,000 tons—larger than both original 
 **Conclusion**
 
 The Virginia class have been a very adaptive and multi purpose SSN that have served USN well and continue to do so even with great power competition being back .
+
+---
+
+**Notes**
+
+- **Seawolf:** President George H. W. Bush ended the programme in January 1992, after the first boat. Congress brought back the second that May and had already funded a third, which is how the class got to three.
+- **Build rate:** the Navy has *bought* about two boats a year since fiscal 2011, but the yards have never delivered that many. The rate has been about 1.1 to 1.2 a year since 2022, and about 1.3 by May 2026.
+- **Ohio SSGNs:** the retirements have slipped. As of July 2026, USS Georgia is due to start inactivation in July 2027, and Ohio, Florida and Michigan are to retire in fiscal 2027, 2028 and 2029.
+- **SSN(X) cost:** the latest estimates are higher than $6 billion. The Navy puts the average boat at $7.1 billion and the CBO at $8.7 billion, in 2024 dollars.
+- **Block V:** of the first contract's nine boats, eight carry the Virginia Payload Module.

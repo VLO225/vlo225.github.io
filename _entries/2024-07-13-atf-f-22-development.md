@@ -16,6 +16,7 @@ sources:
   - "[F-22 Raptor](https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104506/f-22-raptor/), U.S. Air Force fact sheet"
   - "[F-22 Raptor](https://www.globalsecurity.org/military/systems/aircraft/f-22.htm), GlobalSecurity.org"
   - "Lockheed NATF model image from YF-23.net"
+  - "[Langley earns excellent in ORI](https://www.jble.af.mil/News/Article-Display/Article/259671/langley-earns-excellent-in-ori/), Joint Base Langley-Eustis, 2008 (221–0)"
 milestones:
   - date: "1971"
     text: "First Advanced Tactical Fighter studies, aimed at air-to-surface strike"
@@ -37,6 +38,7 @@ milestones:
     text: "Initial operational capability"
   - date: "2012-05"
     text: "Last F-22 delivered; production ended at 195 jets (187 operational)"
+checked: 2026-12-22
 ---
 **THREAD ATF/F-22 Development**
 
@@ -186,3 +188,4 @@ There were a lot of proposed upgrades that were cancelled and the numbers themse
 
 - Tweet 12: the YF-22 and F119 were picked on 23 April 1991, and the EMD contracts were signed on 2 August 1991. The original EMD contract was for 11 flyable jets: nine F-22As and two F-22Bs. A 1993 rephasing cut that to nine (seven F-22As and two F-22Bs), so the "even single-seat" in the tweet is probably "seven". In 1996 the F-22B was deferred and both two-seaters became single-seaters.
 - The 648 was cut again and again: to 442 in 1993, to 339 in 1997, and finally to 187 operational jets. The last F-22 was delivered in 2012.
+- Tweet 14: the 221–0 figure is the US Air Force's own, from the 1st Fighter Wing's inspection at Langley in April 2008. No independent confirmation was found.

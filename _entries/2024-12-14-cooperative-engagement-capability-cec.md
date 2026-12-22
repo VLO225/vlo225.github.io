@@ -18,8 +18,14 @@ sources:
 milestones:
   - date: "1994-06"
     text: "CEC-equipped battle group tests networked air defense at the Atlantic Fleet Weapons Test Facility"
+  - date: "2001-02"
+    text: "CEC TECHEVAL with the John F. Kennedy battle group, in February and March"
   - date: "2001"
-    text: "CEC OPEVAL and TECHEVAL: 18 days at sea, 10 warships, 198 aircraft sorties, 43 drone presentations, 29 missile firings"
+    text: "CEC OPEVAL: 18 days at sea, 10 warships, 198 aircraft sorties, 43 drone presentations, 29 missile firings"
+checked: 2026-12-22
+corrections:
+  - date: 2026-12-22
+    text: "The 2001 test figures belong to the OPEVAL only, not to the OPEVAL and TECHEVAL together."
 ---
 THREAD 🧵 Cooperative Engagement Capability ( CEC)
 
@@ -138,3 +144,9 @@ This also goes for TBM interception . What was once a concept can now be done in
 **CEC Antenna evolution**
 
 ![Evolution of CEC array antennas](/media/cec/cec-25.jpg)
+
+---
+
+**Notes**
+
+- The figures in the 2001 tweet (18 days at sea, 10 warships, 198 sorties, 43 drones and 29 missile firings) are for the **OPEVAL** alone. The TECHEVAL was a separate, earlier test with the *John F. Kennedy* battle group in February and March 2001. The Big Crow jamming aircraft flew in the TECHEVAL.

@@ -19,10 +19,15 @@ sources:
 milestones:
   - date: "1963"
     text: "APL begins work on overcoming temperature sensitivity in ferrite phase shifters"
+  - date: "1963"
+    text: "The CNO sets a formal requirement for an Advanced Surface Missile System"
   - date: "1965"
     text: "APL starts AMFAR experiments and analyses (1965–1969), the predecessor of AN/SPY-1"
   - date: "1969"
     text: "Development Concept Paper DCP-16 sets the key parameters for AEGIS development"
+  - date: "1969"
+    text: "RCA selected as prime contractor"
+checked: 2026-12-22
 ---
 THREAD 🧵 Advanced Surface Missile System (ASMS)
 

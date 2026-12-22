@@ -15,6 +15,8 @@ sources:
   - "Julien Demotes-Mainard, [RAH-66 Comanche: the Self-Inflicted Termination](https://www.dau.edu/sites/default/files/Migrate/ARJFiles/arj62/Demotes-Mainard_ARJ62.pdf), Defense Acquisition Research Journal, April 2012"
   - "[Army Cancels Comanche Helicopter](https://www.latimes.com/archives/la-xpm-2004-feb-24-na-comanche24-story.html), Los Angeles Times, 24 February 2004"
   - "[Comanche contractors will see funding hikes in other programs](https://www.govexec.com/defense/2004/02/comanche-contractors-will-see-funding-hikes-in-other-programs/15986), Government Executive, 24 February 2004"
+  - "[Comanche Program Cost, Schedule, and Performance Status](https://www.gao.gov/products/GAO/NSIAD-99-146), GAO, August 1999"
+  - "[Boeing–Sikorsky RAH-66 Comanche](https://en.wikipedia.org/wiki/Boeing%E2%80%93Sikorsky_RAH-66_Comanche), Wikipedia (prototypes)"
 milestones:
   - date: "1982"
     text: "Army Aviation Mission Area Analysis endorsed; it calls for the LHX family"
@@ -32,6 +34,7 @@ milestones:
     text: "Sixth restructure: buy cut to 650"
   - date: "2004-02-23"
     text: "Programme cancelled after about $6.9 billion in development"
+checked: 2026-12-22
 ---
 **THREAD RAH-66 Comanche**
 
@@ -247,3 +250,7 @@ Despite this Rah-66 still pioneered many technologies and we even had RAH-66 esq
 - The tweet numbering jumps from 15 to 17 and from 23 to 27. That's a labelling slip; no tweets are missing.
 - Tweet 27: contemporary reports (the LA Times, AP, CNN and Government Executive) put the amount spent at about **$6.9 billion**. The BBC rounded it to $7 billion. The $8 billion figure may include termination costs, which the Army estimated at $450–680 million.
 - Tweet 22: the 650-aircraft buy came with the sixth restructure in October 2002, not by 2000. The whole programme was then estimated at about $39 billion. GlobalSecurity gives a unit cost of $32.2 million after that cut; $53–60 million figures count development costs spread over the smaller buy.
+- Tweet 13: some sources give six prototypes for the 1991 contract and others four. The Pentagon cut the plan to two in December 1994, and only two were built.
+- Tweet 22: in 1999 the GAO put the whole programme at $48 billion, when the plan was still for 1,213 aircraft.
+- Tweet 23: under the October 2002 plan, production would start in fiscal 2006 and the first helicopters would be combat-ready in September 2009, three years late. The later slip to 2011 couldn't be confirmed.
+- The composite share (over 90% by weight), the 800 lb weight growth and the original 6,000-plus buy couldn't be confirmed either. One source gives the original plan as 5,023 aircraft.

@@ -11,10 +11,18 @@ tags:
   - industrial-base
 pinned: false
 sources:
-  - "USNI News, Japanese, South Korean, Turkish Warships Under Consideration for New U.S. Frigate Competition (1 Sep 2026)"
+  - "[Japanese, South Korean, Turkish Warships Under Consideration for New U.S. Frigate Competition](https://news.usni.org/2026/09/01/japanese-south-korean-turkish-warships-under-consideration-for-new-u-s-frigate-competition), USNI News, 1 September 2026"
+  - "[Why Japan's Industry is Pulling Back from the U.S. Navy Frigate Plan](https://www.navalnews.com/features/2026/09/japan-industry-pulling-back-us-navy-frigate-plan/), Naval News, September 2026"
+  - "[Foreign Frigate Study Is Due Thursday](https://thebostonreport.com/2026/11/10/navy-foreign-frigate-review-due-november-12/), The Boston Report, November 2026"
+  - "[Constellation Frigate Is Now At Least 759 Metric Tons Overweight](https://www.twz.com/sea/troubled-constellation-frigate-is-now-at-least-759-metric-tons-overweight), The War Zone"
+  - "[Hanwha Defense USA to Acquire Hanwha Philly Shipyard](https://www.navalnews.com/naval-news/2026/10/hanwha-defense-usa-to-acquire-hanwha-philly-shipyard/), Naval News, October 2026"
+  - "[Australia Announces Contract For First Three Upgraded Mogami](https://www.navalnews.com/naval-news/2026/04/australia-signs-contract-with-japan-for-three-upgraded-mogami/), Naval News, April 2026"
+  - "[Istanbul-class frigate](https://en.wikipedia.org/wiki/Istanbul-class_frigate), Wikipedia (range and gun)"
+  - "[Fincantieri Wins $1.2 Billion Contract for U.S. Navy Landing Ships](https://www.navalnews.com/naval-news/2026/12/fincantieri-us-navy-mcclung-class-landing-ships/), Naval News, December 2026"
 milestones:
   - date: "2026-09-01"
     text: "Upgraded Mogami, Chungnam and Istanbul classes reported under consideration for the new US frigate competition"
+checked: 2026-12-22
 ---
 So here are my thoughts ...
 
@@ -106,3 +114,14 @@ Also while these are frigates mentioned in USNI article I have no doubt F-110 Fl
 ![Frigate design render at sea](/media/frigate-competition/ff-09.jpg)
 
 ![Canadian Surface Combatant (Type 26) specifications poster](/media/frigate-competition/ff-10.jpg)
+
+---
+
+**Notes**
+
+- **Where it stands:** by mid-November 2026 no design had been chosen. A Navy study of the foreign designs was due at the White House on 12 November. No later decision was found.
+- **Japan:** Naval News reported on 10 September that Japanese industry was growing hesitant, because of the investment needed and its commitments at home.
+- **Constellation's weight:** the GAO reported growth of about 759 tonnes (13%) in 2024. By July 2025 the shipbuilder was reporting more than 1,100 tonnes over its first estimates.
+- **Hanwha Philly:** Hanwha Systems announced in September 2026 that it would sell its 60% to a venture led by Hanwha Defense USA. Hanwha Ocean keeps its 40%.
+- **Mogami:** Australia signed for its first three upgraded ships on 18 April 2026. They have 32 Mk 41 cells, against 16 Korean cells usually reported for the Chungnam class.
+- **Marinette:** the yard's parent, Fincantieri, won a $1.2 billion order for four landing ships in December 2026.
