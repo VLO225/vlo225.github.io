@@ -1,34 +1,43 @@
 # Topic hubs. Each one collects every entry that carries ANY of its tags.
+# image: tile picture (16:9, about 560 px wide); without one the newest entry's image is used.
 # Add or edit a hub here; its page appears at /topics/<slug>/ on the next build.
 - slug: aegis-naval-air-defence
+  image: /media/topics/aegis-naval-air-defence.jpg
   title: Aegis & naval air defence
   blurb: How navies defend against aircraft and missiles at sea, from NTDS and CEC to Aegis, SPY-6 and the ships built around them.
   tags: [aegis, naval-air-defense, combat-systems, sm-6, radar]
 - slug: warships
+  image: /media/topics/warships.jpg
   title: Warships & shipbuilding
   blurb: Carriers, destroyers, frigates and the designs that never left the drawing board, plus the shipyards and navies behind them.
   tags: [carriers, destroyers, frigates, ship-design, shipbuilding, submarines, amphibious, arleigh-burke, royal-navy, ran, jmsdf, rokn, rocn]
 - slug: missile-defence
+  image: /media/topics/missile-defence.jpg
   title: Missile & air defence
   blurb: Patriot, THAAD, SM-3, GMD and layered defence against ballistic, cruise and hypersonic threats.
   tags: [missile-defense, air-defense, patriot, thaad, sm-3, s-400, ballistic-missiles]
 - slug: missiles-strike
+  image: /media/topics/missiles-strike.jpg
   title: Missiles & strike
   blurb: Hypersonics, cruise missiles, air-to-air weapons and the industrial base that builds them.
   tags: [missiles, hypersonics, cruise-missiles, air-to-air, industrial-base]
 - slug: aircraft
+  image: /media/topics/aircraft.jpg
   title: Aircraft
   blurb: Fighters, tiltrotors, stealth and flight test, from the F-16 and F-35 to the V-22 and what-if variants.
   tags: [aircraft, f-35, f-15, f-16, f-111, f-18, v-22, stealth, flight-test, engines, helicopters, cpfh]
 - slug: land-warfare
+  image: /media/topics/land-warfare.jpg
   title: Land warfare
   blurb: Armour, artillery and US Army modernisation programmes.
   tags: [armor, artillery, us-army]
 - slug: energy-economics
+  image: /media/topics/energy-economics.jpg
   title: Energy & economics
   blurb: Oil, shipping and the economic side of conflict.
   tags: [oil, energy, iran]
 - slug: satellite-imagery
+  image: /media/topics/satellite-imagery.jpg
   title: Satellite imagery
   blurb: Before-and-after change maps of new airbases, naval bases and military construction, made from free Sentinel-2 imagery.
   tags: [satellite-imagery, airbases, naval-bases]

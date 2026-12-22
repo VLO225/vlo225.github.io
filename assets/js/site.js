@@ -9,7 +9,8 @@
     const nomatch = document.getElementById("nomatch");
     const moreBtn = document.getElementById("more");
     const extra = document.getElementById("home-extra");
-    const PAGE = 12;
+    const PAGE = matchMedia("(max-width: 640px)").matches ? 6 : 12;
+    if (PAGE === 6) document.getElementById("q").placeholder = "Search the archive";
     let limit = PAGE;
     const params = new URLSearchParams(location.search);
     const st = { type: params.get("type") || "all", tag: params.get("tag") || "", q: params.get("q") || "", sort: params.get("sort") || "new" };
@@ -203,13 +204,18 @@
     let z = 1, tx = 0, ty = 0;
     const ptrs = new Map(); let pinch0 = 0, z0 = 1, last = null, lastTap = 0;
     const paint = () => { img.style.transform = z > 1 ? `translate(${tx}px,${ty}px) scale(${z})` : ""; img.classList.toggle("zoomed", z > 1); };
-    const clampPan = () => { const r = img.getBoundingClientRect(), w = r.width / z, h = r.height / z, mx = (w * z - w) / 2, my = (h * z - h) / 2; tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
+    // Pan limits follow the visible picture, which on phones is smaller than its full-screen box
+    const clampPan = () => { const w = img.offsetWidth, h = img.offsetHeight, s = Math.min(w / (img.naturalWidth || w), h / (img.naturalHeight || h)) || 1, mx = Math.max(0, ((img.naturalWidth || w) * s * z - w) / 2), my = Math.max(0, ((img.naturalHeight || h) * s * z - h) / 2); tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
     const zoomAt = (nz, cx, cy) => {
       nz = Math.max(1, Math.min(6, nz));
       const r = img.getBoundingClientRect(), ox = cx - (r.left + r.width / 2), oy = cy - (r.top + r.height / 2);
       tx = tx - ox * (nz / z - 1); ty = ty - oy * (nz / z - 1); z = nz;
       if (z === 1) { tx = ty = 0; } clampPan(); paint();
     };
+    const mid = (f) => { const r = img.getBoundingClientRect(); zoomAt(z * f, r.left + r.width / 2 - tx, r.top + r.height / 2 - ty); };
+    document.getElementById("lb-in").addEventListener("click", () => mid(1.6));
+    document.getElementById("lb-out").addEventListener("click", () => mid(1 / 1.6));
+    document.getElementById("lb-hint").hidden = !matchMedia("(pointer: coarse)").matches;
     const resetZoom = () => { z = 1; tx = ty = 0; paint(); };
     img.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(z * (e.deltaY < 0 ? 1.25 : 0.8), e.clientX, e.clientY); }, { passive: false });
     img.addEventListener("dblclick", (e) => { zoomAt(z > 1 ? 1 : 2.5, e.clientX, e.clientY); });

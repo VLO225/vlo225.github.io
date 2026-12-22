@@ -69,8 +69,9 @@ layout: default
     <figure>
       <button class="zoom" type="button" data-full="{{ f | relative_url }}" aria-label="Enlarge figure {{ forloop.index }}">
         <img src="{{ f | relative_url }}" alt="{{ page.title | escape }}, figure {{ forloop.index }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+        <span class="zoom-tip" aria-hidden="true">⤢ Tap to zoom</span>
       </button>
-      <figcaption>Fig. {{ forloop.index }}{% if figs.size > 1 %} of {{ figs.size }}{% endif %} · click to enlarge</figcaption>
+      <figcaption>Fig. {{ forloop.index }}{% if figs.size > 1 %} of {{ figs.size }}{% endif %} · <span class="on-mouse">click</span><span class="on-touch">tap</span> to enlarge</figcaption>
     </figure>
     {%- endfor %}
   </div>

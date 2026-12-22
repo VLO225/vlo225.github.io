@@ -3,7 +3,7 @@ title: "Golden Dome in 3D: Why Space-Based Interceptors Take Thousands of Satell
 type: interactive
 date: 2026-12-19
 embed: /interactives/golden-dome/
-embed_size: 3.2 MB
+embed_size: 3.7 MB
 image: /media/interactives/golden-dome.jpg
 location:
   lat: 39.03

@@ -1,0 +1,18 @@
+# Order and one-line hooks for the 3D gallery at /interactives/ (the first one is shown large).
+# entry: file name in _entries without .md. Interactives missing from this list still appear, at the end.
+- entry: 2026-12-19-golden-dome-space-based-interceptors-3d
+  hook: "Why does stopping one missile from space take thousands of satellites? Change the numbers and see."
+- entry: 2026-12-16-us-long-range-strike-3d
+  hook: "How far each US ground-launched weapon reaches, on real maps of NATO's eastern flank and the Luzon Strait."
+- entry: 2026-12-15-china-layered-air-missile-defence-3d
+  hook: "Eight engagements at once against the layers guarding Beijing."
+- entry: 2026-12-10-india-layered-air-missile-defence-3d
+  hook: "Seven engagements at once against Delhi's defences, from drones to ballistic missiles."
+- entry: 2026-12-12-us-army-layered-air-missile-defence-3d
+  hook: "Eleven engagements over real terrain in Poland, from the C-RAM gun up to THAAD."
+- entry: 2026-11-30-stealth-vs-layered-air-defence
+  hook: "Same target, same defences, two ways in: a 4th-generation package and a 5th-generation one."
+- entry: 2026-11-30-layered-defense-in-3d-advanced
+  hook: "The full US missile defence model, with terrain, sea and every engagement from detect to kill."
+- entry: 2026-11-30-layered-defense-in-3d
+  hook: "The light version: which system covers which height and range."

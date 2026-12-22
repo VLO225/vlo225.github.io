@@ -23,6 +23,7 @@
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
       <nav aria-label="Main" id="main-nav">
         <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Archive</a>
+        <a href="{{ '/interactives/' | relative_url }}"{% if page.url == "/interactives/" %} aria-current="page"{% endif %}>3D interactives</a>
         <a href="{{ '/topics/' | relative_url }}"{% if page.url contains "/topics/" %} aria-current="page"{% endif %}>Topics</a>
         <a href="{{ '/series/' | relative_url }}"{% if page.url == "/series/" %} aria-current="page"{% endif %}>Series</a>
         <a href="{{ '/timeline/' | relative_url }}"{% if page.url == "/timeline/" %} aria-current="page"{% endif %}>Timeline</a>
@@ -60,9 +61,14 @@
         <span class="lb-count" id="lb-count"></span>
         <button class="btn" id="lb-next" type="button" aria-label="Next image">→</button>
       </div>
+      <div class="lb-zoom">
+        <button class="btn" id="lb-out" type="button" aria-label="Zoom out">−</button>
+        <button class="btn" id="lb-in" type="button" aria-label="Zoom in">+</button>
+      </div>
       <form method="dialog"><button class="btn" type="submit">Close ✕</button></form>
     </div>
     <img alt="">
+    <p class="lb-hint mono" id="lb-hint" hidden>Pinch or double-tap to zoom · drag to move</p>
     <a class="btn" id="lightbox-dl" download>Download original</a>
   </dialog>
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
