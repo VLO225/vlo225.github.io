@@ -580,7 +580,7 @@ document.querySelectorAll(".email-reveal").forEach((box) => {
 })();
 
 // ── Before / after slider ──
-document.querySelectorAll(".cmp").forEach((box) => {
+document.querySelectorAll(".compare .cmp").forEach((box) => {
   const r = box.querySelector(".cmp-r");
   const set = (v) => { box.style.setProperty("--pos", v + "%"); };
   r.addEventListener("input", () => set(r.value));

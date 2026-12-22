@@ -474,9 +474,9 @@ img.thumb.fit { object-fit: contain; background: #fff; padding: 6px; box-sizing:
 
 /* ── Round 2: slider, zoom, progress, on this day, map, corrections ── */
 .compare { margin: 18px 0 8px; }
-.cmp { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); touch-action: pan-y; user-select: none; cursor: ew-resize; }
-.cmp img { display: block; width: 100%; height: auto; pointer-events: none; }
-.cmp .cmp-a { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 0 0 var(--pos)); }
+.compare .cmp { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); touch-action: pan-y; user-select: none; cursor: ew-resize; }
+.compare .cmp img { display: block; width: 100%; height: auto; pointer-events: none; }
+.compare .cmp-a { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 0 0 var(--pos)); }
 .cmp-h { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); pointer-events: none; }
 .cmp-h i { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
 .cmp-h i::before { content: "‹ ›"; position: absolute; inset: 0; display: grid; place-items: center; font: 600 15px/1 var(--mono); color: #222; letter-spacing: 2px; }
