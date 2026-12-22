@@ -6,7 +6,7 @@
 # Every fact here comes from the linked entry; its sources are listed there.
 
 - {id: e-2-rivals, name: "The E-2 Hawkeye's rivals", start: 1955, end: 1957, when: "1955–57", type: aircraft, fate: lost, who: "US Navy", img: /media/e-2-competitors/fairchild-m-238-painting.jpg, entry: 2024-05-16-e-2-competitors,
-   what: "Carrier radar planes from Vought, Douglas, Lockheed, Fairchild and others, drawn to replace the WF-2 Tracer.", why: "Grumman's Design 123 won on 5 March 1957 and became the E-2A Hawkeye."}
+   what: "Carrier radar planes from Vought, Douglas, Lockheed and Fairchild, drawn to replace the WF-2 Tracer.", why: "Grumman's Design 123 won on 5 March 1957 and became the E-2A Hawkeye."}
 - {id: typhon, name: "Typhon cruisers and missiles", start: 1958, end: 1965, when: "1958–65", type: ship, fate: cancelled, flew: true, who: "US Navy", img: /media/typhon/typhon-14.jpg, entry: 2024-08-01-typhon-radar-system,
    what: "A new fleet air-defence system with an electronically steered radar and long- and medium-range missiles.", why: "The cruisers were cancelled in 1962 and the missiles in 1964. Only a prototype radar went to sea, on the test ship Norton Sound. The need it left behind led to Aegis."}
 - {id: tfx-rivals, name: "The F-111's rivals (TFX)", start: 1961, end: 1962, when: "1961–62", type: aircraft, fate: lost, who: "US Air Force and Navy", img: /media/tfx/tfx-02.jpg, entry: 2024-03-17-tfx-competitors,
@@ -40,11 +40,11 @@
 - {id: sv-22, name: "SV-22 and other Osprey ideas", start: 1988, end: 1988, when: "c. 1988", approx: true, type: aircraft, fate: paper, who: "US Navy", img: /media/v22-variants/sv22-ad.jpg, entry: 2023-12-19-v-22-osprey-what-if-variants,
    what: "A submarine-hunting V-22, one of many versions pitched over the years, from radar plane to laser gunship.", why: "Most never got past brochures and paintings. The tanker came closest: a test kit flew in 2013."}
 - {id: burke-flight-iii-1989, name: "The first Burke Flight III", start: 1989, end: 1992, when: "c. 1989–92", approx: true, type: ship, fate: cancelled, who: "US Navy", img: /media/burke-flight3-1989/plan-profile.jpg, entry: 2023-12-16-original-arleigh-burke-flight-iii-proposal,
-   what: "A stretched Arleigh Burke, about 45 ft longer, decades before today's Flight III.", why: "The planned Flight III upgrades were cancelled after a 1992 review. The Navy built Flight IIA instead."}
-- {id: asm, name: "Armored Systems Modernization", start: 1989, end: 1992, when: "c. 1989–92", approx: true, type: land, fate: cancelled, flew: true, who: "US Army", img: /media/asm-1990s/common-chassis-family.jpg, entry: 2023-12-27-us-army-armored-systems-modernization,
+   what: "A stretched Arleigh Burke, about 45 ft longer, decades before today's Flight III.", why: "The planned Flight III upgrades were cancelled after a Pentagon review of major warships. The Navy built Flight IIA instead."}
+- {id: asm, name: "Armored Systems Modernization", start: 1989, end: 1992, when: "c. 1989–92", approx: true, type: land, fate: cancelled, who: "US Army", img: /media/asm-1990s/common-chassis-family.jpg, entry: 2023-12-27-us-army-armored-systems-modernization,
    what: "One family to replace the Army's heavy armour, including a tank with an unmanned turret.", why: "The Soviet threat it was built for disappeared. Almost all of it was cancelled."}
-- {id: ff-21, name: "FF-21", start: 1990, end: 1996, when: "1990–96", type: ship, fate: paper, who: "Newport News, for export", img: /media/ssc-thread/ssc-06.jpg, entry: 2023-12-31-usn-small-surface-combatant-gap,
-   what: "A multi-mission frigate from the shipyard best known for carriers.", why: "It cost more than its rivals. By 1996 it had no orders, and no production was forecast."}
+- {id: ff-21, name: "FF-21", start: 1990, end: 1996, when: "1990–96", type: ship, fate: paper, who: "Newport News, for export", img: /media/ssc-thread/ssc-06.jpg, entry: 2026-06-02-oliver-hazard-perry-development,
+   what: "A multi-mission frigate from the shipyard best known for carriers.", why: "It was aimed mainly at export customers and never found a buyer."}
 - {id: burke-helo, name: "Six helicopter Burkes", start: 1991, end: 1994, when: "1991–94", type: ship, fate: paper, who: "US Navy", img: /media/burke-helo-variants-1994/alt-b.jpg, entry: 2023-12-16-helicopter-capable-burke-variants-1994,
    what: "Six ways to give the Burke its own helicopters, from a stretched hull to a telescoping hangar.", why: "The Navy picked its own answer, Flight IIA, with twin hangars."}
 - {id: super-perry, name: "Taiwan's “Super Perry”", start: 1991, end: 1995, when: "1991–95", type: ship, fate: cancelled, who: "Taiwan", img: /media/taiwan-acs-frigate/painting.jpg, entry: 2024-01-05-taiwan-super-perry-acs-frigate,
