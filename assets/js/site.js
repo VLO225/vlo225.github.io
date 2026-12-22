@@ -296,20 +296,45 @@ document.querySelectorAll(".embed").forEach((fig) => {
 (() => {
   const tabs = [...document.querySelectorAll(".ybtn")];
   if (!tabs.length) return;
-  const show = (btn, focus) => {
+  const wrap = document.querySelector(".yrail-wrap");
+  const show = (btn, focus, first) => {
     tabs.forEach((t) => {
       const on = t === btn;
       t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
       document.getElementById("year-" + t.dataset.y).hidden = !on;
     });
-    btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    // move only the rail, never the page
+    wrap.scrollTo({ left: btn.offsetLeft - (wrap.clientWidth - btn.offsetWidth) / 2, behavior: first || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    bars.forEach((b) => b.el.classList.toggle("on", b.y === +btn.dataset.y));
     if (focus) btn.focus();
-    history.replaceState(null, "", "#y" + btn.dataset.y);
+    if (!first) history.replaceState(null, "", "#y" + btn.dataset.y);
     const k = tabs.indexOf(btn);
     if (prev) prev.disabled = k === 0;
     if (next) next.disabled = k === tabs.length - 1;
   };
   const prev = document.querySelector(".ystep.prev"), next = document.querySelector(".ystep.next");
+  // Overview: one bar per calendar year, height = number of events (square-root scale so quiet years stay visible)
+  const hist = document.getElementById("yhist"), bars = [];
+  if (hist) {
+    const y0 = +tabs[0].dataset.y, y1 = +tabs[tabs.length - 1].dataset.y, max = Math.max(...tabs.map((t) => +t.dataset.n));
+    for (let y = y0; y <= y1; y++) {
+      const t = tabs.find((b) => +b.dataset.y === y), el = document.createElement("i"), n = t ? +t.dataset.n : 0;
+      el.style.setProperty("--h", n ? (Math.sqrt(n / max) * 100).toFixed(1) + "%" : "0%");
+      if (t && t.classList.contains("future")) el.classList.add("future");
+      if (n) el.title = `${y}: ${n} ${n === 1 ? "event" : "events"}`;
+      if (y % 10 === 0) { const s = document.createElement("span"); s.textContent = y; el.append(s); }
+      hist.append(el); bars.push({ y, el });
+    }
+    const pick = (e) => {
+      const r = hist.getBoundingClientRect(), y = y0 + (e.clientX - r.left) / r.width * (y1 - y0 + 1) - .5;
+      const t = tabs.reduce((a, b) => Math.abs(b.dataset.y - y) < Math.abs(a.dataset.y - y) ? b : a);
+      if (t.getAttribute("aria-selected") !== "true") show(t);
+    };
+    let down = false;
+    hist.addEventListener("pointerdown", (e) => { down = true; hist.setPointerCapture(e.pointerId); pick(e); });
+    hist.addEventListener("pointermove", (e) => { if (down) pick(e); });
+    ["pointerup", "pointercancel"].forEach((k) => hist.addEventListener(k, () => { down = false; }));
+  }
   const step = (d) => { const k = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"); show(tabs[Math.max(0, Math.min(tabs.length - 1, k + d))]); };
   if (prev) prev.addEventListener("click", () => step(-1));
   if (next) next.addEventListener("click", () => step(1));
@@ -322,8 +347,18 @@ document.querySelectorAll(".embed").forEach((fig) => {
     });
   });
   const fromHash = tabs.find((t) => "#y" + t.dataset.y === location.hash);
-  const firstPast = tabs.find((t) => !t.classList.contains("future"));
-  show(fromHash || firstPast || tabs[0]);
+  // Open on the busiest of the last five years
+  const now = new Date().getFullYear(), past = tabs.filter((t) => +t.dataset.y <= now);
+  const recent = past.filter((t) => +t.dataset.y > now - 5).sort((a, b) => b.dataset.n - a.dataset.n)[0];
+  show(fromHash || recent || past[past.length - 1] || tabs[0], false, true);
+  // Busy years: first dozen events, the rest on request
+  document.querySelectorAll(".ypanel").forEach((p) => {
+    const ev = [...p.querySelectorAll(".yev")]; if (ev.length <= 15) return;
+    ev.slice(12).forEach((e) => { e.hidden = true; });
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn yall"; b.textContent = `Show all ${ev.length} events`;
+    b.addEventListener("click", () => { ev.forEach((e) => { e.hidden = false; }); b.remove(); ev[12].querySelector("a").focus({ preventScroll: true }); });
+    p.append(b);
+  });
 })();
 
 // ── Series route: open beside the thread on wide screens, folded on phones ──
@@ -606,4 +641,72 @@ document.querySelectorAll(".cmp").forEach((box) => {
   const b = document.getElementById("menu-btn"), bar = document.querySelector(".topbar");
   if (!b || !bar) return;
   b.addEventListener("click", () => { const o = bar.classList.toggle("open"); b.setAttribute("aria-expanded", String(o)); b.textContent = o ? "Close" : "Menu"; });
+})();
+
+// ── Topic pages: filter by type and tag, show a dozen at a time ──
+(() => {
+  const grid = document.getElementById("topic-grid"); if (!grid) return;
+  const cards = [...grid.querySelectorAll(".card")], tags = [...document.querySelectorAll("#tp-tags .tag")];
+  const chips = [...document.querySelectorAll("#topic-tools .chip")], more = document.getElementById("tp-more");
+  const status = document.getElementById("tp-status"), clear = document.getElementById("tp-clear"), none = document.getElementById("tp-none");
+  const PAGE = matchMedia("(max-width: 640px)").matches ? 6 : 12, ps = new URLSearchParams(location.search);
+  const has = (c, t) => c.dataset.tags.includes("|" + t + "|");
+  const st = { type: chips.some((c) => c.dataset.type === ps.get("type")) ? ps.get("type") : "all", tag: tags.some((t) => t.dataset.tag === ps.get("tag")) ? ps.get("tag") : "" };
+  let limit = PAGE;
+  tags.forEach((t) => {
+    const n = cards.filter((c) => has(c, t.dataset.tag)).length;
+    if (!n) { t.hidden = true; return; }
+    t.insertAdjacentHTML("beforeend", ` <span class="tagn">${n}</span>`); t.setAttribute("role", "button");
+    t.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); t.click(); } });
+  });
+  const apply = (keep) => {
+    if (!keep) limit = PAGE;
+    const hits = cards.filter((c) => (st.type === "all" || c.dataset.type === st.type) && (!st.tag || has(c, st.tag)));
+    const on = new Set(hits.slice(0, limit)); cards.forEach((c) => { c.hidden = !on.has(c); });
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.type === st.type)));
+    tags.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.tag === st.tag)));
+    const filtered = st.type !== "all" || !!st.tag, left = hits.length - on.size;
+    status.textContent = filtered ? `${hits.length} of ${cards.length}` : ""; clear.hidden = !filtered; none.hidden = hits.length > 0;
+    more.hidden = left <= 0; more.textContent = `Show ${Math.min(left, PAGE)} more · ${left} left`;
+    const q = new URLSearchParams(); if (st.type !== "all") q.set("type", st.type); if (st.tag) q.set("tag", st.tag);
+    history.replaceState(null, "", location.pathname + (q.size ? "?" + q : "") + location.hash);
+  };
+  chips.forEach((c) => c.addEventListener("click", () => { st.type = c.dataset.type; apply(); }));
+  tags.forEach((t) => t.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); st.tag = st.tag === t.dataset.tag ? "" : t.dataset.tag; apply(); }));
+  clear.addEventListener("click", () => { st.type = "all"; st.tag = ""; apply(); });
+  more.addEventListener("click", () => { const next = limit; limit += PAGE; apply(true); const c = cards.filter((x) => !x.hidden)[next]; if (c) c.focus({ preventScroll: true }); });
+  document.getElementById("topic-tools").hidden = false; apply();
+})();
+
+// ── Entry side panel (wide screens): contents that follow you, plus the key dates ──
+(() => {
+  const rail = document.getElementById("rail-extra"), main = document.querySelector(".entry-main"); if (!rail || !main) return;
+  const items = [], add = (el, label, sub) => { if (el) { if (!el.id) el.id = "s-" + items.length; items.push({ el, label, sub }); } };
+  add(main.querySelector(".embed"), "3D interactive");
+  const figs = main.querySelectorAll(".figs figure").length;
+  add(main.querySelector(".figs"), figs > 1 ? `Figures (${figs})` : "Figure");
+  add(main.querySelector(".compare"), "Before and after");
+  const posts = main.querySelectorAll(".thread .post").length;
+  add(main.querySelector(".body"), posts ? `Thread (${posts} posts)` : "Notes");
+  main.querySelectorAll(".body h2, .body h3").forEach((h) => add(h, h.textContent.trim(), true));
+  const src = document.getElementById("sources"); add(src, `Sources (${main.querySelectorAll(".sources > li").length})`);
+  add(document.getElementById("related"), "Related entries");
+  if (items.length > 1) {
+    const nav = document.createElement("nav"); nav.className = "toc"; nav.setAttribute("aria-label", "On this page"); nav.dataset.pagefindIgnore = "all";
+    const h = document.createElement("p"); h.className = "rail-h mono"; h.textContent = "On this page"; nav.append(h);
+    const ol = document.createElement("ol"); nav.append(ol);
+    items.forEach((i) => { const li = document.createElement("li"), a = document.createElement("a"); if (i.sub) li.className = "sub"; a.href = "#" + i.el.id; a.textContent = i.label; li.append(a); ol.append(li); i.a = a; });
+    rail.append(nav);
+    let tick = 0;
+    const spy = () => {
+      tick = 0; let cur = items[0];
+      items.forEach((i) => { if (i.el.getBoundingClientRect().top < 160) cur = i; });
+      if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) cur = items[items.length - 1];
+      items.forEach((i) => { if (i === cur) i.a.setAttribute("aria-current", "true"); else i.a.removeAttribute("aria-current"); });
+    };
+    addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(spy); }, { passive: true }); spy();
+  }
+  // Key dates sit in the panel when there is room, and in the article otherwise
+  const kd = document.getElementById("kd-box"), home = document.getElementById("kd-home"), mq = matchMedia("(min-width: 1001px)");
+  if (kd) { const place = () => (mq.matches ? rail : home).append(kd); place(); mq.addEventListener("change", place); }
 })();

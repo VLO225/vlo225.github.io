@@ -36,6 +36,7 @@ permalink: /timeline/
   {%- if rows.size == 0 %}
   <div class="empty"><h2>No dates yet</h2><p>Add key dates to an entry and they appear here.</p></div>
   {%- else %}
+  <div class="yhist" id="yhist" aria-hidden="true"></div>
   <div class="yrail-box">
   <button class="ystep prev" type="button" aria-label="Previous year">‹</button>
   <div class="yrail-wrap">
@@ -45,7 +46,7 @@ permalink: /timeline/
         {%- assign n = 0 -%}{%- assign fut = true -%}
         {%- for r in rows -%}{%- assign ry = r | slice: 0, 4 -%}{%- if ry == y -%}{%- assign n = n | plus: 1 -%}{%- assign rf = r | split: " ~~ " -%}{%- if rf[3] != "1" -%}{%- assign fut = false -%}{%- endif -%}{%- endif -%}{%- endfor -%}
         {%- assign dec = y | plus: 0 | divided_by: 10 | times: 10 %}
-      <button class="ybtn{% if dec != lastdec %} newdec{% endif %}{% if fut %} future{% endif %}" type="button" role="tab" id="tab-{{ y }}" data-y="{{ y }}" aria-selected="false" aria-controls="year-{{ y }}">
+      <button class="ybtn{% if dec != lastdec %} newdec{% endif %}{% if fut %} future{% endif %}" type="button" role="tab" id="tab-{{ y }}" data-y="{{ y }}" data-n="{{ n }}" aria-selected="false" aria-controls="year-{{ y }}">
         {%- if dec != lastdec %}<span class="ydec mono">{{ dec }}s</span>{% assign lastdec = dec %}{% endif -%}
         <span class="ydot" aria-hidden="true"></span><b>{{ y }}</b><span class="ycount mono">{{ n }} {% if n == 1 %}event{% else %}events{% endif %}</span>
       </button>
@@ -54,7 +55,7 @@ permalink: /timeline/
   </div>
   <button class="ystep next" type="button" aria-label="Next year">›</button>
   </div>
-  <p class="yhint mono">Click a year · ← → to step through</p>
+  <p class="yhint mono"><span class="on-mouse">Click a bar or a year · ← → to step through</span><span class="on-touch">Slide along the bars or tap a year</span> · <span>Bar height: events that year (square-root scale)</span></p>
 
   {%- for y in years %}
   <section class="ypanel" id="year-{{ y }}" role="tabpanel" aria-labelledby="tab-{{ y }}" hidden>

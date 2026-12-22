@@ -9,7 +9,7 @@
    {%- capture hay -%}{{ e.title }} {{ cat }} {{ e.era }} {{ e.year }} {{ e.series }} {{ e.tags | join: ' ' }} {{ e.sources | join: ' ' }} {{ e.content | strip_html | normalize_whitespace | truncate: 1500 }}{%- endcapture %}
    data-search="{{ hay | downcase | escape }}">
   {%- assign timg = e.thumb | default: e.image -%}
-  {%- if timg and e.auto_card != true %}<span class="tw"><img class="thumb{% if e.focus or e.thumb %} cover{% endif %}" src="{{ timg | relative_url }}" alt="" loading="lazy"{% if e.focus %} style="object-position:{{ e.focus }}"{% endif %}></span>{% endif %}
+  {%- if timg and e.auto_card != true %}<span class="tw"><img class="thumb{% if e.focus or e.thumb %} cover{% elsif e.type == 'chart' %} fit{% endif %}" src="{{ timg | relative_url }}" alt="" loading="lazy"{% if e.focus %} style="object-position:{{ e.focus }}"{% endif %}></span>{% endif %}
   <div class="in">
     <div class="meta">
       <span class="kind {{ e.type }}">{{ cat }} · {{ label }}</span>

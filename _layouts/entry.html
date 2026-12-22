@@ -9,7 +9,7 @@ layout: default
   {%- for s in ser %}{% if s.url == page.url %}{% assign part = forloop.index %}{% endif %}{% endfor -%}
   {%- assign prevpart = part | minus: 2 -%}{%- assign nextpart = part -%}
 {%- endif -%}
-<article class="entry wrap k-{{ page.type }}{% if page.series %} has-series{% endif %}" data-pagefind-body>
+<article class="entry wrap k-{{ page.type }}{% if page.series %} has-series{% else %} has-rail{% endif %}" data-pagefind-body>
   <div class="entry-main">
   <a class="back" data-pagefind-ignore href="{{ '/' | relative_url }}">← Back to the archive</a>
 
@@ -104,17 +104,19 @@ layout: default
   {%- endif %}
 
   {%- if page.sources and page.sources.size > 0 %}
-  <h2 class="section-h">Sources</h2>
+  <h2 class="section-h" id="sources">Sources</h2>
   <ol class="sources">{% for s in page.sources %}<li>{{ s | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ol>
   {%- endif %}
 
   {%- if page.milestones and page.milestones.size > 0 %}
   {%- assign ms = page.milestones | sort: "date" %}
-  <h2 class="section-h">Key dates</h2>
+  <div id="kd-home"><section class="kd-box" id="kd-box">
+  <h2 class="section-h" id="key-dates">Key dates</h2>
   <ol class="keydates">
     {%- for m in ms %}<li><time class="mono">{% include mdate.html d=m.date %}</time><span>{{ m.text }}{% if m.planned %} <span class="planned">Planned</span>{% endif %}</span></li>{% endfor %}
   </ol>
   <p class="keydates-more"><a href="{{ '/timeline/' | relative_url }}">See these on the full timeline →</a></p>
+  </section></div>
   {%- endif %}
 
   {%- if page.tags and page.tags.size > 0 %}
@@ -138,7 +140,7 @@ layout: default
 
   {%- assign related = page.related -%}
   {%- if related.size > 0 %}
-  <h2 class="section-h">Related in the archive</h2>
+  <h2 class="section-h" id="related">Related in the archive</h2>
   <div class="grid related">{% for r in related %}{% include card.html e=r %}{% endfor %}</div>
   {%- endif %}
 
@@ -175,6 +177,9 @@ layout: default
       <p class="sr-end mono">You've reached the end of the series.</p>
       {%- endif %}
     </details>
+    <div class="rail-extra" id="rail-extra"></div>
   </aside>
+  {%- else %}
+  <aside class="side-rail" aria-label="On this page"><div class="rail-extra" id="rail-extra"></div></aside>
   {%- endif %}
 </article>

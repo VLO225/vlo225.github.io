@@ -8,11 +8,22 @@ layout: default
     <p class="eyebrow mono"><a href="{{ '/topics/' | relative_url }}">Topics</a> · {{ tents.size }} entr{% if tents.size == 1 %}y{% else %}ies{% endif %}</p>
     <h1>{{ topic.title }}</h1>
     <p class="lede">{{ topic.blurb }}</p>
-    <div class="tagline">{% for t in topic.tags %}<a class="tag" href="{{ '/' | relative_url }}?tag={{ t }}#archive">#{{ t }}</a>{% endfor %}</div>
+    <div class="tagline" id="tp-tags">{% for t in topic.tags %}<a class="tag" data-tag="{{ t }}" href="{{ '/' | relative_url }}?tag={{ t }}#archive">#{{ t }}</a>{% endfor %}</div>
   </div>
 </section>
 <section class="wrap">
-  <div class="grid topic-grid">
+  <div class="topic-tools" id="topic-tools" hidden>
+    <div class="chips" role="group" aria-label="Filter by type">
+      <button class="chip" type="button" data-type="all" aria-pressed="true">All <span class="tagn">{{ tents.size }}</span></button>
+      {%- assign kinds = "thread:Threads,chart:Charts,historical:Historical,interactive:Interactive,satellite:Satellite" | split: "," -%}
+      {%- for k in kinds %}{% assign kv = k | split: ":" %}{% assign kn = tents | where: "type", kv[0] | size %}{% if kn > 0 %}
+      <button class="chip" type="button" data-type="{{ kv[0] }}" aria-pressed="false">{{ kv[1] }} <span class="tagn">{{ kn }}</span></button>{% endif %}{% endfor %}
+    </div>
+    <span class="st-wrap"><span class="mono" id="tp-status" role="status"></span><button class="st-clear mono" type="button" id="tp-clear" hidden>✕ clear</button></span>
+  </div>
+  <div class="grid topic-grid" id="topic-grid">
     {%- for e in tents %}{% include card.html e=e %}{% endfor %}
   </div>
+  <div class="empty" id="tp-none" hidden><p>No entries match both filters.</p></div>
+  <div class="morebar"><button class="btn" id="tp-more" type="button" hidden>Show more</button></div>
 </section>
