@@ -10,6 +10,15 @@ tags:
   - shipbuilding
   - what-if
 pinned: false
+checked: 2026-12-22
+sources:
+  - "[Newport News Markets Frigate Design To World](https://magazines.marinelink.com/Magazines/MaritimeReporter/199205/content/newport-markets-frigate-209123), Maritime Reporter, May 1992 (FF-21)"
+  - "[The Design of the FF-21 Multi-Mission Frigate](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1559-3584.1994.tb02848.x), Naval Engineers Journal, 1994"
+  - "[Patrol Frigate Concepts from Huntington Ingalls Industries Gain Traction Internationally](https://www.defensemedianetwork.com/stories/patrol-frigate-concepts-from-huntington-ingalls-industries-gain-traction-internationally), Defense Media Network, April 2012 (National Security Cutter frigates)"
+  - "[Infographics #61: Future Surface Combatants](https://www.navalanalyses.com/2023/03/infographics-61-future-surface.html), Naval Analyses, 2023 (HF2)"
+corrections:
+  - date: 2026-12-22
+    text: "The FF-21 is an early 1990s design, not a 1980s one: Newport News unveiled it in 1991–92."
 ---
 I feel that USN kinda lacks proper SSC force and although LCS upgrades and FFG production do fix this in some respect , there is still more to be done . This is not to say acquiring more Burkes is bad , but in areas like small port visits , anti piracy patrol it's not the best
 
@@ -37,7 +46,7 @@ SSBN, FFGs etc represent a far more pressing investment . A more proper design c
 
 ---
 
-**1. FF-21 Frigate (1980's design)**
+**1. FF-21 Frigate (early 1990s design)**
 
 ![FF-21 frigate, artist's concept by Newport News Shipbuilding](/media/ssc-thread/ssc-06.jpg)
 

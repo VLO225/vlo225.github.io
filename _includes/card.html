@@ -16,7 +16,7 @@
       <span>{% if e.type == "historical" and e.era %}{{ e.era }}{% elsif e.type == "historical" and e.year %}{{ e.year }}{% else %}{{ e.date | date: "%d %b %Y" | upcase }}{% endif %}</span>
     </div>
     <h3>{{ e.title }}</h3>
-    <p>{{ e.excerpt_text | default: e.content | strip_html | normalize_whitespace | truncate: 200 }}</p>
+    <p>{{ e.excerpt_text | default: e.content | markdownify | strip_html | normalize_whitespace | truncate: 200 }}</p>
     <div class="foot">
       {%- if e.status == "proposal" %}<span class="proposal-tag">Unbuilt proposal</span>{% endif -%}
       {%- if e.pinned %}<span class="pin">Pinned</span>{% endif -%}

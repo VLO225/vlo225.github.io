@@ -11,6 +11,14 @@ tags:
   - naval-air-defense
   - missile-defense
 pinned: false
+checked: 2026-12-22
+sources:
+  - "[Early Digital Technology and the Navy](https://ethw.org/Early_Digital_Technology_and_the_Navy), Engineering and Technology History Wiki (NTDS)"
+  - "[Aegis: Newest Line of Navy Defense](https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V02-N04/02-04-Flanagan_Navy.pdf), Johns Hopkins APL Technical Digest, 1981 (RCA contract and Norton Sound tests)"
+  - "[Aegis Weapon System](https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2166739/aegis-weapon-system), US Navy fact file"
+  - "[The Cooperative Engagement Capability](https://www.jhuapl.edu/content/techdigest/pdf/V16-N04/16-04-APLteam.pdf), Johns Hopkins APL Technical Digest, 1995"
+  - "[Aegis: A Continuum of Excellence](https://www.usni.org/magazines/proceedings/2014/february/aegis-continuum-excellence), Proceedings, February 2014 (first missile-defence intercept)"
+  - "[SM-3 Block IIA intercept test against an ICBM target](https://www.mda.mil/news/20news0003.html), Missile Defense Agency, November 2020"
 ---
 Seventy years of US Navy fleet air defence on one timeline, from the first computerised combat system to today's ballistic missile defence. It ties together the four earlier parts of this series.
 

@@ -22,6 +22,12 @@ milestones:
     text: "F-35 full-rate production authorised"
   - date: "2024-07"
     text: "Deliveries resume with interim \"truncated\" TR-3 software"
+checked: 2026-12-22
+sources:
+  - "[F-35 Program Achieves Milestone C and Full Rate Production](https://www.defense.gov/News/Releases/Release/Article/3704808/f-35-program-achieves-milestone-c-and-full-rate-production), US Department of Defense, 12 March 2024"
+  - "[F-35 Modernized Selected Acquisition Report](https://www.esd.whs.mil/Portals/54/Documents/FOID/Reading%20Room/Selected_Acquisition_Reports/FY_2023_SARS/F-35%20MSAR%20Dec%202023.pdf), December 2023"
+  - "[FY2024 Annual Report: F-35](https://www.dote.osd.mil/Portals/97/pub/reports/FY2024/dod/2024f-35jsf.pdf), DOT&E, January 2025 (TR-3 delivery halt and truncated software)"
+  - "[GAO-25-107632: F-35 Late Deliveries](https://www.gao.gov/products/gao-25-107632), GAO, September 2025"
 ---
 The F-35 programme on one page, as of November 2025, in three bands that share a timeline:
 

@@ -11,6 +11,15 @@ tags:
   - naval-air-defense
   - royal-navy
 pinned: false
+checked: 2026-12-22
+sources:
+  - "David L. Boslaugh, [No Damned Computer is Going to Tell Me What to DO: The Story of the Naval Tactical Data System](https://ethw.org/First-Hand:No_Damned_Computer_is_Going_to_Tell_Me_What_to_DO_-_The_Story_of_the_Naval_Tactical_Data_System,_NTDS), Engineering and Technology History Wiki"
+  - "David L. Boslaugh, [McNally's Challenge: Conceptualizing the Naval Tactical Data System](https://ethw.org/First-Hand%3AMcNally%27s_Challenge%2C_Conceptualizing_the_Naval_Tactical_Data_System_-_Chapter_3_of_the_Story_of_the_Naval_Tactical_Data_System), chapter 3 of the same history. Much of this thread, including the 1,000-track requirement, follows it closely"
+  - "[Project Lamplight narrative corrections](https://ethw.org/First-Hand:Project_Lamplight_narrative_corrections), Engineering and Technology History Wiki (another participant's view of McNally's role)"
+  - "[NTDS Development Case Study](http://vipclubmn.org/Documents/NTDS_Development_Case_Study_Jan64.pdf), January 1964 (CDS, EDS and Lamplight)"
+corrections:
+  - date: 2026-12-22
+    text: "Irvin McNally was a US Navy officer, not a scientist."
 ---
 **Short Thread/Informal** 🧵 Naval Tactical Data System (NTDS) Concept Development
 
@@ -38,7 +47,7 @@ Meanwhile as the Electronic Display System was used as the interim for NTDS. Pro
 
 ---
 
-This was as the computers used in SAGE were huge and also lacked automation. So to fix this the scientist who came up with NTDS McNally envisioned a fully automatic radio data link tying all the task force computers together.
+This was as the computers used in SAGE were huge and also lacked automation. So to fix this the Navy officer who came up with NTDS, Irvin McNally, envisioned a fully automatic radio data link tying all the task force computers together.
 
 ![Radar scope display](/media/ntds/ntds-05.jpg)
 

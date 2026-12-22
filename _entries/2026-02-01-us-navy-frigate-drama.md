@@ -22,6 +22,17 @@ milestones:
     text: "Navy cancels the Constellation programme"
   - date: "2025-12"
     text: "FF(X), a frigate based on HII's National Security Cutter, takes its place"
+checked: 2026-12-22
+sources:
+  - "[Navy Picks Five Contenders for Next Generation Frigate](https://news.usni.org/2018/02/16/navy-picks-five-contenders-next-generation-frigate-ffgxprogram), USNI News, February 2018"
+  - "[Fincantieri Wins $795M Contract for Navy Frigate Program](https://news.usni.org/2020/04/30/fincantieri-wins-795m-contract-for-navy-frigate-program), USNI News, April 2020"
+  - "[GAO-24-106546: Navy Frigate, Unstable Design](https://www.gao.gov/products/gao-24-106546), GAO, May 2024"
+  - "[Navy Constellation (FFG-62) and FF(X) Class Frigate Programs](https://www.congress.gov/crs-product/R44972), Congressional Research Service, January 2026 (759-ton weight growth, delays, 12% complete)"
+  - "[Navy Cancels Constellation-class Frigate Program](https://news.usni.org/2025/11/25/navy-cancels-constellation-class-frigate-program-considering-new-small-surface-combatants), USNI News, 25 November 2025"
+  - "[New Frigate will be Based on National Security Cutter](https://news.usni.org/2025/12/19/secnav-new-frigate-will-be-based-on-national-security-cutter-first-ffx-to-be-built-at-ingalls), USNI News, 19 December 2025"
+corrections:
+  - date: 2026-12-22
+    text: "Added that the cancellation covered four of the six ships on order; Constellation (FFG-62) and Congress (FFG-63) are still being built."
 ---
 *First published as an X Article.*
 
@@ -101,7 +112,7 @@ FMM also found it hard to expand their workforce .
 
 ## Cancellation and the NSC Frigate Proposal
 
-With the construction being slow, existing projects, and other factors, the USN decided to cancel the project on November 25, 2025. This would normally be an excellent thing if the replacement option wasn't so questionable, to say the least.
+With the construction being slow, existing projects, and other factors, the USN decided to cancel the project on November 25, 2025 (the first two ships are still being built). This would normally be an excellent thing if the replacement option wasn't so questionable, to say the least.
 
 ## Enter the FF(X): HII Modified NSC Frigate
 

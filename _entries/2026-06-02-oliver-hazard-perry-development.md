@@ -28,6 +28,26 @@ milestones:
     text: "Navy decides to remove the Mk 13 launcher instead of upgrading to SM-2"
   - date: "2015-09-29"
     text: "Last U.S. Perry, USS Simpson (FFG-56), decommissioned"
+checked: 2026-12-22
+sources:
+  - "[Navy's FFG-7 Class Frigate Shipbuilding Program](https://www.gao.gov/products/108301), GAO, 1979 (costs, contracts and dates)"
+  - "[FFG-7: The Concept and Design](https://www.usni.org/magazines/proceedings/1978/march/ffg-7-concept-and-design), Proceedings, March 1978 (design-to-cost)"
+  - "[Frigates to ditch outdated Mark 13 missile launchers](https://www.stripes.com/news/2003-11-12/frigates-to-ditch-outdated-mark-13-missile-launchers-1909383.html), Stars and Stripes, November 2003"
+  - "[Stark Fit Again](https://www.deseret.com/1988/8/23/18775929/stark-fit-again), Deseret News, August 1988 (repair cost)"
+  - "Bradley Peniston, [FFG 58: Repair at Bath Iron Works](https://www.navybook.com/no-higher-honor/timeline/ffg-58-under-repair-at-bath-iron-works) (Samuel B. Roberts)"
+  - "[Simpson II (FFG-56)](https://www.history.navy.mil/research/histories/ship-histories/danfs/s/simpson--ffg-56--ii-1985-.html), Naval History and Heritage Command (sinking of Joshan)"
+  - "[Naval Vessel Historical Evaluation: USS Simpson](https://www.navsea.navy.mil/Portals/103/Documents/TeamShips/SEA21/InactiveShips/Historic/2015/SIMPSON-FFG56-FINAL-DOI.pdf), NAVSEA, 2015"
+  - "[Design of the NFR-90](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1559-3584.1991.tb00706.x), Naval Engineers Journal, 1991"
+  - "[FF-21](https://www.forecastinternational.com/archive/disp_old_pdf.cfm?ARC_ID=1732), Forecast International, August 1996"
+corrections:
+  - date: 2026-12-22
+    text: "The 1979 GAO report came out after USS Oliver Hazard Perry was commissioned (December 1977), not before."
+  - date: 2026-12-22
+    text: "USS Stark's repairs cost under $90 million; $142 million was the original estimate. USS Samuel B. Roberts cost $89.5 million, not $89.7 million."
+  - date: 2026-12-22
+    text: "Joshan was sunk by USS Simpson together with USS Wainwright and USS Bagley, and the claim that it was the last such action in US naval history is replaced with what the Navy recorded in 2015."
+  - date: 2026-12-22
+    text: "FF-21 was designed mainly for export customers, not as a US Navy proposal."
 ---
 *First published as an X Article.*
 
@@ -58,7 +78,7 @@ In practice, this framework required the explicit acceptance of specific capabil
 - **Propulsion:** The machinery plant was simplified to a single-shaft arrangement driven by a controllable-pitch propeller, omitting the twin-screw redundancy standard on major surface combatants.
 - **Superstructure:** An aluminum alloy was selected for the superstructure rather than steel to minimize topweight and raw material expenses.
 
-The Government Accountability Office (GAO) identified these constraints in a 1979 report published prior to the commissioning of the lead ship, warning that the FFG-7 lacked the sensor redundancy and future growth margin necessary for long-term viability. The Navy acknowledged these assessments but prioritized quantitative volume over qualitative margins to meet force-structure requirements.
+The Government Accountability Office (GAO) identified these constraints in a 1979 report, about a year after the lead ship was commissioned, warning that the FFG-7 lacked the sensor redundancy and future growth margin necessary for long-term viability. The Navy acknowledged these assessments but prioritized quantitative volume over qualitative margins to meet force-structure requirements.
 
 ![Chart: FFG-7 cost escalation from the $45 million CNO target to $94.4 million, $194 million and $202 million](/media/perry-development/cost-escalation-chart.jpg)
 
@@ -140,7 +160,7 @@ The first Exocet breached the port hull below the bridge structure; its warhead 
 
 The attack resulted in 37 fatalities and caused a severe progressive list. The vessel survived due to intensive, non-automated damage control efforts by the remaining crew, who combated the superstructure fires for over 24 hours and managed internal flooding to stabilize buoyancy.
 
-Following temporary repairs in Bahrain, the Stark transited under its own power to Pascagoula, Mississippi, where it underwent a $142 million structural repair and restoration program before returning to fleet service. The event demonstrated that the steel-hulled FFG-7 could sustain severe anti-ship missile impacts without catastrophic loss of the vessel, though it highlighted the specific vulnerability of aluminum alloys to sustained, high-temperature thermal damage.
+Following temporary repairs in Bahrain, the Stark transited under its own power to Pascagoula, Mississippi, where it underwent structural repairs (estimated at $142 million, completed for under $90 million) before returning to fleet service. The event demonstrated that the steel-hulled FFG-7 could sustain severe anti-ship missile impacts without catastrophic loss of the vessel, though it highlighted the specific vulnerability of aluminum alloys to sustained, high-temperature thermal damage.
 
 On April 14, 1988, during Operation Earnest Will, the USS Samuel B. Roberts (FFG-58) struck an Iranian M-08 contact mine in the central Persian Gulf. The underwater explosion tore a 15-foot aperture in the hull plating, fractured the main keel structure, and displaced both LM2500 main gas turbines from their shock mounts. The primary machinery space flooded instantly, causing a total loss of power and primary propulsion.
 
@@ -159,7 +179,7 @@ SURVIVABILITY TIMELINE: USS SAMUEL B. ROBERTS (FFG-58)
 
 To prevent the fractured keel from failing structurally and causing the ship to break apart, the crew rigged heavy steel cables across the damaged midship sections, tensioning them to stabilize the hull girder. Operating without main engines, the crew deployed the twin retractable auxiliary propulsion units (APUs). These auxiliary thrusters provided sufficient independent propulsion and directional control to guide the vessel out of the active minefield at a steady velocity of 5 knots.
 
-The Samuel B. Roberts was transported via a heavy-lift ship to Bath Iron Works, repaired for $89.7 million, and returned to active duty. The action prompted U.S. forces to launch Operation Praying Mantis on April 18, 1988. During this engagement, the USS Simpson (FFG-56) utilized four SM-1MR missiles in a surface-to-surface mode to sink the Iranian patrol boat Joshan, representing the last surface combatant action in U.S. naval history resulting in the destruction of an enemy vessel.
+The Samuel B. Roberts was transported via a heavy-lift ship to Bath Iron Works, repaired for $89.5 million, and returned to active duty. The action prompted U.S. forces to launch Operation Praying Mantis on April 18, 1988. During this engagement, the USS Simpson (FFG-56) fired SM-1MR missiles in a surface-to-surface mode and, with USS Wainwright and USS Bagley, sank the Iranian patrol boat Joshan. In 2015 the Navy listed Simpson as one of only two ships then in commission, with USS Constitution, to have sunk an enemy vessel with her own weapons.
 
 ![Perry-class frigates FFG-26, 29, 16, 15 and 32 moored together](/media/perry-development/perry-frigates-moored.jpg)
 
@@ -214,7 +234,7 @@ The UK withdrew in 1989, causing the program to fragment into separate domestic 
 
 In the domestic design vacuum following the NFR-90 cancellation, commercial shipbuilders proposed alternative concepts, such as the Newport News Shipbuilding FF-21 project. The FF-21 was a next-generation frigate design that utilized genetic algorithms to computationally evaluate millions of layout permutations, optimizing internal compartment space, weight distribution, and damage control routing. It featured an integrated combat management system designed by Hughes Aircraft Company to coordinate anti-air, anti-surface, and anti-submarine warfare from a unified digital architecture.
 
-However, the U.S. Navy declined to fund or construct the FF-21 or any contemporary small-surface-combatant alternative. The operational history of the FFG-7 where a platform designed under tight fiscal constraints ran into modernization roadblocks due to a small service-life growth margin—led naval leadership to conclude that small hulls could not adapt cost-effectively over a 30-year operational lifespan. The service chose to focus its surface procurement on larger hulls with built-in growth capacity, a strategy that left the Navy without a dedicated, low-cost escort platform when the final Oliver Hazard Perry-class frigate, USS Simpson (FFG-56), was decommissioned on September 29, 2015.
+However, the FF-21 was aimed mainly at export customers and never found a buyer, and the U.S. Navy did not fund a new frigate of its own. The operational history of the FFG-7 where a platform designed under tight fiscal constraints ran into modernization roadblocks due to a small service-life growth margin—led naval leadership to conclude that small hulls could not adapt cost-effectively over a 30-year operational lifespan. The service chose to focus its surface procurement on larger hulls with built-in growth capacity, a strategy that left the Navy without a dedicated, low-cost escort platform when the final Oliver Hazard Perry-class frigate, USS Simpson (FFG-56), was decommissioned on September 29, 2015.
 
 ---
 

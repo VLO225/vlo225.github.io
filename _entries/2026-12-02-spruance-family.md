@@ -13,11 +13,21 @@ tags:
   - jmsdf
   - rokn
 pinned: false
+checked: 2026-12-22
+sources:
+  - "[Spruance-class destroyer](https://en.wikipedia.org/wiki/Spruance-class_destroyer), Wikipedia (shared hull with Kidd and Ticonderoga)"
+  - "[Aegis Weapon System](https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2166739/aegis-weapon-system), US Navy fact file"
+  - "[Kidd-class guided missile destroyers](https://destroyerhistory.org/coldwar/kiddclass), Destroyer History Foundation (Iran's order and the transfer to Taiwan)"
+  - "[Australia's Next Generation Air Warfare Destroyer](https://defencesa.com/wp-content/uploads/2020/09/07.06.20DefenceMinister-AWDs_20_june.pdf), Australian Minister for Defence, 20 June 2007"
+  - "[Air Warfare Destroyer Program](https://www.anao.gov.au/work/performance-audit/air-warfare-destroyer-program), Australian National Audit Office, 2014"
+corrections:
+  - date: 2026-12-22
+    text: "The Spruance class was DD (destroyer), not DDG (guided-missile destroyer). The text is fixed; the chart image still says DDG."
 ---
 How a 1970s American anti-submarine destroyer became the starting point for Aegis fleets in four navies: the US, Japan, South Korea and, by proposal, Australia, plus Taiwan through the Kidd class. It's an evolution of ideas, not a literal design lineage: solid arrows mean "design derived from", dashed arrows mean a proposal or partial borrowing.
 
 **United States**
-- **Spruance class DDG (1975):** the gas-turbine ASW destroyer whose hull it all started from.
+- **Spruance class DD (1975):** the gas-turbine ASW destroyer whose hull it all started from.
 - **Ticonderoga class CG (1983):** the Spruance hull plus Aegis and SPY-1 radar.
 - **Arleigh Burke Flight I (1991):** Aegis moved into a new, smaller steel hull.
 - **Flight II (1998):** improved datalinks and electronic warfare.
