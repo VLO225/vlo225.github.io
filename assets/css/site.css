@@ -911,3 +911,50 @@ main { animation: page-in .35s ease-out both; }
 @media (max-width: 380px) { .brand { font-size: 18px; letter-spacing: 0; } .topbar .wrap { gap: 6px; padding-inline: 14px; } .menu-btn { padding: 0 9px; } }
 .tools .sel { margin-left: auto; }
 #browse { scroll-margin-top: 62px; }
+
+/* ── Designs that never were: lifespan bars, then a card for each ── */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nb { padding-bottom: 56px; }
+.nb-ship { --tc: var(--t-thread); } .nb-aircraft { --tc: var(--t-chart); } .nb-missile { --tc: var(--t-ix); } .nb-land { --tc: var(--t-hist); }
+.chip.nb-ship { --tc: var(--t-thread); } .chip.nb-aircraft { --tc: var(--t-chart); } .chip.nb-missile { --tc: var(--t-ix); } .chip.nb-land { --tc: var(--t-hist); }
+.nb-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; margin: 4px 0 14px; }
+.nb-count { margin: 0; font-size: 12.5px; color: var(--muted); }
+.nb-chart { --lab: 264px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px 12px; margin-bottom: 40px; }
+.nb-axis, .nb-chart li a { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); gap: 14px; align-items: center; }
+.nb-axis div { position: relative; height: 20px; font-size: 11.5px; color: var(--muted); }
+.nb-axis i { position: absolute; font-style: normal; transform: translateX(-50%); }
+.nb-chart ol { list-style: none; margin: 0; padding: 0; }
+.nb-chart li a { position: relative; color: inherit; text-decoration: none; font-size: 13.5px; line-height: 1.25; border-radius: 3px; }
+.nb-chart li a:hover { background: var(--soft); }
+.nb-n { padding: 4px 0 4px 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nb-track { position: relative; align-self: stretch; min-height: 25px; }
+.nb-track::before { content: ""; position: absolute; inset: 0 8.333% 0 8.333%; border-right: 1px solid var(--line); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 20%); } /* 1960 to 2010 on a 1955–2015 scale */
+.nb-track b { position: absolute; top: 50%; height: 10px; margin-top: -5px; min-width: 10px; border-radius: 5px; background: var(--tc); }
+.nb-track b.approx { mask-image: linear-gradient(90deg, rgba(0,0,0,.25), #000 35% 65%, rgba(0,0,0,.25)); -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.25), #000 35% 65%, rgba(0,0,0,.25)); }
+.nb-key { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); text-align: right; }
+.nb-list li { scroll-margin-top: 84px; }
+.nb-list::before { left: 122px; }
+.nb-list li { grid-template-columns: 106px minmax(0, 1fr); }
+.nb-list li::before { left: 117px; background: var(--tc); }
+.nb-list .yr { font-size: 21px; line-height: 1.15; padding-top: 8px; }
+.nb-list .tl-item { grid-template-columns: 220px minmax(0, 1fr); --tc: inherit; }
+.nb-list .kind { color: var(--muted); }
+.nb-list .tl-item p.nb-why { color: var(--ink); margin-top: 8px; }
+.nb-fate { display: inline-block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 3px; padding: 0 6px; margin-right: 3px; color: var(--ink); }
+.nb-fate.hw { color: var(--muted); border-style: dashed; }
+.nb-list li:target .tl-item { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+.nb-foot { color: var(--muted); max-width: 62ch; }
+.mast .lede.more { margin-top: 10px; }
+@media (max-width: 640px) {
+  .nb-chart { --lab: 128px; padding: 12px 10px 10px; }
+  .nb-axis, .nb-chart li a { gap: 8px; }
+  .nb-chart li a { font-size: 12.5px; }
+  .nb-n { white-space: normal; padding-left: 2px; }
+  .nb-axis i:nth-child(even) { display: none; }
+  .nb-list::before { left: 6px; }
+  .nb-list li { grid-template-columns: minmax(0, 1fr); }
+  .nb-list li::before { left: 1px; }
+  .nb-list .yr { padding-top: 0; }
+  .nb-list .tl-item { grid-template-columns: minmax(0, 1fr); }
+  .nb-list .tl-item img { aspect-ratio: 16 / 9; }
+}

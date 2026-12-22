@@ -40,8 +40,9 @@
         <a href="{{ '/timeline/' | relative_url }}"{% if page.url == "/timeline/" %} aria-current="page"{% endif %}>Timeline</a>
         <a href="{{ '/map/' | relative_url }}"{% if page.url == "/map/" %} aria-current="page"{% endif %}>Map</a>
         <div class="nav-more" id="nav-more">
-          <button class="nav-more-b{% if page.url == "/series/" or page.url == "/about/" %} here{% endif %}" type="button" aria-expanded="false" aria-controls="nav-more-list">More <span aria-hidden="true">▾</span></button>
+          <button class="nav-more-b{% if page.url == "/never-built/" or page.url == "/series/" or page.url == "/about/" %} here{% endif %}" type="button" aria-expanded="false" aria-controls="nav-more-list">More <span aria-hidden="true">▾</span></button>
           <div class="nav-more-list" id="nav-more-list">
+            <a href="{{ '/never-built/' | relative_url }}"{% if page.url == "/never-built/" %} aria-current="page"{% endif %}>Never built</a>
             <a href="{{ '/series/' | relative_url }}"{% if page.url == "/series/" %} aria-current="page"{% endif %}>Series</a>
             <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
             <a href="{{ '/feed.xml' | relative_url }}">RSS</a>

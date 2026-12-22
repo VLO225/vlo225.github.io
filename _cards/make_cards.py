@@ -186,6 +186,12 @@ def main():
         x += 24 + d.textlength(label, font=key) + 34
     img.save(OUT / "site.png", optimize=True)
 
+    designs = ROOT / "_data" / "never_built.yml"
+    if designs.is_file():
+        n = len(yaml.safe_load(designs.read_text(encoding="utf-8")) or [])
+        render_photo(OUT / "never-built.jpg", f"{n} SHIPS, AIRCRAFT, MISSILES AND TANKS", "Designs That Never Were",
+                     "#1F4C8F", site, ROOT / "media/cva-01/cva-01-artists-impression.jpg")
+
     entries = sorted((ROOT / "_entries").glob("*.md"))
     # numbering matches _includes/catno.html: by date order within each type
     by_type = {}

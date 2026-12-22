@@ -1,0 +1,61 @@
+---
+title: Designs That Never Were
+description: Warships, aircraft, missiles and tanks that never entered service, in date order, with what killed each one.
+permalink: /never-built/
+image: /cards/never-built.jpg
+---
+{%- assign items = site.data.never_built | sort: "start" -%}
+{%- assign y0 = 1955 -%}{%- assign y1 = 2015 -%}{%- assign span = y1 | minus: y0 | times: 1.0 -%}
+<section class="mast">
+  <div class="wrap">
+    <p class="eyebrow mono">{{ items.size }} designs · {{ items.first.start }}–{{ items | map: "end" | sort | last }}</p>
+    <h1>Designs that never were</h1>
+    <p class="lede">Ships, aircraft, missiles and tanks from this archive that never entered service. Each bar shows roughly how long the idea lasted. Pick one to see what it was and what killed it.</p>
+  </div>
+</section>
+
+<section class="wrap nb" id="nb">
+  <div class="nb-tools">
+    <div class="chips" role="group" aria-label="Filter by kind">
+      <button class="chip" type="button" data-type="all" data-nb="all" aria-pressed="true">All</button>
+      <button class="chip nb-ship" type="button" data-nb="ship" aria-pressed="false">Ships</button>
+      <button class="chip nb-aircraft" type="button" data-nb="aircraft" aria-pressed="false">Aircraft</button>
+      <button class="chip nb-missile" type="button" data-nb="missile" aria-pressed="false">Missiles</button>
+      <button class="chip nb-land" type="button" data-nb="land" aria-pressed="false">Land</button>
+    </div>
+    <p class="nb-count mono" id="nb-count" role="status">{{ items.size }} designs</p>
+  </div>
+
+  <div class="nb-chart">
+    <div class="nb-axis mono" aria-hidden="true"><span></span><div>
+      {%- for y in (0..5) %}{% assign yy = y | times: 10 | plus: 1960 %}<i style="left:{{ yy | minus: y0 | times: 100.0 | divided_by: span | round: 2 }}%">{{ yy }}</i>{% endfor -%}
+    </div></div>
+    <ol>
+      {%- for d in items %}
+      {%- assign l = d.start | minus: y0 | times: 100.0 | divided_by: span | round: 2 -%}
+      {%- assign w = d.end | minus: d.start | times: 100.0 | divided_by: span | round: 2 %}
+      <li class="nb-{{ d.type }}" data-kind="{{ d.type }}"><a href="#{{ d.id }}"><span class="nb-n">{{ d.name }}</span><span class="nb-track"><b class="{% if d.approx %}approx{% endif %}" style="left:{{ l }}%;width:{{ w }}%"></b></span><span class="sr">, {{ d.when }}</span></a></li>
+      {%- endfor %}
+    </ol>
+    <p class="nb-key mono">Faded ends: rough dates</p>
+  </div>
+
+  <ol class="timeline nb-list">
+    {%- for d in items %}
+    {%- capture slug %}/entries/{{ d.entry }}/{% endcapture %}
+    <li id="{{ d.id }}" class="nb-{{ d.type }}" data-kind="{{ d.type }}">
+      <span class="yr">{{ d.when }}</span>
+      <a class="tl-item" href="{{ slug | relative_url }}">
+        <img src="{{ d.img | relative_url }}" alt="" loading="lazy">
+        <div>
+          <span class="kind mono">{{ d.who }}</span>
+          <h3>{{ d.name }}</h3>
+          <p>{{ d.what }}</p>
+          <p class="nb-why"><span class="nb-fate mono">{% case d.fate %}{% when "lost" %}Lost to a rival{% when "cancelled" %}Cancelled{% when "unfinished" %}Never finished{% else %}Stayed on paper{% endcase %}</span>{% if d.flew %} <span class="nb-fate mono hw">Hardware tested</span>{% endif %} {{ d.why }}</p>
+        </div>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="nb-foot">Only designs already filed in the archive are here. Open one for its drawings and sources. For events year by year, see the <a href="{{ '/timeline/' | relative_url }}">timeline</a>.</p>
+</section>

@@ -800,3 +800,17 @@ document.querySelectorAll(".compare .cmp").forEach((box) => {
   box.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); b.focus(); } });
   box.addEventListener("focusout", (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
 })();
+
+// ── Designs that never were: filter bars and cards by kind ──
+(() => {
+  const box = document.getElementById("nb");
+  if (!box) return;
+  const chips = [...box.querySelectorAll("[data-nb]")], rows = [...box.querySelectorAll("[data-kind]")], count = document.getElementById("nb-count");
+  const show = k => {
+    chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.nb === k)));
+    rows.forEach(r => { r.hidden = k !== "all" && r.dataset.kind !== k; });
+    const n = box.querySelectorAll(".nb-list > li:not([hidden])").length;
+    count.textContent = `${n} design${n === 1 ? "" : "s"}`;
+  };
+  chips.forEach(c => c.addEventListener("click", () => show(c.dataset.nb)));
+})();

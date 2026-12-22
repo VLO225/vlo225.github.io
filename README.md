@@ -50,6 +50,8 @@ Second post. A line with three dashes separates posts.
 
 Historical finds also take `year: 1944` (for the timeline) and `era: "Second World War"`.
 
+The [Designs that never were](https://vlo225.github.io/never-built/) page is a hand-kept list in `_data/never_built.yml`: add a line there when you file a new cancelled or unbuilt design.
+
 ## Key dates and the Timeline
 
 Give any entry a `milestones` list and its dates appear in a "Key dates" box on the entry and on the
