@@ -1,0 +1,16 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- comment -%} Entry list for the search box in the top bar, loaded when a reader first opens it. "x" is the same text the home page cards are matched on. {%- endcomment -%}
+{%- assign all = site.entries | sort: "date" | reverse -%}
+[
+{%- for e in all -%}
+{%- capture cat -%}{% include catno.html e=e %}{%- endcapture -%}
+{%- capture hay -%}{{ e.title }} {{ cat }} {{ e.era }} {{ e.year }} {{ e.series }} {{ e.tags | join: ' ' }} {{ e.sources | join: ' ' }} {{ e.content | strip_html | normalize_whitespace | truncate: 1500 }}{%- endcapture -%}
+{%- capture when -%}{% if e.type == "historical" and e.era %}{{ e.era }}{% elsif e.type == "historical" and e.year %}{{ e.year }}{% else %}{{ e.date | date: "%b %Y" }}{% endif %}{%- endcapture -%}
+{%- assign pic = e.thumb | default: e.image -%}
+{"u":{{ e.url | relative_url | jsonify }},"t":{{ e.title | jsonify }},"k":{{ e.type | jsonify }},"c":{{ cat | strip | jsonify }},"w":{{ when | jsonify }},"d":"{{ e.date | date: '%Y-%m-%d' }}","g":{{ e.tags | join: "|" | downcase | prepend: "|" | append: "|" | jsonify }},"s":{{ e.series | default: "" | jsonify }},"i":{% if pic and e.auto_card != true %}{{ e.url | split: "/" | last | prepend: "/cards/t/" | append: ".jpg" | relative_url | jsonify }}{% else %}""{% endif %},"x":{{ hay | downcase | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

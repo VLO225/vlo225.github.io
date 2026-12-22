@@ -5,6 +5,7 @@ Runs before `jekyll build` (see .github/workflows/pages.yml). Writes:
   cards/<entry-file-name>.png - one card per entry (.png text card when the entry
                                 has no cover image, otherwise a .jpg with the cover photo on
                                 top with the same file-number / title panel below
+  cards/t/<entry-file-name>.jpg - 144x96 thumbnail for the search box in the top bar
 The cards/ folder is generated on every build and is not committed.
 """
 import pathlib
@@ -121,6 +122,19 @@ def cover_crop(im, w, h):
     return im.crop((x, y, x + w, y + h))
 
 
+def small_thumb(path, photo, whole):
+    """Thumbnail for search results: charts whole on white, photos cropped to fill."""
+    im = Image.open(photo)
+    if whole:
+        im = im.convert("RGB")
+        im.thumbnail((144, 96), Image.LANCZOS)
+        out = Image.new("RGB", (144, 96), "#FFFFFF")
+        out.paste(im, ((144 - im.width) // 2, (96 - im.height) // 2))
+    else:
+        out = cover_crop(im, 144, 96)
+    out.save(path, quality=80, optimize=True)
+
+
 def render_photo(path, eyebrow, title, accent, site, photo):
     img = Image.new("RGB", (W, H), CARD)
     img.paste(cover_crop(Image.open(photo), W, PHOTO_H), (0, 0))
@@ -154,6 +168,7 @@ def render_photo(path, eyebrow, title, accent, site, photo):
 def main():
     site = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8")) or {}
     OUT.mkdir(exist_ok=True)
+    (OUT / "t").mkdir(exist_ok=True)
 
     render(OUT / "site.png", "DEFENSE ANALYSIS ARCHIVE",
            site.get("title", "Archive"), "#1F4C8F", site)
@@ -194,6 +209,7 @@ def main():
             photo = ROOT / cover.lstrip("/") if cover.startswith("/") else None
             if photo and photo.is_file():
                 try:
+                    small_thumb(OUT / "t" / f"{p.stem}.jpg", photo, t == "chart" and not fm.get("thumb"))
                     render_photo(OUT / f"{p.stem}.jpg", eyebrow.upper(), title, accent, site, photo)
                     made += 1
                     continue

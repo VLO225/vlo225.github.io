@@ -20,19 +20,38 @@
 <body{% if site.goatcounter != "" and site.goatcounter %} data-gc="{{ site.goatcounter }}"{% endif %}>
   <header class="topbar">
     <div class="wrap">
-      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <a class="brand" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title }}</a>
+      <form class="tb-search" id="site-search" role="search" action="{{ '/' | relative_url }}#browse" method="get" data-index="{{ '/search.json' | relative_url }}?v={{ site.time | date: '%s' }}">
+        <div class="ts-row">
+          <svg class="ts-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="q" name="q" type="search" placeholder="Search {{ site.entries.size }} entries…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-label="Search the archive" aria-expanded="false" aria-controls="ts-list" aria-autocomplete="list">
+          <kbd class="ts-key mono" aria-hidden="true">/</kbd>
+          <button class="ts-close" id="ts-close" type="button">Close</button>
+        </div>
+        <div class="ts-pop" id="ts-pop" hidden>
+          <div id="ts-list" role="listbox" aria-label="Matching entries"></div>
+          <p class="ts-note" id="ts-note" role="status"></p>
+          <button class="ts-all" id="ts-all" type="submit" hidden></button>
+        </div>
+      </form>
       <nav aria-label="Main" id="main-nav">
-        <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Archive</a>
-        <a href="{{ '/interactives/' | relative_url }}"{% if page.url == "/interactives/" %} aria-current="page"{% endif %}>3D interactives</a>
+        <a href="{{ '/interactives/' | relative_url }}"{% if page.url == "/interactives/" %} aria-current="page"{% endif %}>3D models</a>
         <a href="{{ '/topics/' | relative_url }}"{% if page.url contains "/topics/" %} aria-current="page"{% endif %}>Topics</a>
-        <a href="{{ '/series/' | relative_url }}"{% if page.url == "/series/" %} aria-current="page"{% endif %}>Series</a>
         <a href="{{ '/timeline/' | relative_url }}"{% if page.url == "/timeline/" %} aria-current="page"{% endif %}>Timeline</a>
         <a href="{{ '/map/' | relative_url }}"{% if page.url == "/map/" %} aria-current="page"{% endif %}>Map</a>
-        <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-        {%- if site.x_handle %}<a class="xlink" href="https://x.com/{{ site.x_handle }}" rel="me noopener" target="_blank">@{{ site.x_handle }}</a>{% endif %}
+        <div class="nav-more" id="nav-more">
+          <button class="nav-more-b{% if page.url == "/series/" or page.url == "/about/" %} here{% endif %}" type="button" aria-expanded="false" aria-controls="nav-more-list">More <span aria-hidden="true">▾</span></button>
+          <div class="nav-more-list" id="nav-more-list">
+            <a href="{{ '/series/' | relative_url }}"{% if page.url == "/series/" %} aria-current="page"{% endif %}>Series</a>
+            <a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+            <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+            {%- if site.x_handle %}
+            <a class="xlink" href="https://x.com/{{ site.x_handle }}" rel="me noopener" target="_blank">@{{ site.x_handle }} on X</a>{% endif %}
+          </div>
+        </div>
         <a class="kofi-nav" href="https://ko-fi.com/vlo225" rel="noopener" target="_blank" title="Support the archive on Ko-fi">☕ Support</a>
       </nav>
+      <button class="search-btn" id="search-btn" type="button" aria-label="Search the archive" aria-expanded="false" aria-controls="site-search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
     </div>
