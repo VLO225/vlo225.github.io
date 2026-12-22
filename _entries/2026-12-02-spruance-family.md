@@ -22,7 +22,7 @@ sources:
   - "[Air Warfare Destroyer Program](https://www.anao.gov.au/work/performance-audit/air-warfare-destroyer-program), Australian National Audit Office, 2014"
 corrections:
   - date: 2026-12-22
-    text: "The Spruance class was DD (destroyer), not DDG (guided-missile destroyer). The text is fixed; the chart image still says DDG."
+    text: "The Spruance class was DD (destroyer), not DDG (guided-missile destroyer). Fixed in the text and on the chart."
 ---
 How a 1970s American anti-submarine destroyer became the starting point for Aegis fleets in four navies: the US, Japan, South Korea and, by proposal, Australia, plus Taiwan through the Kidd class. It's an evolution of ideas, not a literal design lineage: solid arrows mean "design derived from", dashed arrows mean a proposal or partial borrowing.
 
