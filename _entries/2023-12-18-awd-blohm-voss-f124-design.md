@@ -24,8 +24,14 @@ sources:
   - "[ASC chosen to build Air Warfare Destroyers](https://defencesa.com/wp-content/uploads/2020/09/ASC-chosen-to-build-Air-Warfare-Destroyers.pdf), Minister for Defence media release, 31 May 2005"
   - "[Air Warfare Destroyer Program](https://www.anao.gov.au/sites/default/files/AuditReport_2013-2014_22.pdf), Australian National Audit Office, 2014"
   - "[Air warfare destroyer: The game-changer](https://aspi.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/06/12133556/ASPI-Air-warfare-destroyer.pdf), ASPI, 2018"
+  - "[Anzac-class frigate](https://en.wikipedia.org/wiki/Anzac-class_frigate), Wikipedia (designer and builder)"
+  - "[Hobart-class destroyer](https://en.wikipedia.org/wiki/Hobart-class_destroyer), Wikipedia (the 2005 choice)"
+checked: 2026-12-23
+corrections:
+  - date: 2026-12-23
+    text: "Blohm + Voss designed Australia's ANZAC frigates but didn't build them; they were built in Australia."
 ---
-Before Australia's Air Warfare Destroyer came down to a Burke versus an F100, there was a third contender: Germany's **Blohm + Voss**, builder of the RAN's ANZAC frigates. This render shows its design, based on the German Navy's **F124 Sachsen-class** air-defence frigate.
+Before Australia's Air Warfare Destroyer came down to a Burke versus an F100, there was a third contender: Germany's **Blohm + Voss**, designer of the RAN's ANZAC frigates, which were built in Australia. This render shows its design, based on the German Navy's **F124 Sachsen-class** air-defence frigate.
 
 **The first round.** In 2004 Defence shortlisted three ship designs for project SEA 4000: the US **Gibbs & Cox** DDG-51-based design, Spain's **Izar (Navantia) F100**, and **Blohm + Voss's F124**. Designer proposals closed on 24 November 2004, and in late 2004 and early 2005 Defence weighed Navantia's existing F100 against "evolved" designs from all three.
 
@@ -37,4 +43,4 @@ In August 2005 Gibbs & Cox became the preferred designer for the "evolved" optio
 
 **In the render:** the ship carries large flat radar faces on a tall forward superstructure and a VLS block forward of the bridge, so it appears adapted to carry Aegis-style arrays rather than the F124's own APAR. The F124's wider family is on the [After NFR-90]({{ '/entries/2026-12-02-after-nfr-90/' | relative_url }}) chart.
 
-*Only this one image is known to survive; its exact date is not recorded.*
+*This is the only image of the design we have found, and its date isn't recorded.*

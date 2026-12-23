@@ -105,7 +105,7 @@ layout: default
 
   {%- if page.sources and page.sources.size > 0 %}
   <h2 class="section-h" id="sources">Sources</h2>
-  <ol class="sources">{% for s in page.sources %}<li>{{ s | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ol>
+  <ol class="sources">{% for s in page.sources %}{% assign s4 = s | slice: 0, 4 %}<li>{% if s4 == "http" %}<a href="{{ s | escape }}">{{ s | remove: "https://" | remove: "http://" | remove: "www." | escape }}</a>{% else %}{{ s | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% endif %}</li>{% endfor %}</ol>
   {%- endif %}
 
   {%- if page.milestones and page.milestones.size > 0 %}

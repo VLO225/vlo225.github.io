@@ -33,6 +33,10 @@ sources:
   - "[Air Warfare Destroyer Program](https://www.anao.gov.au/work/performance-audit/air-warfare-destroyer-program), Australian National Audit Office, 2014"
   - "[Final AWD delivered to RAN](https://www.australiandefence.com.au/defence/sea/final-awd-delivered-to-ran), Australian Defence Magazine, 2020"
   - "[Hobart Class Destroyer](https://navantia.com.au/wp-content/uploads/2025/11/Hobart-Class-Destroyer.pdf), Navantia Australia, for the as-built figures"
+  - "[Semaphore: Air Warfare Destroyers](https://seapower.navy.gov.au/media-room/publications/semaphore-11-07), Royal Australian Navy, 2007"
+  - "[Choices and consequences: choosing the AWD design](https://www.australiandefence.com.au/C9B7A190-F806-11DD-8DFE0050568C22C9), Australian Defence Magazine, February 2007"
+  - "[Hobart-class destroyer](https://en.wikipedia.org/wiki/Hobart-class_destroyer), Wikipedia (the 2007 decision)"
+checked: 2026-12-23
 ---
 In the mid-2000s Australia nearly bought an Arleigh Burke. For its **Air Warfare Destroyer (AWD)**, two designs went head to head from 2005: Navantia's **existing F100** (Spain's Álvaro de Bazán class) and Gibbs & Cox's **"Evolved Design"**, a scaled-down, Australianised **Burke Flight II**. These January 2007 characteristics sheets show the Evolved Design, already named "Hobart class" and wearing pennant 42. It lost.
 
@@ -62,6 +66,6 @@ In the mid-2000s Australia nearly bought an Arleigh Burke. For its **Air Warfare
 </table>
 </div>
 
-**Why it lost.** On paper the Burke was larger and better armed: about **2,200 tonnes** more displacement, 64 cells instead of 48, two helicopters instead of one, and more range. The Chief of Navy reportedly favoured it for its growth margin. But it was still a design **in progress**, while the F100 was already at sea. The government picked the F100 on **20 June 2007** as cheaper, quicker to deliver and less risky; it was projected to cost about A$1 billion less and enter service years earlier. Three Hobart-class destroyers were ordered on 4 October 2007. In the end the programme ran well late and over budget, with HMAS *Hobart* commissioning in September 2017.
+**Why it lost.** On paper the Burke was larger and better armed: about **2,200 tonnes** more displacement (roughly 8,100 against 5,800), 64 cells instead of 48, two helicopters instead of one, and more range. The Chief of Navy reportedly favoured it for its growth margin. But it was still a design **in progress**, while the F100 was already at sea. The government picked the F100 on **20 June 2007** as cheaper, quicker to deliver and less risky; it was projected to cost about A$1 billion less and enter service four years earlier. Three Hobart-class destroyers were ordered on 4 October 2007. In the end the programme ran well late and over budget, with HMAS *Hobart* commissioning in September 2017.
 
 *Part 4 of "Arleigh Burke What-Ifs". This is also the "G&C AWD proposal" box on the [Spruance Family]({{ '/entries/2026-12-02-spruance-family/' | relative_url }}) chart.*

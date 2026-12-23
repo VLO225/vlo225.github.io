@@ -34,10 +34,12 @@ sources:
   - "Robert J. Scott and Kevin E. Moak, [Studies of Helicopter Capable DDG 51 Variants](https://onlinelibrary.wiley.com/authored-by/Scott/Robert+J.), Naval Engineers Journal, vol. 106 no. 5, September 1994 (pages shared by @VLO225)"
   - "Joe Lee Frank III and Frederick T. Daly, [An Arleigh Burke with Helicopters](https://www.usni.org/magazines/proceedings/1992/october/professional-notes), Proceedings, October 1992"
   - "Alan G. Maiorano, [The Right Ship](https://www.usni.org/magazines/proceedings/1994/july/right-ship), Proceedings, July 1994"
+  - "[Arleigh Burke-class destroyer](https://en.wikipedia.org/wiki/Arleigh_Burke-class_destroyer), Wikipedia (Flight III's cancellation and the start of the variant study)"
+checked: 2026-12-23
 ---
 The original Arleigh Burkes had a flight deck but **no hangar**, so they couldn't carry their own helicopters. In the early 1990s the Navy studied how to fix that. A 1994 *Naval Engineers Journal* article by Robert J. Scott and Kevin E. Moak laid out **six ways to add helicopters to a Burke**, Alternatives A to F, each measured against the Flight II design. None was built as drawn; the Navy instead went with **Flight IIA**, with twin hangars, from FY1994.
 
-**The background.** In January 1991 the Chief of Naval Operations ordered a fresh look at future surface combatants ("The Way Ahead"). When its design proved too costly, the Navy chartered the **Destroyer Variant (DDV) Study** to find an affordable Burke variant. *Table 1* from the article shows its ten baselines, from a low-end "DDV 1" (7,820 t, RAM only) to a high-end reference ship (10,600 t, 128 VLS cells, two helicopters, a new integrated electric plant). In December 1991 the study recommended keeping the Burke hull, propulsion and Aegis, and adding hangars for two helicopters.
+**The background.** In January 1991 the Chief of Naval Operations ordered a fresh look at future surface combatants ("The Way Ahead"). When its design proved too costly, the Navy chartered the **Destroyer Variant (DDV) Study** in mid-1991 to find an affordable Burke variant. *Table 1* from the article shows its ten baselines, from a low-end "DDV 1" (7,820 t, RAM only) to a high-end reference ship (10,600 t, 128 VLS cells, two helicopters, a new integrated electric plant). In December 1991 the study recommended keeping the Burke hull, propulsion and Aegis, and adding hangars for two helicopters.
 
 **The six alternatives**, as given in the article (speed and endurance are changes from Flight II):
 

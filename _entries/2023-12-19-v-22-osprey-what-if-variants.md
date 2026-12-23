@@ -25,6 +25,8 @@ milestones:
     text: "US Navy studies an SV-22 anti-submarine Osprey to replace S-3 and SH-2 aircraft"
   - date: "2013-09-05"
     text: "Bell Boeing flight-tests a prototype V-22 aerial refuelling kit with F/A-18 Hornets"
+  - date: "2025"
+    text: "Marine MV-22s reported not to be getting the tanker kit any time soon"
 tags:
   - v-22
   - aircraft
@@ -38,6 +40,9 @@ sources:
   - "[V-22 Osprey Successfully Employed as an Aerial Refueling Tanker](https://www.nationaldefensemagazine.org/articles/2013/9/5/v22-osprey-successfully-employed-as-an-aerial-refueling-tanker), National Defense, September 2013"
   - "[V-22 Aerial Refueling System Should Be Ready For Early F-35 Operations](https://news.usni.org/2015/07/29/davis-v-22-aerial-refueling-system-should-be-ready-for-early-f-35-operations-despite-1-year-delay), USNI News, July 2015"
   - "[Bell–Boeing V-22 Osprey](https://en.wikipedia.org/wiki/Bell%E2%80%93Boeing_V-22_Osprey), Wikipedia, Variants section"
+  - "[MV-22 Osprey Will Not Be Getting Tanker Capability To Refuel F-35Bs](https://www.twz.com/air/mv-22-osprey-will-not-be-getting-tanker-capability-to-refuel-f-35bs), The War Zone, 2025"
+  - "[UK airborne early warning study contracts assigned](https://flightglobal.com/uk-airborne-early-warning-study-contracts-assigned-/36875.article), Flight International (Osprey as a contender)"
+checked: 2026-12-23
 ---
 The V-22 Osprey entered service as a transport, but from the 1980s on Bell Boeing pitched it for almost every naval aviation job: airborne early warning, submarine hunting, attack, aerial refuelling and even a laser gunship. Most never got past brochures and paintings. One, the tanker, came close to reality.
 
@@ -47,7 +52,7 @@ The V-22 Osprey entered service as a transport, but from the 1980s on Bell Boein
 
 **Attack tiltrotor.** A gunship concept with a **new narrow fuselage and tandem cockpit**, but sharing the V-22's wing, nacelles, rotors and tail, in the same way the AH-1Z and UH-1Y share parts. The renders and a 2006 model show a chin gun and stub-mounted weapons.
 
-**Fleet tanker (KV-22 / VARS).** Bell Boeing promoted a **KV-22 fleet aerial refueller** to top up carrier jets. The idea came back as the **V-22 Aerial Refueling System (VARS)**, a roll-on/roll-off kit with a hose and drogue out of the rear ramp. On **5 September 2013** a prototype kit was flight-tested with F/A-18C and F/A-18D Hornets over north Texas (no fuel was passed). The Marine Corps then planned it as a tanker for the F-35B, carrying up to about 10,000 lb of fuel.
+**Fleet tanker (KV-22 / VARS).** Bell Boeing promoted a **KV-22 fleet aerial refueller** to top up carrier jets. The idea came back as the **V-22 Aerial Refueling System (VARS)**, a roll-on/roll-off kit with a hose and drogue out of the rear ramp. On **5 September 2013** a prototype kit was flight-tested with F/A-18C and F/A-18D Hornets over north Texas (no fuel was passed). The Marine Corps then planned it as a tanker for the F-35B, carrying up to about 10,000 lb of fuel. It kept slipping, and in 2025 The War Zone reported that the MV-22 would **not get the tanker kit** any time soon.
 
 **Laser gunship.** A US Air Force slide shows a **modular laser weapon** package (surveillance module, manned control station, laser and beam director, and fluid supply) that could roll into an aircraft like the V-22, installed in under 4 hours and removed in under 1, with a painting of an Osprey firing at a ground target.
 

@@ -12,6 +12,8 @@ milestones:
     text: "BMY Combat Systems wins the Combat Mobility Vehicle (CMV) advanced technology demonstrator contract under Armored Systems Modernization"
   - date: "1992"
     text: "Future Armor Rearm System (FARS) automatic ammunition reloading planned for demonstration at Oak Ridge National Laboratory"
+  - date: "1992-06"
+    text: "The Pentagon ends Armored Systems Modernization; the howitzer and its resupply vehicle carry on"
 tags:
   - us-army
   - armor
@@ -23,6 +25,10 @@ sources:
   - "Army study figures 5–10 comparing current, improved and HFM systems (pages shared by @VLO225)"
   - "Future Armor Rearm System (FARS) and Oak Ridge National Laboratory material (shared by @VLO225)"
   - "BMY Combat Systems, CMV ATTD mission features and performance sheets (shared by @VLO225)"
+  - "[Armored Systems Modernization: Program Inconsistent With Current Threat and Budgetary Constraints](https://www.gao.gov/products/nsiad-91-254), GAO, July 1991 (and its later note on the 1992 termination)"
+  - "[Armored Systems Modernization](https://en.wikipedia.org/wiki/Armored_Systems_Modernization), Wikipedia"
+  - "[Grizzly](https://man.fas.org/dod-101/sys/land/grizzly.htm), Federation of American Scientists"
+checked: 2026-12-23
 ---
 At the end of the Cold War the US Army planned to replace most of its heavy armour with **one family of vehicles on a common chassis**. Under **Armored Systems Modernization (ASM)**, also called Heavy Force Modernization (HFM), a heavy chassis with an advanced 1,500 hp propulsion system (APS) and a lighter "interim medium" chassis would carry a new tank, infantry fighting vehicle, self-propelled gun, ammunition resupply vehicle, anti-tank vehicle and engineer vehicles. With the Soviet threat gone, almost all of it was cancelled. These study pages compare each new vehicle with what the Army had and with an interim upgrade.
 
@@ -93,4 +99,4 @@ FMC's Northern Ordnance Division answered with a new-start design shown as a mod
 
 ## What happened
 
-ASM was cancelled in the early 1990s as budgets fell after the Cold War. Pieces survived elsewhere: the AFAS self-propelled howitzer and FARV resupply vehicle went on as **Crusader** (itself cancelled in 2002), the KEM/hypervelocity-missile line became **LOSAT**, and the CMV's ideas fed the later **Grizzly** breacher and, eventually, the M1150 Assault Breacher Vehicle.
+Congress had wanted the new howitzer before the new tank, and in December 1991 the Army proposed delaying the Block III tank, the Future IFV and the CMV. ASM was then ended in 1992 as budgets fell after the Cold War. The GAO dates the decision to June 1992; Wikipedia gives October. Pieces survived elsewhere: the AFAS self-propelled howitzer and FARV resupply vehicle went on as **Crusader** (itself cancelled in 2002), the KEM/hypervelocity-missile line became **LOSAT**, and the CMV work fed the **Grizzly** breacher, started in 1992 and cancelled in 2001, and, eventually, the M1150 Assault Breacher Vehicle.

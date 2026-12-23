@@ -31,6 +31,7 @@ sources:
   - "[Navy DDG-51 and DDG-1000 Destroyer Programs](https://www.congress.gov/crs-product/RL32109), Congressional Research Service (2012–2015 editions)"
   - "[Interview with Capt. Mark Vandroff, DDG 51 Program Manager](https://www.defensemedianetwork.com/stories/an-interview-with-capt-mark-vandroff-ddg-51-program-manager-peo-ships-naval-sea-systems-command), Defense Media Network, April 2014"
   - "[AMDR Selected Acquisition Report](https://www.globalsecurity.org/military/library/budget/fy2013/sar/06_amdr__december2013_sar.pdf), December 2013"
+checked: 2026-12-23
 ---
 These renders and the model show the **Flight III Arleigh Burke as first imagined around 2010–12**, with its new **Air and Missile Defense Radar (AMDR)** in two parts: four large S-band faces on the deckhouse, plus **three smaller fixed X-band arrays** high on the superstructure. The S-band part became today's SPY-6. The fixed X-band arrays were never built.
 

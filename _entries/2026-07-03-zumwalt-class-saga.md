@@ -122,3 +122,4 @@ Flight III Burke with latest Sewip block will be really chonky
 - **Update, December 2026:** HII announced on 8 December that Zumwalt's conversion at Ingalls was complete. The first missile firing from the ship is planned for 2027.
 - **Update, Michael Monsoor:** the conversion is now scheduled from May 2028 to August 2030, not 2027.
 - **Update, Lyndon B. Johnson:** delivery is expected in 2028. In July 2026 the GAO said its mission systems work, including the missile installation, was 54% complete as of January.
+- **Bath's output:** the fall from about three ships a year to one and a half couldn't be confirmed.
