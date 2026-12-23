@@ -81,6 +81,9 @@ to split its models out (visitors then download only the ships they pick) and re
 The After NFR-90 page is uploaded as a folder. Copy it over `interactives/after-nfr90`, then run
 `python3 -I tools/stamp_after_nfr90.py interactives/after-nfr90` so visitors never get a mix of old and new files.
 
+After updating a ship page, run `python3 -I tools/add_handle.py interactives/<name>/index.html` last. It keeps
+@VLO225 on screen in every view, so screenshots and recordings carry it.
+
 ## Housekeeping
 
 - **Tags**: Pages CMS offers the existing tags as a dropdown. Reuse them where you can; a new tag only joins a topic once it's added to `_data/topics.yml`.
