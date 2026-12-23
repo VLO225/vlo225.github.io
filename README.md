@@ -75,6 +75,9 @@ Put the interactive's HTML file at `interactives/<name>/index.html`, then add an
 The entry page shows the screenshot with a **Launch interactive** button, so the 3D scene only loads
 (and only captures the mouse) when a reader asks for it. There's also an **Open full screen** link.
 
+The frigates page is uploaded as one big file. Run `python3 -I tools/split_frigates.py <file.html> interactives/frigates`
+to split its models out (visitors then download only the ships they pick) and re-apply the site's label and preview fixes.
+
 ## Housekeeping
 
 - **Tags**: Pages CMS offers the existing tags as a dropdown. Reuse them where you can; a new tag only joins a topic once it's added to `_data/topics.yml`.
