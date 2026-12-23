@@ -81,6 +81,9 @@ to split its models out (visitors then download only the ships they pick) and re
 The After NFR-90 page is uploaded as a folder. Copy it over `interactives/after-nfr90`, then run
 `python3 -I tools/stamp_after_nfr90.py interactives/after-nfr90` so visitors never get a mix of old and new files.
 
+If an updated ship page brings back the rolling Phalanx, run `python3 -I tools/fix_spinning_guns.py` on its `index.html`
+(or `app.js` for After NFR-90, after the stamping step). It makes fast guns spin only their barrels.
+
 After updating a ship page, run `python3 -I tools/add_handle.py interactives/<name>/index.html` last. It keeps
 @VLO225 on screen in every view, so screenshots and recordings carry it.
 
