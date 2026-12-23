@@ -78,6 +78,9 @@ The entry page shows the screenshot with a **Launch interactive** button, so the
 The frigates page is uploaded as one big file. Run `python3 -I tools/split_frigates.py <file.html> interactives/frigates`
 to split its models out (visitors then download only the ships they pick) and re-apply the site's label and preview fixes.
 
+The After NFR-90 page is uploaded as a folder. Copy it over `interactives/after-nfr90`, then run
+`python3 -I tools/stamp_after_nfr90.py interactives/after-nfr90` so visitors never get a mix of old and new files.
+
 ## Housekeeping
 
 - **Tags**: Pages CMS offers the existing tags as a dropdown. Reuse them where you can; a new tag only joins a topic once it's added to `_data/topics.yml`.
