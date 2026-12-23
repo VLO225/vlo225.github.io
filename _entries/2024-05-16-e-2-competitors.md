@@ -16,7 +16,7 @@ tags:
 pinned: false
 milestones:
   - date: "1955"
-    text: "Navy issues requirement OS-139 for a carrier-based airborne early warning aircraft to replace the WF-2 Tracer"
+    text: "Navy issues requirement OS-139 for a carrier-based airborne early warning aircraft to follow the WF-2 Tracer, itself still in development"
   - date: "1956"
     text: "Douglas, Fairchild, Grumman, Lockheed and Vought put in designs"
   - date: "1957-03-05"
@@ -31,12 +31,18 @@ sources:
   - "American Aviation Historical Society, AAHS Journal, Fall/Winter 2014 (W2F-1 competition)"
   - "AAHS, W2F-1 standard aircraft characteristics summary"
   - "E-2 Hawkeye programme history, NAVAIR"
-  - "Grumman E-2 Hawkeye, Naval History and Heritage Command"
-  - "US Navy OS/TS requirements thread, Secret Projects forum"
+  - "[E-2C Hawkeye](https://www.history.navy.mil/content/history/museums/nnam/explore/collections/aircraft/e/e-2c-hawkeye0.html), National Naval Aviation Museum"
+  - "[Rivals to the Grumman E-2](https://www.secretprojects.co.uk/threads/8686), Secret Projects forum"
+  - "US Navy OS/TS requirements thread, Secret Projects forum (OS-139)"
+  - "[Grumman E-2 Hawkeye](https://en.wikipedia.org/wiki/Grumman_E-2_Hawkeye) and [Grumman E-1 Tracer](https://en.wikipedia.org/wiki/Grumman_E-1_Tracer), Wikipedia (dates, citing Swanborough and Bowers, and Taylor)"
+checked: 2026-12-23
+corrections:
+  - date: 2026-12-23
+    text: "The Navy wanted an aircraft to follow the WF-2 Tracer, not to replace one in service: the Tracer’s first prototype didn’t fly until December 1956."
 ---
 Another AEW&C competition thread , this time E-2 Competitors
 
-In late 1955 the Navy asked for a carrier airborne early warning plane to replace the WF-2 Tracer. It had to carry a big search radar, fit a carrier and its lifts, and stay on station for hours. Five firms answered. Grumman won on 5 March 1957 with its Design 123, which flew as the W2F-1 and became the E-2A Hawkeye. These are four of the losers.
+In late 1955 the Navy asked for a carrier airborne early warning plane to follow the WF-2 Tracer, which was itself still being developed. It had to carry a big search radar, fit a carrier and its lifts, and stay on station for hours. Five firms answered. Grumman won on 5 March 1957 with its Design 123, which flew as the W2F-1 and became the E-2A Hawkeye. These are four of the losers.
 
 ## Vought Model V-404
 
@@ -69,3 +75,8 @@ This was a Douglas design. Douglas didn't merge with McDonnell until 1967, so in
 ![Colour painting of the Fairchild M-238 in Navy markings, side number 98](/media/e-2-competitors/fairchild-m-238-painting.jpg)
 
 ![Drawing of the Fairchild M-238](/media/e-2-competitors/fairchild-m-238-drawing.jpg)
+
+**Notes**
+
+- **Requirement year:** I use 1955. Some histories date the requirement to 1956, when it was tied to the new Naval Tactical Data System.
+- **Was Grumman's the best design?** George Spangenberg, who ran the Navy's evaluation division, later said Vought had made the better proposal. That is one man's recollection, quoted on the Secret Projects forum.

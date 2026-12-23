@@ -28,16 +28,23 @@ milestones:
   - date: "1969-06"
     text: "USAF reviews the full-size Douglas DC-8-62 AWACS mock-up with its rotodome"
   - date: "1970-07"
-    text: "Boeing wins with the 707-320, a first-phase contract worth about $170 million"
+    text: "Boeing wins with the 707-320"
   - date: "1972-10"
     text: "Westinghouse radar picked over Hughes after the fly-off on the EC-137D test jets"
   - date: "1977-03"
     text: "First E-3A delivered to the 552nd Airborne Warning and Control Wing"
 sources:
   - "[AWACS](https://www.airandspaceforces.com/article/0302awacs/), Air & Space Forces Magazine, March 2002"
-  - "[The Eyes Have It](https://www.airandspaceforces.com/article/0915awacs/), Air & Space Forces Magazine, September 2015"
-  - "Mike Hurst, Airborne Early Warning, 1983 (Boeing 747 AWACS study and its link to the E-4)"
+  - "[Opposing AWACS](https://airandspaceforces.com/article/opposing-awacs), Air Force Magazine, September 2015"
+  - "Mike Hirst, Airborne Early Warning: Design, Development and Operations, Osprey, 1983 (Boeing 747 AWACS study and its link to the E-4)"
   - "SOR 206: E-3 AWACS competitors thread, Secret Projects forum"
+  - "Greg Goebel, [Special-Mission 707s: E-3 Sentry](https://airvectors.net/avb707_2.html), AirVectors (TF34 plan, radar contest)"
+checked: 2026-12-23
+corrections:
+  - date: 2026-12-23
+    text: "The author of Airborne Early Warning is Mike Hirst, not Hurst."
+  - date: 2026-12-23
+    text: "Removed a $170 million value for Boeing’s 1970 contract, because I couldn’t find a source for it. One source link was dead and had the wrong title; it now goes to the right article."
 ---
 Competitors for the E-3 Sentry Program
 
@@ -57,7 +64,7 @@ Boeing's entry put the radar in a rotating dome on struts above a 707-320. At th
 
 ## 747 Proposal ( Supposedly it had E-4 Command and Control Facilities)
 
-Boeing also studied a 747 version. Its extra room let it carry a command-and-control suite on top of the warning radar. Mike Hurst's *Airborne Early Warning* (1983) says this was later picked up again as the E-4 airborne command post. The 747 AWACS itself was never built, so read the E-4 link as how it was later described, not as a confirmed lineage.
+Boeing also studied a 747 version. Its extra room let it carry a command-and-control suite on top of the warning radar. Mike Hirst's *Airborne Early Warning* (1983) says this was later picked up again as the E-4 airborne command post. The 747 AWACS itself was never built, so read the E-4 link as how it was later described, not as a confirmed lineage.
 
 ![Model of a Boeing AWACS with rotodome in U.S. Air Force markings](/media/e-3-competitors/boeing-747-awacs-model.jpg)
 
@@ -78,3 +85,8 @@ Douglas was Boeing's real rival, and it stayed in to the end. It had pitched a r
 Lockheed offered the C-141 StarLifter, with the radar in a rotodome above the high wing. It left the competition in July 1966, long before the 1968 request for proposals.
 
 ![Drawing of the Lockheed C-141 AWACS with a rotodome above the fuselage](/media/e-3-competitors/lockheed-c-141-awacs.jpg)
+
+**Notes**
+
+- **When the programme office opened:** Air Force Magazine has printed two dates. Its 2002 article gives 22 December 1965, used here. Its 2015 article says 1967, at Hanscom.
+- **Lockheed's entry:** the 2015 article and most histories say C-141. The 2002 article names the older EC-121 instead.

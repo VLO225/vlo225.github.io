@@ -37,6 +37,11 @@ milestones:
 sources:
   - "Marcelle Size Knaack, Post-World War II Bombers, 1945–1973, Office of Air Force History, 1988"
   - "[B-2 Spirit](https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104482/b-2-spirit/), U.S. Air Force fact sheet"
+  - "[The B-52’s First Flight: From Future Failure to Living Legend](https://www.aflcmc.af.mil/NEWS/Article/4461027/the-b-52s-first-flight-from-future-failure-to-living-legend), Air Force Life Cycle Management Center, April 2026"
+  - "Mark D. Mandeles, [The Development of the B-52 and Jet Propulsion](https://media.defense.gov/2017/Apr/07/2001728465/-1/-1/0/B_0038_MANDELES_B_52_JET_PROPULSION.PDF), Air University Press"
+  - "[B-58 Hustler: origins](https://www.b-58.com/history_origin.php), b-58.com (GEBO II, MX-1626 and MX-1964)"
+  - "[This is what Lockheed’s stealth bomber would have looked like](https://www.twz.com/this-is-what-lockheeds-stealth-bomber-would-have-looked-like), The War Zone (Senior Peg)"
+checked: 2026-12-23
 ---
 ATB evolution and competitors
 
@@ -101,3 +106,8 @@ Boeing's Model 462 of 1946 was a straight-wing turboprop. Over two years it grew
 ![B-52 evolution (2): Model 464-49, Model 464-67 (XB-52 and YB-52) and the B-52A](/media/bomber-evolution/b-52-evolution-2.jpg)
 
 ![Boeing Models 462, 464-29, 464-35, 464-49, 464-67 (XB-52 and YB-52) and 464-201 (B-52A)](/media/bomber-evolution/b-52-models.jpg)
+
+**Notes**
+
+- **The Dayton weekend:** the Air Force's own history says Boeing's team didn't design the jet B-52 from nothing that weekend (22–25 October 1948). They drew on years of company work, mainly the B-47 and XB-55, and came back with a 33-page proposal.
+- **The ATB finalists** were Northrop (with Boeing) and Lockheed (with Rockwell). I couldn't find a published source for the McDonnell Douglas ATB shape in the line drawings, so treat that one as unconfirmed.

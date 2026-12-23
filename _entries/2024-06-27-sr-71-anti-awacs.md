@@ -25,11 +25,14 @@ milestones:
   - date: "1982-11"
     text: "Lockheed SR-71I version: APG-65 radar and four AIM-120s, anti-bomber as a second role, seven jets to be modified"
   - date: "1990-01"
-    text: "USAF retires the SR-71; none of the interceptor studies went ahead"
+    text: "USAF retires the SR-71 (a few flew again from 1995 to 1998); none of the interceptor studies went ahead"
 sources:
-  - "Scott Lowther, Origins and Evolution: Lockheed SR-71 Blackbird (via [The Aviation Geek Club](https://theaviationgeekclub.com/))"
-  - "Lockheed A-12 and SR-71 projects thread, Secret Projects forum"
+  - "Scott Lowther, [Lockheed SR-71 Blackbird: Origins and Evolution](https://mortonsbooks.co.uk/product/view/productCode/5603), Mortons, 2021 (via The Aviation Geek Club)"
+  - "[Lockheed A-12 and SR-71 projects](https://www.secretprojects.co.uk/threads/lockheed-a-12-and-sr-71-projects.3780/post-2168), Secret Projects forum (the 1980 and 1982 versions)"
   - "[SR-71 / SENIOR CROWN](https://irp.fas.org/program/collect/sr-71.htm), Federation of American Scientists"
+  - "[SR-71 fact sheet](https://www.nasa.gov/centers/dryden/pdf/495839main_FS-030_SR-71.pdf), NASA Dryden (retirement and reactivation)"
+  - "[Kincheloe Air Force Base](https://en.wikipedia.org/wiki/Kincheloe_Air_Force_Base), Wikipedia (closure)"
+checked: 2026-12-23
 ---
 SENIOR CROWN was a project give Sr-71 AAM's to be used anti-AEW&C role , some interesting details on that
 
@@ -80,3 +83,8 @@ Another slide has the Soviet AWACS detecting a 2 m² SR-71. That is a rare state
 ## What came after
 
 Lockheed came back to it in November 1982 with a newer version. It swapped in the F/A-18's **APG-65** radar and four **AIM-120 AMRAAMs**, added bomber interception as a second role, and planned to convert seven jets. Neither version was built. An earlier 1976 study, the SR-71(Bx), had looked at the Blackbird carrying AGM-69 SRAMs.
+
+**Notes**
+
+- **Kincheloe:** the base in Michigan had closed in 1977, three years before the briefing. The slide doesn't explain why the tankers fly from there.
+- **How solid this is:** the slides are the main evidence for the 1980 study. The 1982 version rests on Lowther's book and forum posts by people who have seen the papers. I found no official Air Force history that covers either one.

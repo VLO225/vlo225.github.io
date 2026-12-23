@@ -45,6 +45,8 @@ sources:
   - "Michael W. Hankins, [Selling the Fighter Pilot's Dream Machines: The F-15 and F-16 in the Public Eye](https://repository.si.edu/server/api/core/bitstreams/47b3ed88-ac8e-43e7-81a4-53ac6893c5a1/content), Smithsonian, 2021"
   - "[McDonnell Douglas F-15 Eagle](https://f-15.nl/hist.html), f-15.nl"
   - "Fairchild Hiller image first shared by [@MassiasThanos](https://x.com/MassiasThanos), 11 May 2024"
+  - "[1965–1969 FX competition, general topic](https://www.secretprojects.co.uk/threads/1965-1969-fx-competition-general-topic.14895/post-3917), Secret Projects forum (firms sent the 1968 request)"
+checked: 2026-12-23
 ---
 This lead me down to a rabbit hole and I have to say the designs that were made were straight out of Ace Combat lol.
 
@@ -125,3 +127,7 @@ The family tree converges on a **fixed wing with fuselage-mounted twin engines**
 ![McDonnell Douglas F-15 proposal model with a cruise drag reduction chart: proposal July 1969 vs final April 1971](/media/f-x-competitors/mcdonnell-proposal-drag.jpg)
 
 For the fighter competition before this one, see [the TF(X) competitors](/entries/2024-03-17-tfx-competitors/).
+
+**Notes**
+
+- **Who was sent the 1968 request:** sources differ. A list from the time names LTV (Vought) among the eight firms. The Air Force's own history doesn't mention it, and lists Boeing, Lockheed, Grumman and Northrop as the four firms that had worked on the F-X but didn't bid.

@@ -19,13 +19,13 @@ tags:
   - f-15
 pinned: false
 sources:
-  - "White House, Peace Through Strength: Operation Epic Fury Crushes Iranian Threat as Ceasefire Takes Hold (8 Apr 2026)"
-  - "Congressional Research Service, U.S. Aircraft Combat Losses in Operation Epic Fury, IN12692 (May and Oct 2026)"
-  - "DoD Lead Inspector General, Operation Epic Fury report to Congress, Apr–Jun 2026 (Sep 2026)"
+  - "White House, [Peace Through Strength: Operation Epic Fury Crushes Iranian Threat as Ceasefire Takes Hold](https://whitehouse.gov/releases/2026/04/peace-through-strength-operation-epic-fury-crushes-iranian-threat-as-ceasefire-takes-hold) (8 Apr 2026)"
+  - "Congressional Research Service, [U.S. Aircraft Combat Losses in Operation Epic Fury](https://www.everycrsreport.com/reports/IN12692.html), IN12692 (May and Oct 2026)"
+  - "DoD Lead Inspector General, [Operation Epic Fury report to Congress](https://www.dodig.mil/reports.html/Article/4600623/operation-epic-fury-oef/), Apr–Jun 2026 (Sep 2026)"
   - "CENTCOM press releases (2 Mar, 12 Mar and 5 Apr 2026)"
-  - "Gen. Ken Wilsbach, keynote at AFA Air, Space & Cyber Conference (14 Sep 2026), via Air & Space Forces Magazine"
+  - "Gen. Ken Wilsbach, keynote at AFA Air, Space & Cyber Conference (14 Sep 2026), via [Air & Space Forces Magazine](https://www.airandspaceforces.com/wilsbach-airmen-epic-fury-battlefield-promotions-dude-44-rescue/)"
   - "Air & Space Forces Magazine, WORLD: Epic Fury (2 Apr 2026)"
-  - "GAO, Operation Desert Storm: Evaluation of the Air Campaign, NSIAD-97-134 (1997)"
+  - "GAO, [Operation Desert Storm: Evaluation of the Air Campaign](https://www.gao.gov/products/NSIAD-97-134), NSIAD-97-134 (1997)"
   - "Gulf War Air Power Survey, vol. V, Statistical Compendium (1993)"
   - "OSD GulfLINK, Fast Facts about Operation Desert Shield/Desert Storm"
 milestones:
@@ -45,6 +45,7 @@ milestones:
     text: "Two MC-130Js destroyed by US forces in Iran after the crew rescue"
   - date: "2026-04-07"
     text: "Ceasefire after 38 days"
+checked: 2026-12-23
 ---
 Two charts comparing Operation Epic Fury with the last large US air campaign in the Gulf, Desert Storm in 1991. One shows how hard each aircraft was worked, and the other how many aircraft were lost per 10,000 sorties.
 
@@ -65,3 +66,7 @@ Not counted: four AH-6 Little Birds destroyed during the rescue, about two dozen
 - Epic Fury destroyed: 8 crewed fixed-wing aircraft up to the ceasefire, not 14. My 14 included helicopters, two of them lost after 7 April.
 - Epic Fury damaged: 8, not 3.
 - Desert Storm air-to-air losses: one, not zero. Lt Cdr Scott Speicher's F/A-18 was downed by a MiG-25; the 1991 DoD count listed none. Desert Storm damaged: 43, not about 40.
+
+**Notes**
+
+- **Later losses:** these charts stop at the 7 April ceasefire. The Congressional Research Service list, updated on 5 October 2026, runs to 81 aircraft lost or damaged since 28 February, drones and helicopters included. At least 45 of them are MQ-9s. It also adds eight F-15s lightly damaged and an A-10 severely damaged in a strike on Muwaffaq Salti Air Base in Jordan on 9–10 September.

@@ -11,17 +11,12 @@ tags:
   - iran
 pinned: false
 sources:
-  - TankerTrackers
-  - Kpler
-  - Vortexa
-  - Wood Mackenzie
-  - IEA
-  - EIA
-  - S&P Global
-  - Reuters
-  - Bloomberg
-  - Al Jazeera
-  - WSJ
+  - "TankerTrackers, [post of 5 September 2026](https://x.com/TankerTrackers/status/2096414586933035424): August total, May trough and the 18.5 mb/d baseline"
+  - "[Middle East crude exports down 39% from early-2026 baseline](https://www.iranintl.com/en/202609067821), Iran International, 6 September 2026 (the TankerTrackers figures and the seven countries they cover)"
+  - "Kpler, [How Mideast Gulf crude exports returned to pre-war levels](https://www.kpler.com/blog/explainer-how-mideast-gulf-crude-exports-returned-to-pre-war-levels), data as of 29 September 2026"
+  - "[Saudi Arabia restarts East-West oil pipeline, sources say](https://www.koreatimes.co.kr/world/20260923/saudi-arabia-restarts-east-west-oil-pipeline-sources-say), Reuters via The Korea Times, 23 September 2026"
+  - "[Saudi Arabia Restores Key Pipeline to Half Its Capacity](https://www.rigzone.com/news/wire/saudi_arabias_key_oil_pipeline_starts_exports-28-sep-2026-184718-article/), Bloomberg via Rigzone, 28 September 2026"
+  - "Vortexa, Wood Mackenzie, IEA, EIA, S&P Global, Al Jazeera and WSJ figures as printed on the chart"
 milestones:
   - date: "2026-02-28"
     text: "Iran war begins; the IRGC shuts the Strait of Hormuz"
@@ -41,6 +36,7 @@ milestones:
     text: "Drones launched from Iraq hit Saudi East-West pipeline pumping stations (10–13 Sep); Yanbu loadings halted"
   - date: "2026-09-22"
     text: "Saudi East-West pipeline restarts at a reduced rate"
+checked: 2026-12-23
 ---
 Middle East crude exports by all routes combined (Strait of Hormuz, pipeline bypasses, and dark or ship-to-ship transfers) from the start of the Iran war to 28 September 2026, compared across trackers. Whiskers show the range of values reported by different sources.
 
@@ -63,3 +59,9 @@ Middle East crude exports by all routes combined (Strait of Hormuz, pipeline byp
 - **Outlook:** Wood Mackenzie assumes transit normalises in January 2027; S&P Global sees 10–16 mb/d monthly through 2027; the EIA expects a gradual rise.
 
 *Trackers use different country scopes and definitions, so the series are not strictly like-for-like. The Kpler June value is derived from its reported month-on-month changes, and Kpler September is preliminary. Data as of 28 September 2026.*
+
+**Notes**
+
+- **Kpler's September figure now looks far too low.** The chart shows Kpler's month-to-date estimate of 12.8 mb/d. A day after the chart, Kpler said at least 16.5 mb/d had left the Gulf region between 1 and 28 September *without counting Iran*, which matched its pre-war average for those countries. The two figures don't cover exactly the same exporters, but the recovery was much stronger than the chart suggests.
+- **Early estimates tend to rise.** Many tankers cross Hormuz with their trackers off, so the data firms often add barrels weeks later. Treat the last points on any of these charts as a floor.
+- **How the TankerTrackers totals were worked out:** its post gives the baseline (18.5 mb/d), the percentage drops and the deficits (12.4 mb/d in May, 7.2 in August). The 6.1 and 11.3 mb/d on the chart are the baseline minus those deficits.
