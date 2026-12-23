@@ -11,7 +11,7 @@ milestones:
   - date: "2003-12"
     text: "MDA awards the Kinetic Energy Interceptor (KEI) development contract"
   - date: "2009-05"
-    text: "Kinetic Energy Interceptor cancelled after cost growth and booster test failures"
+    text: "Kinetic Energy Interceptor cancelled over technical problems and cost"
   - date: "2012-09"
     text: "National Research Council recommends GMD-E, a smaller two-stage interceptor built from KEI motors, to fix US homeland missile defence"
 tags:
@@ -25,6 +25,11 @@ sources:
   - "[Boost-Phase Missile Defense](https://missilethreat.csis.org/wp-content/uploads/2022/07/220624_Williams_BoostPhase_MissileDefense.pdf), CSIS, 2022"
   - "[Missile Defense 2020](https://missilethreat.csis.org/wp-content/uploads/2017/04/170406_Karako_MissileDefense2020_Web.pdf), CSIS, 2017, on transportable GBIs"
   - "[MDA FY2010 budget justification, Interceptors](https://comptroller.war.gov/Portals/45/Documents/defbudget/fy2010/budget_justification/pdfs/03_RDT_and_E/Vol_2_MDA/PE-0603886C-Interceptors.pdf)"
+  - "[Next-Generation Interceptor contract coverage](https://news.yahoo.com/tech/lockheed-chosen-build-homeland-missile-015704980.html), Yahoo News, April 2024"
+checked: 2026-12-23
+corrections:
+  - date: 2026-12-23
+    text: "The Missile Defense Agency estimated the Kinetic Energy Interceptor at $75 million each in 2009. The entry had said costs were heading past $50 million."
 ---
 America's homeland missile defence, **Ground-based Midcourse Defense (GMD)**, uses big three-stage Ground-Based Interceptors (GBIs) in silos in Alaska and California. Over the years there were several attempts to do it differently: a mobile high-acceleration interceptor, a GBI that could be trucked anywhere, and a smaller, faster replacement. None was built.
 
@@ -35,7 +40,7 @@ KEI began as a **boost-phase** interceptor, fast enough to hit an ICBM while its
 - **A mobile launcher** with **2 interceptors**, an Oshkosh M1070 HET tractor and 4-axle trailer, transportable by C-17 and road-mobile in the US and NATO.
 - **Mobile command and control** (C2BMC), with a direct satellite infrared downlink, nuclear hardening, and C-17 transport.
 
-A common all-up round in its canister could go into a **ship's launcher or a land erector**. The mission was widened in 2004 to ascent and midcourse intercepts too. But booster case failures, nozzle and avionics problems, and unit costs heading past **$50 million** led to its **cancellation in 2009**, just before the first booster flight test.
+A common all-up round in its canister could go into a **ship's launcher or a land erector**. The mission was widened in 2004 to ascent and midcourse intercepts too. But booster case failures, nozzle and avionics problems, and an estimated cost of **$75 million** per interceptor led to its **cancellation in 2009**, just before the first booster flight test.
 
 ![KEI mobile launcher, fire control and communications, and interceptor in canister](/media/gmd-what-ifs/kei-components.jpg)
 
@@ -69,4 +74,4 @@ A 2012 National Research Council report called the existing GMD system seriously
 
 ![Evolved interceptor fly-out trajectories](/media/gmd-what-ifs/evolved-trajectories.jpg)
 
-**What happened.** None of the three was adopted. MDA instead added more silo-based GBIs, pursued the Redesigned and then Multi-Object Kill Vehicles, and is now building the **Next Generation Interceptor**.
+**What happened.** None of the three was adopted. MDA instead added more silo-based GBIs, worked on the Redesigned and Multi-Object Kill Vehicles (the first was cancelled in August 2019), and is now developing the **Next Generation Interceptor**. Lockheed Martin was chosen to build it in April 2024.

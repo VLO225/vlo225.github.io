@@ -35,6 +35,7 @@ sources:
   - "[Sa'ar 6 Corvette: Background](https://www.globalsecurity.org/military/world/israel/afcon.htm), GlobalSecurity.org"
   - "Northrop Grumman Shipbuilding characteristics sheets, August and September 2008"
   - "Euronaval 2008 model photos: Mike Colombaro (as credited on the images)"
+checked: 2026-12-23
 ---
 USN/Industry cooking FFG designs (1990's). These are US Navy briefing slides on small-combatant concepts from the 1990s, two general studies and two versions of a frigate for Saudi Arabia, followed by two export designs Northrop Grumman showed in 2008. None were built.
 

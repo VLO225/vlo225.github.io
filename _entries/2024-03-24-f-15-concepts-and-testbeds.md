@@ -38,6 +38,8 @@ milestones:
     text: "First flight with the 2-D vectoring/reversing nozzles"
   - date: "1991-08-12"
     text: "Last S/MTD flight; the jet later becomes NASA's F-15 ACTIVE"
+  - date: "2009-01-30"
+    text: "Last flight of 71-0290, the S/MTD and ACTIVE jet"
   - date: "1996-11"
     text: "Flight International: McDonnell Douglas weighs a tailless, stealthy F-15 for South Korea's F-X"
 sources:
@@ -56,6 +58,8 @@ sources:
   - "[F-15 Eagle Chin Pod Update](http://aviationarchives.blogspot.com/2015/07/f-15-eagle-chin-pod-update.html), Aviation Archives, 2015 (note from MDC aerodynamicist Jack Abercrombie)"
   - "[McDonnell Douglas F-15 Eagle: variants](https://f-15.nl/hist.html), f-15.nl"
   - "[F-15 Origins & Variants](http://www.airvectors.net/avf15_1.html), Air Vectors"
+  - "[McDonnell Douglas F-15 STOL/MTD](https://en.wikipedia.org/wiki/McDonnell_Douglas_F-15_STOL/MTD), Wikipedia (retirement)"
+checked: 2026-12-23
 ---
 Some fancy F-15 test aircraft and concepts. A few of these actually flew (the **STOL/MTD**, the **chin pod** jet and the **Peek Eagle** recce demonstrator); the rest stayed as models, paintings and brochure drawings.
 
@@ -76,7 +80,7 @@ What became of it:
 - In **October 1984** the Air Force Flight Dynamics Laboratory contracted McDonnell Douglas for the **STOL/Maneuver Technology Demonstrator (S/MTD)**, nicknamed *Agile Eagle*. The goal was to land on a wet runway **1,500 ft long and 50 ft wide**, at night, in bad weather, in a 30-knot crosswind, with no help from the ground.
 - The first two-seat F-15B, **71-0290**, got canards made from F/A-18 tailplanes, fly-by-wire controls, tougher landing gear and a LANTIRN landing aid. It first flew in this form on **7 September 1988**, and with **Pratt & Whitney 2-D vectoring/reversing nozzles** on **16 May 1989**.
 - By the last flight on **12 August 1991** it had landed in **1,650 ft**, against about 7,500 ft for a standard F-15, and rotated for take-off at 42 mph. The nozzle work fed into the F-22's F119. The thrust reversers were dropped from the ATF requirement.
-- NASA took the jet in 1993 and flew it as **F-15 ACTIVE** with round pitch/yaw vectoring nozzles from 1996, then for the IFCS programme until 2008.
+- NASA took the jet in 1993 and flew it as **F-15 ACTIVE** with round pitch/yaw vectoring nozzles from 1996, then for the IFCS programme until 2008. It made its last flight on 30 January 2009.
 
 ## Advanced F-15
 

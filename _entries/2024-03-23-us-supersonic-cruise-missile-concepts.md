@@ -37,6 +37,11 @@ sources:
   - "[Boeing, U.S. Navy to Demo Future Ramjet Missile Technology](https://boeing.mediaroom.com/news-releases-statements?item=130757), Boeing, October 2020"
   - "[Low Cost Missile System (LCMS) Fasthawk quick brief](https://man.fas.org/dod-101/sys/smart/docs/LCMS_QUICK_BRF.pdf), Naval Air Warfare Center China Lake, 1997 (via FAS)"
   - "[Boeing Wins $8 Million Contract To Develop Next-Generation Missile](https://boeing.mediaroom.com/1997-03-25-Boeing-Wins-8-Million-Contract-To-Develop-Next-Generation-Missile), Boeing, March 1997"
+  - "[Lockheed Martin Completes Proof Testing of RATTLRS Vehicle](https://news.lockheedmartin.com/2007-09-28-Lockheed-Martin-Completes-Proof-Testing-of-RATTLRS-Vehicle), Lockheed Martin, September 2007"
+checked: 2026-12-23
+corrections:
+  - date: 2026-12-23
+    text: "In Fasthawk's design the fuel tank wrapped around the air duct in the body, not around the ramjet, which was at the tail."
 ---
 Modern US supersonic cruise missile and anti-ship missile concepts. For most of the last thirty years the US bet on **subsonic, stealthy** missiles like Tomahawk and LRASM, while Russia, China and India built fast ones. But the Navy kept studying **supersonic** alternatives. None of these four reached service.
 
@@ -48,7 +53,7 @@ Modern US supersonic cruise missile and anti-ship missile concepts. For most of 
 
 ![ONR slide: RATTLRS flight demonstration objectives and air, ship and submarine launch versions](/media/us-supersonic-missiles/rattlrs-02-program.jpg)
 
-The ONR slide sets out the goals: a missile for **air, ship (VLS) and submarine launch**, under **$600,000 a round** for a buy of 2,500. By FY2008 it was to fly at **Mach 3+ for more than five minutes**, and by FY2010 reach **Mach 4+ with 15+ minutes of cruise**. The ship and submarine versions would carry a 750 lb payload; the air-launched one 500 lb. A 2006 sled test delivered both submunitions and an inert 500 lb penetrator at supersonic speed, and the engine ran on the test stand in 2009, but the full vehicle never flew.
+The ONR slide sets out the goals: a missile for **air, ship (VLS) and submarine launch**, under **$600,000 a round** for a buy of 2,500. By FY2008 it was to fly at **Mach 3+ for more than five minutes**, and by FY2010 reach **Mach 4+ with 15+ minutes of cruise**. The ship and submarine versions would carry a 750 lb payload; the air-launched one 500 lb. A 2006 sled test delivered both submunitions and an inert 500 lb penetrator at supersonic speed, and the engine ran on the test stand in 2009, but we found no record of the full vehicle flying. Its first flight had slipped from late 2007 to early 2008.
 
 ![RATTLRS test vehicle on a ground handling cart](/media/us-supersonic-missiles/rattlrs-03-on-cart.jpg)
 
@@ -66,7 +71,7 @@ It didn't last. In **January 2012** DARPA dropped LRASM-B to put everything into
 
 ## SPEAR
 
-**SPEAR** (Supersonic Propulsion Enabled Advanced Ramjet) is the newest of the four: a ramjet demonstrator for the F/A-18E/F, co-developed by Boeing and the Naval Air Warfare Center Weapons Division under a **$30 million** contract from October 2020. The aim was an anti-ship-sized missile that gives the Super Hornet more range and a better chance of getting through modern ship defences, with a flight demonstration planned for around 2022–23.
+**SPEAR** (Supersonic Propulsion Enabled Advanced Ramjet) is the newest of the four: a ramjet demonstrator for the F/A-18E/F, co-developed by Boeing and the Naval Air Warfare Center Weapons Division under a **$30 million** contract from October 2020. The aim was an anti-ship-sized missile that gives the Super Hornet more range and a better chance of getting through modern ship defences, with a first flight planned for late 2022. We found no public report that it happened.
 
 ![Artwork of F/A-18 Super Hornets launching SPEAR ramjet missiles](/media/us-supersonic-missiles/spear-super-hornet.jpg)
 
@@ -76,6 +81,6 @@ Another one, kinda old. **Fasthawk**, or the Low Cost Missile System, came out o
 
 ![China Lake briefing slide on the Low Cost Missile System (LCMS) Fasthawk](/media/us-supersonic-missiles/fasthawk-01-briefing.jpg)
 
-The cutaway shows how simple it tried to be: **no wings or fins**. An axisymmetric nose inlet (the briefing compares it to the SR-71's) feeds a ramjet wrapped in an annular fuel tank, and the missile steers by **bending its body**, swivelling the whole ramjet section with thrust-vector control. A slip-out booster gets it up to ramjet speed. It was cancelled in 1999 for cost growth and lack of a programme to move into.
+The cutaway shows how simple it tried to be: **no wings or fins**. An axisymmetric nose inlet (the briefing compares it to the SR-71's) feeds air back through the body, past a ring-shaped fuel tank, to a ramjet at the tail, and the missile steers by **bending its body**, swivelling the whole ramjet section with thrust-vector control. A slip-out booster gets it up to ramjet speed. It was cancelled in 1999 for cost growth and lack of a programme to move into.
 
 ![Fasthawk cutaway: axisymmetric inlet, annular fuel tank, warhead, thrust vector control, ramjet and slip-out booster](/media/us-supersonic-missiles/fasthawk-02-cutaway.jpg)

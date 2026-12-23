@@ -31,12 +31,15 @@ sources:
   - "Jeffrey A. Drezner and Robert S. Leonard, [Innovative Development: Global Hawk and DarkStar, Flight Test in the HAE UAV ACTD Program](https://www.rand.org/content/dam/rand/pubs/monograph_reports/2007/MR1475.pdf), RAND MR-1475"
   - "[Second DarkStar UAV completes test flight](https://irp.fas.org/news/1998/06/n19980630_980963.html), Air Force News, 30 June 1998"
   - "[Lockheed Martin/Boeing RQ-3 DarkStar](http://www.designation-systems.net/dusrm/app2/q-3.html), Directory of U.S. Military Rockets and Missiles"
+  - "[RQ-3A Dark Star](https://museumofflight.org/aircraft/lockheed-martin-rq-3a-dark-star), The Museum of Flight"
+  - "[Lockheed-Martin RQ-3 DarkStar](https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/195774/lockheed-martin-rq-3-darkstar/), National Museum of the US Air Force"
+checked: 2026-12-23
 ---
 RQ-3 DarkStar
 
 DarkStar was the stealthy half of DARPA's 1990s high-altitude endurance UAV programme. The conventional half, Tier II Plus, became the Global Hawk. DarkStar, the "Tier III Minus", was built by Lockheed Martin's Skunk Works and Boeing. It was meant to slip into defended airspace and loiter there, with low observability doing the work that range and altitude did for Global Hawk.
 
-The first aircraft flew in March 1996 and crashed on its second flight a month later. A second, modified aircraft flew in 1998, but the programme was cancelled in January 1999 on cost and performance. It was designated RQ-3A in January 1997, between the crash and the return to flight.
+The first aircraft flew in March 1996 and crashed on its second flight a month later. A second, modified aircraft flew in 1998, but the programme was cancelled in January 1999 on cost and performance. Two more were built but never flew. The one that flew in 1998 and the other two are now in museum collections: the National Museum of the US Air Force, the Museum of Flight in Seattle and the Smithsonian (sources disagree on which is where). It was designated RQ-3A in January 1997, between the crash and the return to flight.
 
 ![Lockheed Martin / Boeing Tier III Minus UAV in flight](/media/rq-3-darkstar/tier-iii-minus-flight.jpg)
 

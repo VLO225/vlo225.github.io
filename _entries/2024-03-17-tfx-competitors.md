@@ -29,6 +29,8 @@ milestones:
     text: "McNamara awards the TFX to General Dynamics, overruling a fourth military recommendation for Boeing"
   - date: "1963"
     text: "McClellan subcommittee opens its investigation of the award"
+  - date: "1968-07-19"
+    text: "Stop-work order ends the Navy's F-111B"
 sources:
   - "Walter S. Poole, [Adapting to Flexible Response, 1960–1968](https://www.govinfo.gov/content/pkg/GOVPUB-D-PURL-gpo174979/pdf/GOVPUB-D-PURL-gpo174979.pdf), History of Acquisition in the Department of Defense vol. II, OSD Historical Office, 2013"
   - "[TFX Hearings: Zuckert memorandum and industry testimony](https://library.cqpress.com/cqalmanac/document.php?id=cqal63-1315404), CQ Almanac 1963"
@@ -36,6 +38,7 @@ sources:
   - "[The Aircraft that Couldn't](https://www.usni.org/magazines/naval-history-magazine/2004/june/aircraft-couldnt), Naval History, June 2004"
   - "Mark A. Lorell and Hugh P. Levaux, [The Cutting Edge: A Half Century of U.S. Fighter Aircraft R&D](https://www.rand.org/content/dam/rand/pubs/monograph_reports/1998/MR939.pdf), RAND MR-939, 1998"
   - "[F-111: The Memorandum of September 1 and Source Selection](https://www.globalsecurity.org/military/systems/aircraft/f-111-source-selection.htm), GlobalSecurity.org"
+checked: 2026-12-23
 ---
 In 1961 Defense Secretary Robert McNamara ordered the Air Force and Navy to share one new jet: the **TFX** (Tactical Fighter Experimental), a swing-wing aircraft meant to be both a long-range Air Force strike fighter and a Navy fleet-defence fighter. Six proposals came in on 6 December 1961, from **Boeing, Lockheed, North American, Republic (teamed with Chance Vought), General Dynamics (teamed with Grumman) and McDonnell (teamed with Douglas)**. General Dynamics won, and its design became the F-111. These photos show some of the designs that lost.
 

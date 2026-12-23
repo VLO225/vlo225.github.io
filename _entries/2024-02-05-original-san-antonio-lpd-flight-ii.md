@@ -14,6 +14,11 @@ gallery:
   - /media/lpd-flight-ii/bmd-3face-30db.jpg
 year: 2013
 era: "early 2010s · HII LPD Flight II proposals"
+milestones:
+  - date: "2013-04-08"
+    text: "HII unveils its missile-defence ship model, based on the San Antonio hull, at Sea-Air-Space"
+  - date: "2014-10-14"
+    text: "Navy secretary signs the memo making an LPD-17-based design the preferred LX(R)"
 tags:
   - usn
   - amphibious
@@ -23,6 +28,10 @@ tags:
 pinned: false
 sources:
   - "Huntington Ingalls Industries, \"How many ships can one ship be?\" poster, LPD Flight II infographic, and BMD Ship characteristics sheets (shared by @VLO225)"
+  - "[Introducing the Ballistic Missile Defense Ship](https://aviationweek.com/defense/introducing-ballistic-missile-defense-ship), Aviation Week, 2013"
+  - "[Hull Based on San Antonio Design is Navy's Preferred Option for Next Generation Amphib](https://news.usni.org/2014/10/20/memo-hull-based-san-antonio-design-navys-preferred-option-next-generation-amphib), USNI News, October 2014"
+  - "[HII's LPD-based Future Surface Combatant concept](https://www.armyrecognition.com/archives/archives-naval-defense/naval-defense-2017/hii-s-lpd-based-future-surface-combatant-concept-could-replace-ticonderoga-class-cruisers), Army Recognition, 2017"
+checked: 2026-12-23
 ---
 In the early 2010s **Huntington Ingalls Industries (HII)** marketed an "LPD Flight II": a simplified version of the **San Antonio (LPD-17)** amphibious ship as a **common hull** for five roles: **amphibious warfare, ballistic missile defence, joint command and control, humanitarian operations and a hospital ship**. The Navy did later build an "LPD Flight II", but as an amphibious ship only. The other variants, above all the BMD ship, stayed on paper.
 
@@ -46,6 +55,6 @@ In the early 2010s **Huntington Ingalls Industries (HII)** marketed an "LPD Flig
 </table>
 </div>
 
-Common to all three: **684 ft (208.5 m)** long, 105 ft beam, **23,597 t full load**, 20+ knots, a 121-person crew (66 civilian mariners and 55 military), 1,000,000 cu ft of flexible space, **16 Mk 41 VLS cells**, two Mk 46 30 mm guns and SSDS Mk 2. For scale, "SPY +45 dB" would be far beyond the SPY-6 on today's Flight III Burkes, which is about SPY +15 dB. A display model shows the three-face version, with its huge octagonal radar faces on a tower forward.
+Common to all three: **684 ft (208.5 m)** long, 105 ft beam, **23,597 long tons full load**, 20+ knots, a 121-person crew (66 civilian mariners and 55 military), 1,000,000 cu ft of flexible space, **16 Mk 41 VLS cells**, two Mk 46 30 mm guns and SSDS Mk 2. For scale, "SPY +45 dB" would be far beyond the SPY-6 on today's Flight III Burkes, which is about SPY +15 dB. HII unveiled a display model on **8 April 2013** at the Sea-Air-Space show. It shows the three-face version, with its huge octagonal radar faces on a tower forward.
 
-**What happened.** The Navy picked an LPD-17-based design for its LX(R) dock-landing-ship replacement in 2014, later named **LPD Flight II** (from LPD-30). The BMD, command, humanitarian and hospital variants were never ordered.
+**What happened.** The Navy picked an LPD-17-based design for its LX(R) dock-landing-ship replacement in 2014, later named **LPD Flight II** (from LPD-30). The BMD, command, humanitarian and hospital variants were never ordered. In 2017 HII pitched the hull again, this time as a possible replacement for the Ticonderoga-class cruisers.
