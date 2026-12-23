@@ -30,6 +30,9 @@ sources:
   - "Chuck Oldham, [The Other Aircraft Carrier Named HMS Queen Elizabeth Was a 'Might Have Been' of Naval History](http://www.defensemedianetwork.com/stories/the-other-aircraft-carrier-named-hms-queen-elizabeth-was-a-might-have-been-of-naval-history), Defense Media Network, 2014"
   - "[The aircraft carrier that never was](https://www.bbc.com/news/magazine-28128026), BBC News, July 2014"
   - "Final-design drawing: © John Jordan 2012, from Warship 2014, adapted from Admiralty drawing D.G.S./AI/NC/2312"
+  - "[CVA-01 Queen Elizabeth](https://www.globalsecurity.org/military/world/europe/history/cva-01-hms-queen-elizabeth.htm), GlobalSecurity.org, on the July 1963 Cabinet decision"
+  - "[CVA-01](https://naval-encyclopedia.com/cold-war/uk/cva-01.php), Naval Encyclopedia, for the December 1965 displacement figures"
+checked: 2026-12-23
 ---
 **CVA-01** was meant to be the Royal Navy's first new fleet carrier since the Second World War, and the first of a planned class. She would have been named **HMS Queen Elizabeth**. The Cabinet approved her in July 1963; the Labour government cancelled her in February 1966 before any steel was cut.
 

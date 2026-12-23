@@ -34,6 +34,9 @@ sources:
   - "[Manoeuvring reentry test vehicles](http://chutes.nl/mission/testmissions/entry_test/manoeuvring-reentry-test-vehicles.html), Chutes.nl"
   - "[ABRES](http://astronautix.com/a/abres.html) and [AMaRV](http://www.astronautix.com/a/amarv.html), Encyclopedia Astronautica"
   - "[Autonomy for Hypersonics](https://www.osti.gov/servlets/purl/1899496), Sandia National Laboratories, on SWERVE"
+  - "[Boost Glide Reentry Vehicle](https://www.daviddarling.info/encyclopedia/B/BGRV.html), David Darling's encyclopedia, on the February 1968 flight"
+  - "[Green River Launch Complex press clippings, 1967](https://collections.lib.utah.edu/details?id=204852), University of Utah, on the BGRV's planned first flight"
+checked: 2026-12-23
 ---
 Today's hypersonic glide weapons have a long American back-story. From the late 1950s to the mid-1980s, the US flew a string of experimental vehicles that proved a warhead could glide and manoeuvre at hypersonic speed instead of falling on a predictable ballistic arc. This entry gathers four strands of that work.
 
@@ -65,7 +68,7 @@ Three flew from Cape Canaveral in 1959. The flights on **16 February** and **16 
 
 The **Advanced Maneuvering Reentry Vehicle** was built by McDonnell Douglas to show that an ICBM warhead could manoeuvre to beat anti-ballistic-missile defences without losing accuracy. It was a cone with a flat cut along one side, steered by a split flap and two yaw flaps, with an inertial measurement unit (a ring-laser gyro in later work) for accuracy equal to or better than a ballistic warhead. It was about **2.08 m long, 0.58 m wide and 270–470 kg**.
 
-The contract came in September 1976, and three flew on Minuteman I boosters, the first on **20 December 1979**. As the *Nuclear Weapons Databook* noted, AMaRV followed the earlier **Mk-500 Evader** (designed only to dodge defensive missiles, at a cost in accuracy) and led to the **Precision Guided Reentry Vehicle**, which would add terminal sensors. None went into production; the main drawback was weight.
+The contract came in September 1976, and three flew on Minuteman I boosters, the first on **20 December 1979**, then on 8 October 1980 and 4 October 1981. As the *Nuclear Weapons Databook* noted, AMaRV followed the earlier **Mk-500 Evader** (designed only to dodge defensive missiles, at a cost in accuracy) and led to the **Precision Guided Reentry Vehicle**, which would add terminal sensors. None went into production; the main drawback was weight.
 
 ![Cutaway of a crewed slender glide vehicle concept](/media/cold-war-hypersonics/manned-glider-cutaway.jpg)
 
@@ -86,3 +89,7 @@ McDonnell Douglas then proposed the **Low Level Run-In (LLRI)** concept: a niobi
 ![Book excerpt: McDonnell Douglas's Low Level Run-In concept](/media/cold-war-hypersonics/llri-text.jpg)
 
 *Dates for the BGRV flights differ between sources (1966–68). The crewed glider cutaway's origin is not identified.*
+
+**Notes**
+
+- The 1966 start for BGRV flights is doubtful: a 1967 press clipping expected the first launch that October. The 26 February 1968 flight is the best documented.

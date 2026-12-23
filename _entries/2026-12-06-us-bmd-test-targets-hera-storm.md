@@ -16,8 +16,8 @@ milestones:
     text: "STORM flies the first Maneuvering Tactical Target Vehicle (MTTV)"
   - date: "1995-04-24"
     text: "First HERA target flight (Minuteman II SR-19 + M57A1)"
-  - date: "1996-02-22"
-    text: "HERA serves as the target for THAAD flight test 5"
+  - date: "1996-03-22"
+    text: "HERA serves as the target for THAAD flight test 5; the interceptor misses"
   - date: "1999-06-10"
     text: "THAAD's first successful intercept of a HERA target (FT-10)"
 tags:
@@ -33,6 +33,11 @@ sources:
   - "[Coleman Hera / Lockheed Martin PLV](https://designation-systems.net/dusrm/app4/plv.html) and [OSC Storm](https://www.designation-systems.net/dusrm/app4/storm.html), Designation-Systems.net"
   - "[Storm-1](https://space.skyrocket.de/doc_lau_det/storm.htm) and [SR-19 M-57A1](https://space.skyrocket.de/doc_lau/sr19_m57a1.htm), Gunter's Space Page"
   - "[Flight Test Results for the SRALT RRF and Target Intercept Missions](https://ia803104.us.archive.org/34/items/DTIC_ADA381340/DTIC_ADA381340_text.pdf), DTIC ADA381340"
+  - "[THAAD misses mark - again](https://www.flightglobal.com/thaad-misses-mark-again/9810.article), Flight International, 10 April 1996"
+checked: 2026-12-23
+corrections:
+  - date: 2026-12-23
+    text: "THAAD flight test 5 was on 22 March 1996, not 22 February. Flight International reported the March date at the time; one launch list we used has February."
 ---
 You can't test a missile defence system without something to shoot at. Since the early 1990s the US has built a family of **target missiles** that imitate enemy ballistic missiles, mostly from the stages of retired ICBMs and older rockets. These documents trace that fleet from its first theater targets to the Missile Defense Agency's current line-up.
 
@@ -46,7 +51,7 @@ Twelve flew from White Sands between January 1992 and December 1995, all success
 
 **HERA**, built by Coleman Research (later Coleman Aerospace), stacked two retired **Minuteman II** stages, the **SR-19** and the **M57A1**, with a modified Pershing II guidance and control section. It reached about **2.8 km/s** on a ~1,100 km trajectory peaking near 300 km, a longer-range threat than STORM, launched from New Mexico into White Sands. It came in several configurations (Block I conventional reentry vehicle, Block II unitary and separating versions, and the Block III manoeuvring target vehicle) and could carry simulated chemical submunitions.
 
-It first flew on **24 April 1995**, was the target for THAAD's flight tests from February 1996 and for PAC-3, and gave THAAD its **first successful intercept on 10 June 1999**. Twenty-six flew between 1995 and 2009.
+It first flew on **24 April 1995**, was the target for THAAD's flight tests from March 1996 and for PAC-3, and gave THAAD its **first successful intercept on 10 June 1999**. Twenty-six flew between 1995 and 2009.
 
 ## Today's MDA target portfolio
 

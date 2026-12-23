@@ -18,7 +18,7 @@ milestones:
   - date: "1976"
     text: "President Ford cancels the fourth Nimitz (CVN-71) and backs two medium carriers instead"
   - date: "1978-08-17"
-    text: "Carter vetoes the FY1979 defense authorization bill because Congress added a Nimitz; the House upholds the veto"
+    text: "Carter vetoes the FY1979 defense authorization bill because Congress added a Nimitz; the House upholds the veto on 7 September"
   - date: "1979-07"
     text: "Naval Aviation News compares the CVV with Midway, Kennedy and Nimitz"
   - date: "1980-09-30"
@@ -31,6 +31,8 @@ sources:
   - "[Tomorrow's Fleet](https://www.usni.org/magazines/proceedings/1979/january/tomorrows-fleet), Proceedings, January 1979"
   - "Aircraft Carrier Comparisons, Naval Aviation News, July 1979, p. 11"
   - "Norman Friedman, U.S. Aircraft Carriers: An Illustrated Design History, Naval Institute Press, 1983"
+  - "[Statement on the House action to sustain the veto of H.R. 10929](https://www.presidency.ucsb.edu/documents/department-defense-appropriation-authorization-bill-statement-the-house-representatives), President Carter, 7 September 1978, The American Presidency Project"
+checked: 2026-12-23
 ---
 In the late 1970s two presidents tried to stop the US Navy building more nuclear supercarriers. Their answer was the **CVV**, an "aircraft carrier, medium": a conventionally powered ship of about **62,000 tons**, roughly the size of the old Midway, meant to be cheaper to buy and run than a 90,000-ton-plus Nimitz. Congress didn't buy it, and the Navy got another Nimitz instead.
 
@@ -65,6 +67,6 @@ So the CVV would carry about **two-thirds of a Nimitz air wing** on two-thirds o
 
 The argument against it was simple: a big carrier is more efficient per aircraft. One Nimitz needs one set of escorts and one crew; two CVVs carrying the same number of aircraft need two of each, cost more to run, and can't launch as many sorties. Critics also asked why, if the Navy was going to build a conventional carrier, it shouldn't just repeat the **John F. Kennedy**, which cost little more than the CVV and carried 90 aircraft.
 
-In 1978 Congress added a Nimitz to the defense bill anyway. Carter **vetoed** the bill on 17 August 1978 over that one ship, and the House upheld the veto, but he promised a CVV in the next budget. Congress refused again, and funded a fourth Nimitz, **CVN-71 Theodore Roosevelt**, in the FY1980 program. The CVV never got past preliminary design.
+In 1978 Congress added a Nimitz to the defense bill anyway. Carter **vetoed** the bill on 17 August 1978 over that one ship, and the House upheld the veto on 7 September, but he promised a CVV in the next budget. Congress refused again, and funded a fourth Nimitz, **CVN-71 Theodore Roosevelt**, in the FY1980 program. The CVV never got past preliminary design.
 
 Britain had a near-twin on paper a decade earlier: see [CVA-01](/entries/2026-12-10-cva-01-royal-navy-carrier/), which was about the same size and was also cancelled before it was built. See both ships side by side in the [3D comparison](/entries/2026-12-22-unbuilt-carriers-compared/).

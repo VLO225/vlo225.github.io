@@ -4,7 +4,10 @@ type: historical
 date: 2026-12-06 00:02:00
 image: /media/afti-f16-jist.jpg
 year: 2000
-era: "c. 2000 · JSF Integrated Subsystems Technology (J/IST)"
+era: "October 2000 · JSF Integrated Subsystems Technology (J/IST)"
+milestones:
+  - date: "2000-10-24"
+    text: "First flight of the AFTI/F-16 with power-by-wire flight controls, the same day as the first X-35A flight"
 tags:
   - f-16
   - f-35
@@ -14,8 +17,13 @@ series: "F-16 Testbeds for the F-35"
 pinned: false
 sources:
   - "Lockheed Martin chart, \"Affordable, High-Performance Baseline for PWSC\" (image shared by @VLO225)"
+  - "[First Flight of Cutting-Edge 'Electric' Aircraft](https://news.lockheedmartin.com/2000-10-25-First-Flight-of-Cutting-Edge-Electric-Aircraft-Heralds-Less-Weight-Lower-Cost-for-Lockheed-Martin-JSF), Lockheed Martin, 25 October 2000"
+  - "[F-16 'power-by-wire' flight without back-up a success](https://www.flightglobal.com/f-16-power-by-wire-flight-without-back-up-a-success-/34765.article), Flight International, 31 October 2000"
+checked: 2026-12-23
 ---
 The F-35 flies its control surfaces with **electricity instead of a central hydraulic system**. Before Lockheed Martin committed to that, it flew the "more-electric" hardware on the NASA/USAF **AFTI/F-16** test aircraft under the **J/IST** (JSF Integrated Subsystems Technology) programme. This chart shows the link: the **same components** fitted to the F-16 testbed and to Lockheed's JSF design, its **PWSC** (Preferred Weapon System Concept).
+
+**The flights.** The modified F-16 first flew on **24 October 2000**, the same day as Lockheed's X-35A. *Flight International* called it the first aircraft to fly with all-electric flight-control actuation and no mechanical backup. After the 70-minute flight, test pilot Steve Barter said it handled just like a normal F-16. The X-35 itself didn't use electric actuation, so this testbed was where the idea was proven.
 
 **The common components**, as labelled:
 - **Inverter/converter/controllers (2):** conditioned **270 V DC** power for the flight-critical actuation system.

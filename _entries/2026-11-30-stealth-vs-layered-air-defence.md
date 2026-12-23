@@ -16,6 +16,8 @@ sources:
   - "Weapons modelled from public photos and the 40N6E maker's sheet"
   - "3D models: [F-35A](https://skfb.ly/oyrLA) by shangus930, [F-15](https://skfb.ly/YTz6) by manilov.ap, [EA-18G](https://skfb.ly/p97J9) by Rhine_Lab_Muelsyse, [E-3](https://skfb.ly/puFLq) by Spark_Customs, [Su-27](https://skfb.ly/p7FAt) by andertan, all [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); KC-135R, S-400 TEL and Tor-M2 built by @VLO225"
   - "Terrain: Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA"
+  - "[Physics And Progress Of Low-Frequency Counterstealth Technology](https://aviationweek.com/air-combat-safety/physics-and-progress-low-frequency-counterstealth-technology), Aviation Week, August 2016, background on VHF radars and stealth"
+checked: 2026-12-23
 ---
 Same target, same air defence, two ways in. A 4th-generation strike package and a 5th-generation package fly against a notional layered air defence network of long-range SAMs, short-range SAMs and airborne interceptors.
 

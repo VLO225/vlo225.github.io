@@ -12,7 +12,7 @@ gallery:
   - /media/f-111-variants/advanced-fb-111-external-carriage.jpg
   - /media/f-111-variants/gd-fb-111bc-mission-versatility.jpg
 year: 1979
-era: "1967–80 · F-111 derivatives"
+era: "1966–80 · F-111 derivatives"
 series: "F-111 / TFX"
 tags:
   - f-111
@@ -24,10 +24,12 @@ pinned: false
 milestones:
   - date: "1965-04-06"
     text: "Britain announces TSR.2 cancellation and an option on the F-111"
-  - date: "1967-02"
-    text: "Britain orders 50 F-111Ks for the RAF"
+  - date: "1966-02"
+    text: "Britain orders the first ten F-111Ks for the RAF"
+  - date: "1967-03"
+    text: "Britain orders 40 more F-111Ks, making 50"
   - date: "1968-01"
-    text: "F-111K order cancelled; the first two airframes are finished as YF-111A test aircraft"
+    text: "F-111K order cancelled; the first two airframes, nearly complete, are later dismantled"
   - date: "1977-06-30"
     text: "Carter cancels B-1A production"
   - date: "1977-09-14"
@@ -46,14 +48,22 @@ sources:
   - "Richard Moore, [F-111K: Britain's Lost Lost Bomber](https://www.raf.mod.uk/what-we-do/centre-for-air-and-space-power-studies/aspr/apr-vol18-iss3-1-pdf), Air Power Review vol. 18 no. 3, 2015"
   - "Aviation Week & Space Technology, 24 September 1979, p. 17 (FB-111A vs FB-111B comparison)"
   - "F-111K diagram: General Dynamics, Joe Cherrie collection via author (as credited on the image)"
+  - "[Memorandum from Secretary of Defense Brown to President Carter: FB-111B/C Proposal](https://history.state.gov/historicaldocuments/frus1977-80v04/d183), 1980, FRUS 1977–1980 vol. IV"
+  - "[General Dynamics F-111K](https://en.wikipedia.org/wiki/General_Dynamics_F-111K), Wikipedia, citing Don Logan, General Dynamics F-111 Aardvark, on the two airframes"
+checked: 2026-12-23
+corrections:
+  - date: 2026-12-23
+    text: "The two F-111K airframes were never finished. They were re-designated YF-111A, but the US Air Force turned them down in July 1968 and they were dismantled for parts."
+  - date: 2026-12-23
+    text: "The RAF order was placed in two parts, ten aircraft in February 1966 and 40 in March 1967, not all 50 in February 1967."
 ---
 The F-111 kept being redrawn long after the TFX fight was over. These six images cover three variants that never entered service: a strike version for the RAF that was ordered and then cancelled, and two General Dynamics plans to stretch the FB-111A into a proper strategic bomber after the B-1A was cancelled.
 
-## F-111K: the RAF's F-111 (1967–68)
+## F-111K: the RAF's F-111 (1966–68)
 
-Britain cancelled the TSR.2 in April 1965 and in February 1967 ordered **50 F-111Ks** instead. The General Dynamics diagram shows what changed from the F-111A, with the K's own parts in blue: the **longer FB-111 wings and landing gear**, an **in-flight refuelling probe**, a **centreline pylon**, and a **reconnaissance pallet** in the weapons bay for the strike/recon aircraft. "BFE" is British-furnished equipment.
+Britain cancelled the TSR.2 in April 1965 and ordered **50 F-111Ks** instead: ten in February 1966 and 40 more in March 1967. The General Dynamics diagram shows what changed from the F-111A, with the K's own parts in blue: the **longer FB-111 wings and landing gear**, an **in-flight refuelling probe**, a **centreline pylon**, and a **reconnaissance pallet** in the weapons bay for the strike/recon aircraft. "BFE" is British-furnished equipment.
 
-The order was cancelled in **January 1968**, as costs rose and the pound was devalued. The first two aircraft (XV884 and XV885) were in final assembly; they were finished as **YF-111A** test aircraft for the US Air Force. So the F-111K is "unbuilt" only in the sense that the RAF never got one.
+The order was cancelled in **January 1968**, as costs rose and the pound was devalued. The first two aircraft (XV884 and XV885) were nearly complete, with a first flight planned for 28 March 1968. They were re-designated **YF-111A** as test aircraft for the US Air Force, but it turned them down that July and they were taken apart for components. No F-111K ever flew.
 
 ## FB-111H: a B-1 substitute (1977)
 
@@ -81,7 +91,7 @@ The *Aviation Week* comparison from **24 September 1979** gives the numbers:
 | Length | 73 ft 5.6 in | 88 ft 2.5 in |
 | Height | 17 ft 0.5 in | 22 ft |
 
-The plan was to rebuild **66 FB-111As and 89 F-111Ds** into **155 bombers**. In early 1980 Strategic Air Command's commander, **Gen. Richard Ellis**, told Congress he preferred it to restarting the B-1: **10 SRAMs instead of 6**, range of **6,000 nm instead of 3,800**, and an estimated **$5.5 billion against $12.5 billion**. The **"Advanced FB-111"** drawing shows the extra external stations along the fuselage behind the relocated gear. The idea died when the Air Force chose a modified B-1 for its Long Range Combat Aircraft, and President Reagan announced the **B-1B** in October 1981.
+The plan was to rebuild **66 FB-111As and 89 F-111Ds** into **155 bombers**. In early 1980 Strategic Air Command's commander, **Gen. Richard Ellis**, told Congress he preferred it to restarting the B-1: **10 SRAMs instead of 6**, range of **6,000 nm instead of 3,800**, and an estimated **$5.5 billion against $12.5 billion**. The **"Advanced FB-111"** drawing shows the extra external stations along the fuselage behind the relocated gear. Defense Secretary Harold Brown disagreed: he told President Carter the Air Force's own analysis put it at **$8 billion**, and Carter wrote on the memo that Ellis "should quit lobbying for this unacceptable proposal or resign". The idea died when the Air Force chose a modified B-1 for its Long Range Combat Aircraft, and President Reagan announced the **B-1B** in October 1981.
 
 ## The brochure's odd extras
 

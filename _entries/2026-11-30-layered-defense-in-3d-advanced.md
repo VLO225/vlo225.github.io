@@ -24,10 +24,13 @@ sources:
   - Aviation Week
   - "3D models: [DDG-51](https://skfb.ly/o7TNV) by Yi Tsung Lee and [THAAD](https://skfb.ly/py8Ft) by Chenzoss, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (converted, reduced)"
   - "Coastlines: [Natural Earth](https://www.naturalearthdata.com/)"
+  - "[MDA Plans Four-Year Acceleration For Hypersonic Interceptor](https://aviationweek.com/defense/missile-defense-weapons/mda-plans-four-year-acceleration-hypersonic-interceptor), Aviation Week, 15 April 2026, on GPI"
+  - "[Missile Defense System, FY2025 annual report](https://www.dote.osd.mil/Portals/97/pub/reports/FY2025/Other/2025mds.pdf), Pentagon test office (DOT&E), on HBTSS and GPI"
 milestones:
   - date: "2031"
-    text: "Glide Phase Interceptor (GPI) planned service entry"
+    text: "Glide Phase Interceptor (GPI) planned service entry, brought forward from 2035 in April 2026"
     planned: true
+checked: 2026-12-23
 ---
 The full version of the layered missile defence model: PAC-3 MSE, SM-6, THAAD, SM-3 IIA and GPI against ballistic and glide threats, with terrain, sea and atmosphere, 3D destroyer and THAAD launcher models, and a timeline that plays each engagement through detect, track, engage and kill.
 

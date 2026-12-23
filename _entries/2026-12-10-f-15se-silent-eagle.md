@@ -15,8 +15,8 @@ milestones:
     text: "F-15E1 launches an inert AIM-120 AMRAAM from its Conformal Weapons Bay over Point Mugu, California"
   - date: "2013-09-24"
     text: "South Korea rejects the F-15SE, the only remaining bidder in F-X III, and reopens the competition"
-  - date: "2013-11"
-    text: "South Korea opts for the F-35A; Boeing drops the Silent Eagle stealth package"
+  - date: "2013-11-22"
+    text: "South Korea's Joint Chiefs opt for the F-35A, leaving the Silent Eagle without a launch customer"
 tags:
   - f-15
   - stealth
@@ -29,6 +29,11 @@ sources:
   - "[Aviation Week: Silent Eagle makes first flight (13 Jul 2010)](https://aviationweek.com/defense/silent-eagle-makes-first-flight)"
   - "[Yonhap: S. Korea decides against picking Boeing's F-15 SE (24 Sep 2013)](https://en.yna.co.kr/view/AEN20130924005552315)"
   - "[Defense Media Network: F-15SE Silent Eagle Rejected by South Korea (1 Oct 2013)](https://www.defensemedianetwork.com/stories/f-15se-silent-eagle-rejected-by-south-korea)"
+  - "[South Korea formally decides on 40 F-35As](https://www.flightglobal.com/south-korea-formally-decides-on-40-f-35as/112724.article), Flight International, on the later F-35A choice"
+checked: 2026-12-23
+corrections:
+  - date: 2026-12-23
+    text: "Removed a milestone line saying Boeing dropped the stealth package in November 2013. We could not find a source for that date."
 ---
 In 2009 Boeing pitched a **stealthier F-15** to export customers who couldn't buy the F-22 or didn't want to wait for, or pay for, the F-35. The **F-15SE Silent Eagle** kept the Strike Eagle's airframe, engines and payload, but added **internal weapons bays, canted tails and radar-absorbent coatings**. This 2009 Boeing briefing, approved for public release, lays out the pitch.
 

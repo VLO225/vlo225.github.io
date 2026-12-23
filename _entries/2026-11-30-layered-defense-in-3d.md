@@ -22,6 +22,9 @@ sources:
   - designation-systems.net
   - Northrop Grumman
   - Aviation Week
+  - "[MDA Plans Four-Year Acceleration For Hypersonic Interceptor](https://aviationweek.com/defense/missile-defense-weapons/mda-plans-four-year-acceleration-hypersonic-interceptor), Aviation Week, 15 April 2026, on GPI"
+  - "[Missile Defense System, FY2025 annual report](https://www.dote.osd.mil/Portals/97/pub/reports/FY2025/Other/2025mds.pdf), Pentagon test office (DOT&E), on HBTSS and GPI"
+checked: 2026-12-23
 ---
 A rotatable 3D model of US missile defence engagement envelopes over a defended area: PAC-3 MSE, SM-6, THAAD, GPI (planned) and SM-3 Block IIA, with live intercepts.
 

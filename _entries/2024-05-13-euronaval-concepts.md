@@ -17,6 +17,15 @@ sources:
   - "[Euronaval](https://www.euronaval.fr/), the Paris naval defence exhibition"
   - "Mer et Marine and Navy Recognition show coverage, 2008–2014"
   - "Advansea photos © 2010 ALIDE / Felipe Salles"
+  - "[DGA delivers first L-CAT/EDA-R landing catamaran to French Navy](https://armyrecognition.com/news/navy-news/2011/dga-french-procurement-agency-delivers-first-l-cateda-r-landing-catamaran-to-french-navy), Navy Recognition, November 2011"
+  - "[DCNS presents latest underwater innovations at UDT Europe 2011](https://indiandefencereview.com/dcns-presents-latest-underwater-innovations-at-udt-europe-2011/), Indian Defence Review, on the SMX-25"
+  - "[DCNS unveils SMX Ocean](https://armyrecognition.com/news/navy-news/2014/dcns-unveils-smx-ocean-a-new-blue-water-ssk-with-expanded-capabilities), Navy Recognition, October 2014"
+  - "[CMN to unveil several new ship designs at Euronaval 2012](https://armyrecognition.com/news/navy-news/2012/cmn-to-unveil-several-new-ship-designs-including-a-revolutionary-concept-at-euronaval-2012), Navy Recognition, 2012, on the SWAO 53"
+  - "[STX France unveils a new DEFENDSEAS corvette concept](https://armyrecognition.com/news/navy-news/2014/stx-france-unveils-a-new-defendseas-corvette-concept-on-the-occasion-of-euronaval-2014), Navy Recognition, 2014"
+checked: 2026-12-23
+corrections:
+  - date: 2026-12-23
+    text: "STX France presented DEFENDSEAS as a corvette concept. This entry had called it an offshore patrol vessel."
 ---
 Some stuff from Euronaval over the years I found while browsing .
 
@@ -77,7 +86,7 @@ A modular submarine concept.
 
 ## SMX Ocean ( the Orignal Conventional Barracuda concept)
 
-SMX Ocean was a diesel-electric version of France's nuclear Barracuda. It is generally seen as the forerunner of the Shortfin Barracuda that Australia picked in 2016 and cancelled in 2021.
+SMX Ocean, shown at Euronaval 2014, was a diesel-electric version of France's nuclear Barracuda. It is generally seen as the forerunner of the Shortfin Barracuda that Australia picked in 2016 and cancelled in 2021.
 
 YouTube vid on the same: <https://www.youtube.com/watch?v=18nx44_w0uc>
 
@@ -111,12 +120,16 @@ An all-electric surface combatant concept. The slide gives about 4,500 t, 120 m,
 
 ![Model of the Abeking & Rasmussen SWATH patrol ship](/media/euronaval-concepts/ar-swath-model.jpg)
 
-## STX France DEFENDSEAS
+## STX France DEFENDSEAS ( 2014)
 
-An offshore patrol vessel concept with a large open mission deck.
+A 91 m, 2,500 t corvette concept with a large open mission deck, unveiled at Euronaval 2014.
 
-![STX France DEFENDSEAS patrol vessel at sea](/media/euronaval-concepts/defendseas-1.jpg)
+![STX France DEFENDSEAS corvette concept at sea](/media/euronaval-concepts/defendseas-1.jpg)
 
 ![STX France DEFENDSEAS with its mission deck open](/media/euronaval-concepts/defendseas-2.jpg)
 
 ![STX France DEFENDSEAS helicopter deck](/media/euronaval-concepts/defendseas-deck.jpg)
+
+**Notes**
+
+- The Advansea figures are from the DCNS slide. [Press coverage at the time](https://lenta.ru/news/2010/10/28/advansea) gave a slightly lower displacement of about 4,000 t.
