@@ -15,7 +15,7 @@ milestones:
   - date: "1988"
     text: "Work starts on the original Flight III Arleigh Burke"
   - date: "1989-12-12"
-    text: "Paper on the DDG 51 Flight III design presented to the Society of Naval Architects and Marine Engineers"
+    text: "Date of the paper DDG 51 Flight III Design Development (Society of Naval Architects and Marine Engineers)"
   - date: "1990-12"
     text: "Original Flight III cancelled to save money"
 tags:
@@ -43,7 +43,7 @@ Long before today's SPY-6 radar ships took the name, "Flight III" meant somethin
 - **CIWS on a low-profile mount.**
 - **Torpedo tubes inside the hull**, instead of deck-mounted triple tubes.
 
-The "B-module" is the forward missile launcher, enlarged by **32 cells**. According to the paper, as cited by Wikipedia, the design also had hangars for two SH-60B helicopters and a flight deck sized for the V-22 Osprey.
+The "B-module" is the forward missile launcher, enlarged by **32 cells**. According to a December 1989 paper on Flight III, as cited by Wikipedia, the design also had hangars for two SH-60B helicopters and a flight deck sized for the V-22 Osprey.
 
 **Principal characteristics**, compared with the Burkes that were built:
 
