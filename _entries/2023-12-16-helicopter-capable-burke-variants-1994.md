@@ -68,3 +68,5 @@ All six keep the 66 ft maximum breadth and 41.8 ft depth, and three 2,500 kW gen
 **What actually happened.** The Navy chose a hangar-equipped Burke on the standard hull, the **Flight IIA**, with hangars for two helicopters. It also gave up the SQR-19 towed array and Harpoon, and gained Evolved Sea Sparrow and Kingfisher mine-hunting sonar. Flight IIA was first funded in FY1994 and DDG 79 onward were built to it.
 
 *This is the second entry in "Arleigh Burke What-Ifs", after the [original Flight III proposal]({{ '/entries/2023-12-16-original-arleigh-burke-flight-iii-proposal/' | relative_url }}).*
+
+**See it in 3D:** all six are in [The Spruance Family in 3D]({{ '/entries/2026-12-24-spruance-family-3d/' | relative_url }}).

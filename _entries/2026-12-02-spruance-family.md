@@ -50,4 +50,6 @@ How a 1970s American anti-submarine destroyer became the starting point for Aegi
 **Australia**
 - **Gibbs & Cox AWD proposal (2007):** a Burke-based design for the Air Warfare Destroyer, which lost to the Navantia F100 that became the Hobart class.
 
+**See it in 3D:** [23 of these ships at one scale]({{ '/entries/2026-12-24-spruance-family-3d/' | relative_url }}), including eight Burkes that were never built.
+
 *Silhouettes not to scale. A companion chart, [After NFR-90]({{ '/entries/2026-12-02-after-nfr-90/' | relative_url }}), traces Europe's air-defence ships.*

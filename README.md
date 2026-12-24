@@ -80,6 +80,8 @@ to split its models out (visitors then download only the ships they pick) and re
 
 The After NFR-90 page is uploaded as a folder. Copy it over `interactives/after-nfr90`, then run
 `python3 -I tools/stamp_after_nfr90.py interactives/after-nfr90` so visitors never get a mix of old and new files.
+The Spruance family page (`interactives/spruance-family`) works the same way, and its app.js already spins only the
+Phalanx barrels, so skip `fix_spinning_guns.py` for it.
 
 If an updated ship page brings back the rolling Phalanx, run `python3 -I tools/fix_spinning_guns.py` on its `index.html`
 (or `app.js` for After NFR-90, after the stamping step). It makes fast guns spin only their barrels.

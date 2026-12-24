@@ -47,3 +47,5 @@ That meant a redesigned deckhouse carrying **seven fixed arrays** (four S-band p
 **In the images:** a render of the bow-on Flight III with radar beams and a carrier behind; a close-up of the deckhouse showing the fixed array faces and mast; and a display model of the concept marked "123" (DDG 123 was ultimately built as a Flight IIA).
 
 *Third entry in "Arleigh Burke What-Ifs", after the [original Flight III proposal]({{ '/entries/2023-12-16-original-arleigh-burke-flight-iii-proposal/' | relative_url }}) and the [helicopter-capable variants]({{ '/entries/2023-12-16-helicopter-capable-burke-variants-1994/' | relative_url }}).*
+
+**See it in 3D:** this design is one of the ships in [The Spruance Family in 3D]({{ '/entries/2026-12-24-spruance-family-3d/' | relative_url }}).
