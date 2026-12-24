@@ -81,6 +81,7 @@ to split its models out (visitors then download only the ships they pick) and re
 Air defence, up close is uploaded as a folder too. Copy it over `interactives/air-defence-up-close`, keep `preview.jpg`, then run
 `python3 -I tools/stamp_folder.py interactives/air-defence-up-close` and `python3 -I tools/add_handle.py` on its `index.html`.
 Also run `python3 -I tools/fix_cargo_doors.py` on it, so the aircraft's upper cargo doors open up into the tail, not down over the ramp.
+Then run `python3 -I tools/add_display_missiles.py` on it. It puts a missile on stands beside launchers that have none (shapes in `tools/display_missiles.js`); skip it if a newer upload has its own.
 (On the range map the handle also needs the two `#mark` lines after the tool's own styles; copy them from the live page.)
 
 The After NFR-90 page is uploaded as a folder. Copy it over `interactives/after-nfr90`, then run
