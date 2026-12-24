@@ -1,6 +1,6 @@
 ---
 title: Notice
-description: About this archive's content, images, sources and privacy.
+description: About this archive's content, use of AI, images, sources and privacy.
 permalink: /notice/
 ---
 <div class="wrap prose" markdown="1">
@@ -17,6 +17,12 @@ This site is not affiliated with, endorsed by, or speaking for any government, a
 
 Nothing here is professional, legal, financial or investment advice.
 
+## Made with AI help
+
+This website was built with [Claude](https://claude.com/), Anthropic's AI assistant. Claude also helps make the charts and interactives and check facts and sources. The 3D models credited to @{{ site.x_handle }} were made with Claude too.
+
+@{{ site.x_handle }} chooses the subjects, directs the work and decides what is published. AI can make mistakes, and so can people, so sources are linked where possible and [corrections](#corrections) are welcome. This site is not affiliated with or endorsed by Anthropic.
+
 ## Images and other people's material
 
 Many entries include images, charts or excerpts from other sources, such as government releases, companies, news outlets and research organisations. They remain the property of their respective owners and are included for commentary, criticism, research and education. Sources are credited where known.
@@ -27,7 +33,7 @@ Many entries include images, charts or excerpts from other sources, such as gove
 
 ## Third-party assets
 
-Some 3D models in the interactives come from Sketchfab and were converted and reduced for the web; the rest were built by @{{ site.x_handle }} or generated in code. Each interactive also lists its credits in its own footer or Sources panel.
+Some 3D models in the interactives come from Sketchfab and were converted and reduced for the web; the rest were built by @{{ site.x_handle }} with Claude or generated in code. Each interactive also lists its credits in its own footer or Sources panel.
 
 **[Layered Defense in 3D (Advanced)]({{ '/entries/2026-11-30-layered-defense-in-3d-advanced/' | relative_url }})**
 
