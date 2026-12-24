@@ -9,7 +9,7 @@ permalink: /notice/
 
 ## About the content
 
-This is a personal, non-commercial archive of threads, charts and other material first posted on X by [@{{ site.x_handle }}](https://x.com/{{ site.x_handle }}).
+This is a personal archive of threads, charts and other material first posted on X by [@{{ site.x_handle }}](https://x.com/{{ site.x_handle }}).
 
 Everything here is personal analysis and opinion based on publicly available, open-source information. Figures such as ranges, altitudes, costs and dates are open-source estimates and may be incomplete or out of date. Models and diagrams are notional and not to scale unless stated otherwise.
 
