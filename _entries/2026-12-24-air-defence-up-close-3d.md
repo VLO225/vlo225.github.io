@@ -1,7 +1,7 @@
 ---
 title: "Air Defence, Up Close: 48 Systems in 3D"
 type: interactive
-date: 2026-12-24
+date: 2026-12-24 12:00
 embed: /interactives/air-defence-up-close/
 embed_size: "3 MB, more as you look around"
 image: /media/interactives/air-defence-up-close.jpg
