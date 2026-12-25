@@ -76,5 +76,6 @@ dialog{background:#12232d;color:var(--ink);border:1px solid var(--line);border-r
 <p><b>Inside.</b> Where anything sits inside is our estimate from funnels, launchers and hangars. Do not read it as a plan of the real ship.</p>
 <p>The MH-60R appears on every ship as a common yardstick. Some of these ships flew other helicopters: Alternatives C and E were drawn around the smaller SH-2G.</p>
 <h2>Sources</h2><ul id="src"></ul><p>Map: Natural Earth. Skies: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Built with three.js (MIT). Ship and helicopter models by @VLO225.</p><p>@VLO225 · educational visualisation, not a simulator. Not affiliated with any navy or builder.</p><button id="ix" type="button">Close</button></dialog>
+<script>(function steadyTree(){const P=document.getElementById("panel"),h=P.querySelector("h2"),p=document.getElementById("p");let T=0;const f=()=>{p.style.minHeight="";if(!P.querySelector(".fk"))return;const L=e=>parseFloat(getComputedStyle(e).lineHeight);T=Math.max(T,h.offsetHeight+p.offsetHeight,Math.ceil(L(h)+4*L(p)));p.style.minHeight=T-h.offsetHeight+"px"};new MutationObserver(f).observe(P,{childList:true,characterData:true,subtree:true});addEventListener("resize",()=>{T=0;f()})})()</script>
 <script src="app.js?v=d6820b5c"></script>
 </body></html>

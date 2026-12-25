@@ -93,6 +93,9 @@ Phalanx barrels, so skip `fix_spinning_guns.py` for it.
 Since December 2026 the uploads spin only the Phalanx barrels themselves. If an update brings back the rolling Phalanx, run `python3 -I tools/fix_spinning_guns.py` on its `index.html`
 (or `app.js` for After NFR-90, after the stamping step). It makes fast guns spin only their barrels.
 
+Pages with a family tree (After NFR-90, Spruance) also need `python3 -I tools/fix_tree_jump.py interactives/<name>/index.html`,
+so the ship buttons stay still when pointed at.
+
 After updating a ship page, run `python3 -I tools/add_handle.py interactives/<name>/index.html` last. It keeps
 @VLO225 on screen in every view, so screenshots and recordings carry it.
 
