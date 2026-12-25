@@ -3,7 +3,7 @@ title: "Frigates Compared, Same Scale"
 type: interactive
 date: 2026-12-22
 embed: /interactives/frigates/
-embed_size: "4 MB, more as you add ships"
+embed_size: "6 MB, more as you add ships"
 image: /media/interactives/frigates-v3.jpg
 checked: 2026-12-23
 tags:
@@ -31,7 +31,14 @@ Fifteen warships in 3D, all drawn at one scale. Five are American: the Oliver Ha
 
 Pick the ships, then compare size, missiles, radar, guns, aviation, boats, sonar and what is inside. Launch a missile, land a helicopter, cut the ships open, or dive underneath. **Sea and light** changes the weather and time of day.
 
-**New in this version (23 December 2026)**
+**New in this version (25 December 2026)**
+
+- **Take the helm:** steer any ship, or test a hard turn and an emergency stop.
+- **Fly the helicopter:** take off, go round the ship and land on a moving deck.
+- **Walk on deck** at eye level, or take over a deck gun.
+- **More detail** on all fifteen ships: doors, vents, pipes, lockers and other small fittings.
+
+**Added on 23 December 2026**
 
 - **Three more ships:** the Oliver Hazard Perry class, the Freedom LCS and the Independence LCS.
 - **Stand on the bridge** of six ships: Constellation, FF(X), both littoral combat ships, Perry and FREMM EVO.
@@ -40,6 +47,6 @@ Pick the ships, then compare size, missiles, radar, guns, aviation, boats, sonar
 - **Defence:** decoys and the order in which a ship tries to stop a missile.
 - **Faster to open:** only the ships you pick are downloaded.
 
-*Educational visualisation, not a simulator. Missile launches, radar sweeps and the defence demo are illustrative, and what the bridge screens show is made up. Some dimensions, and many missile loads, are not published and are our estimates; the Sources panel says which. No formal contest or request for bids had been published as of December 2026.*
+*Educational visualisation, not a simulator. Missile launches, radar sweeps and the defence demo are illustrative, and what the bridge screens show is made up. Some dimensions, and many missile loads, are not published and are our estimates. So are the turning and stopping figures, which we worked out from length, weight, engine power and top speed. The Sources panel says which figures are estimates. No formal contest or request for bids had been published as of December 2026.*
 
 **Checked against sources.** The Mogami under consideration for the US is the upgraded version: 142 m long with 32 launch cells, against 133 m and 16 cells for the ship Japan sails today. Both are here. Australia signed for its first three upgraded Mogamis in April 2026. F-110 Flight II is a Navantia offer that nobody has ordered. The FF(X) has not been built, and its shape follows the Navy's later drawings.

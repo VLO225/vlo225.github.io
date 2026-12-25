@@ -75,8 +75,9 @@ Put the interactive's HTML file at `interactives/<name>/index.html`, then add an
 The entry page shows the screenshot with a **Launch interactive** button, so the 3D scene only loads
 (and only captures the mouse) when a reader asks for it. There's also an **Open full screen** link.
 
-The frigates page is uploaded as one big file. Run `python3 -I tools/split_frigates.py <file.html> interactives/frigates`
-to split its models out (visitors then download only the ships they pick) and re-apply the site's label and preview fixes.
+The frigates page is uploaded as a folder. Copy it over `interactives/frigates`, then run
+`python3 -I tools/stamp_after_nfr90.py interactives/frigates` and `add_handle.py`. (If it ever comes as one big file again,
+use `python3 -I tools/split_frigates.py <file.html> interactives/frigates` instead of the stamping step.)
 
 Air defence, up close is uploaded as a folder too. Copy it over `interactives/air-defence-up-close`, keep `preview.jpg`, then run
 `python3 -I tools/stamp_folder.py interactives/air-defence-up-close` and `python3 -I tools/add_handle.py` on its `index.html`.
@@ -89,7 +90,7 @@ The After NFR-90 page is uploaded as a folder. Copy it over `interactives/after-
 The Spruance family page (`interactives/spruance-family`) works the same way, and its app.js already spins only the
 Phalanx barrels, so skip `fix_spinning_guns.py` for it.
 
-If an updated ship page brings back the rolling Phalanx, run `python3 -I tools/fix_spinning_guns.py` on its `index.html`
+Since December 2026 the uploads spin only the Phalanx barrels themselves. If an update brings back the rolling Phalanx, run `python3 -I tools/fix_spinning_guns.py` on its `index.html`
 (or `app.js` for After NFR-90, after the stamping step). It makes fast guns spin only their barrels.
 
 After updating a ship page, run `python3 -I tools/add_handle.py interactives/<name>/index.html` last. It keeps
