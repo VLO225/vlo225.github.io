@@ -29,8 +29,9 @@ sources:
   - "[Naval Group unveils a larger, more powerful FDI frigate](https://www.navalnews.com/event-news/euronaval-2026/2026/11/naval-group-unveils-a-larger-more-powerful-fdi-frigate/), Naval News, November 2026"
   - "[First sea trip of Trolley de Prévaux postponed](https://www.meretmarine.com/fr/defense/la-premiere-sortie-en-mer-du-ph-trolley-de-prevaux-reportee-de-quelques-semaines), Mer et Marine, December 2026 (in French)"
   - "[French mine warfare drones and motherships](https://www.meretmarine.com/fr/defense/thales-ou-en-sont-les-livraisons-d-usv-de-guerre-des-mines-francais), Mer et Marine (in French)"
+  - "[Only one A69 left in service](https://www.meretmarine.com/fr/defense/marine-nationale-plus-qu-un-ancien-aviso-du-type-a69-en-service), Mer et Marine (in French)"
   - "Figures for every ship are linked in its panel in the interactive"
-  - "Photos and drawings used for measuring: Wikimedia Commons, the French Navy, Naval Group and Naval News. Skies: [Poly Haven](https://polyhaven.com), CC0. Models by @VLO225"
+  - "Photos and drawings used for measuring: Wikimedia Commons, the French Navy, Naval Group, Naval News, Mer et Marine and [modellmarine.de](https://modellmarine.de/). Skies: [Poly Haven](https://polyhaven.com), CC0. Models by @VLO225"
 ---
 The French fleet of today and the ships on the way, with **27 ships and submarines at one scale**, one of them a concept. One ship stands for each class. Move the year slider to see which ones serve when, from 2026 to 2045.
 
@@ -55,4 +56,11 @@ The French fleet of today and the ships on the way, with **27 ships and submarin
 
 **Checked against sources.** The newest ships were checked again on 30 December 2026. Amiral Ronarc'h is still on trials and is due to enter service in 2027. The first sea trip of Trolley de Prévaux moved to after the holidays because of bad weather. The French mine warfare motherships are planned but not ordered yet: reports expect the order in 2027 or 2028.
 
-**Corrected.** The Amiral Ronarc'h, FDI XL, Alsace and Aquitaine models were corrected on 30 December 2026 after a closer comparison with published photos. The FDI was too low, with a stepped foredeck that the real ship does not have. The FREMMs had an anchor on each side of the bow; the real ships carry one, in a pocket on the stem. Smaller faults on 13 other models were fixed too.
+**Corrected.** Six models were corrected on 30 December 2026 after a closer comparison with published photos.
+
+- **Commandant Blaison (A69):** everything above the deck was rebuilt. The old model was about one and a half times too tall, with the bridge too far aft.
+- **Trolley de Prévaux:** new heights and a new gun housing, plus the anchor pockets, the black waterline band and the open working deck on the starboard quarter, as seen on the real ship in November 2026.
+- **Amiral Ronarc'h and FDI XL:** the hull was too low, with a stepped foredeck that the real ship does not have.
+- **Alsace and Aquitaine:** they had an anchor on each side of the bow. The real ships carry one, in a pocket on the stem.
+
+Smaller faults on 11 other models were fixed too. The page now also shows how many ships each class has, from the Navy's list of 17 December 2026.

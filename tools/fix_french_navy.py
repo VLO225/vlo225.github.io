@@ -4,7 +4,7 @@ Safe to run twice. Copy the uploaded folder over interactives/french-navy first.
 Usage: python3 -I tools/fix_french_navy.py interactives/french-navy
 A line saying "not found" means a new upload changed that text: check it by hand.
 """
-import sys,os,re,hashlib
+import sys,os,re,hashlib,json
 d=sys.argv[1]; P=lambda f:os.path.join(d,f)
 rd=lambda f:open(P(f),encoding='utf8',newline='').read()
 def wr(f,s): open(P(f),'w',encoding='utf8',newline='').write(s)
@@ -49,7 +49,48 @@ r('[[100,0,8.6],"16 Sylver A50 cells"','[[100,0,10.1],"16 Sylver A50 cells"')
 r('[[59,8,8.5],"Boat bay"','[[53,8,9.7],"Boat bay"')
 r('[[71,0,12],"New middle section"','[[71,0,14.2],"New middle section"')
 r('he(Nt(l,30,96),12.2,6.4)','he(Nt(l,30,96),14.3,6.4)')
+r('blaison:[-5,32]','blaison:[-5,24]')
+ship('blaison','The older round-turret version.','The older version, with a housing split around the barrel.')
+ship('blaison','[[31,0,20],"Mast above the funnel"','[[37.2,0,14],"Mast above the funnel"')
+ship('blaison','One on each side behind the funnel.','Carried behind the funnel, above a cut-out in the side.')
+src('blaison','_e.list,','[_e.list,["Mer et Marine, one A69 left","%smarine-nationale-plus-qu-un-ancien-aviso-du-type-a69-en-service"],["Photos of Commandant Blaison, modellmarine.de","https://modellmarine.de/"],]'%MM)
+ship('cephee','8 left, six leave by 2030','7 left')
 r('fdi:[-7,44],fdi_xl:[-7,44]','fdi:[-7,56],fdi_xl:[-7,56]')
+# how many ships there are in each class, from the Navy's list of 17 December 2026
+CLASSES={
+'cdg':('1 ship','One ship',[('Charles de Gaulle','R91','')]),
+'pang':('1 ship','One ship',[('France Libre','R92','being built')]),
+'mistral':('3 ships','3 ships in the class',[('Mistral','L9013',''),('Tonnerre','L9014',''),('Dixmude','L9015','')]),
+'brf':('4 ships, 2 in service','4 ships in the class',[('Jacques Chevallier','A725',''),('Jacques Stosskopf','A726',''),('Émile Bertin','A727','on trials'),('Gustave Zédé','','on order')]),
+'horizon_fr':('2 ships','2 ships in the class',[('Forbin','D620',''),('Chevalier Paul','D621','')]),
+'aquitaine':('6 ships','6 ships of this version',[('Aquitaine','D650',''),('Normandie','D651',''),('Provence','D652',''),('Languedoc','D653',''),('Auvergne','D654',''),('Bretagne','D655','')]),
+'alsace':('2 ships','2 ships of this version',[('Alsace','D656',''),('Lorraine','D657','')]),
+'fdi':('5 ships, 2 on trials','5 ships ordered',[("Amiral Ronarc'h",'D660','on trials'),('Amiral Louzeau','D661','on trials'),('Amiral Castex','D662','being built'),('Amiral Nomy','D663','on order'),('Amiral Cabanier','D664','on order')]),
+'fdi_xl':('Concept, none ordered','None ordered',[]),
+'lafayette':('5 ships','5 ships in the class',[('La Fayette','F710',''),('Surcouf','F711',''),('Courbet','F712',''),('Aconit','F713',''),('Guépratte','F714','')]),
+'floreal':('6 ships','6 ships in the class',[('Floréal','F730',''),('Prairial','F731',''),('Nivôse','F732',''),('Ventôse','F733',''),('Vendémiaire','F734',''),('Germinal','F735','')]),
+'epc':('None ordered yet','None ordered by France yet',[]),
+'prevaux':('7 ordered, 10 planned','7 ships ordered, 10 planned',[('Trolley de Prévaux','F638','fitting out'),("D'Estienne d'Orves",'','being built'),('Jeanne Bohec','','being built'),('Premier maître Nonen','','on order'),('Jacqueline Carsignol','','on order'),('Commandant Ducuing','','on order'),('Quartier maître Anquetil','','on order')]),
+'benebig':('6 ships, 4 in service','6 ships in the class',[('Auguste Bénébig','P779',''),('Teriieroo a Teriierooiterai','P780',''),('Auguste Techer','P781',''),('Jean Tranape','P782',''),('Philippe Bernardino','P783','on trials'),('Félix Éboué','P784','on trials')]),
+'confiance':('3 ships','3 ships in the class',[('La Confiance','P733',''),('La Résolue','P734',''),('La Combattante','P735','')]),
+'blaison':('1 left of 17','One left of the 17 built for France',[('Commandant Blaison','F793','')]),
+'suffren':('6 boats, 4 in service','6 boats planned',[('Suffren','S635',''),('Duguay-Trouin','S636',''),('Tourville','S637',''),('De Grasse','S638',''),('Rubis','S639','being built'),('Casabianca','S640','being built')]),
+'amethyste':('1 left of 6','One left of 6',[('Améthyste','S605','')]),
+'triomphant':('4 boats','4 boats in the class',[('Le Triomphant','S616',''),('Le Téméraire','S617',''),('Le Vigilant','S618',''),('Le Terrible','S619','')]),
+'invincible':('4 planned','4 boats planned',[("L'Invincible",'','first of the class')]),
+'bgdm':('6 planned','6 ships planned, none ordered yet',[]),
+'protee':('2 chartered','2 ships chartered',[]),
+'cephee':('7 left','7 ships left',[('Pégase','M644',''),('Croix du Sud','M646',''),("L'Aigle",'M647',''),('Lyre','M648',''),('Sagittaire','M650',''),('Céphée','M652',''),('Capricorne','M653','')]),
+'dentrecasteaux':('4 ships','4 ships in the class',[("D'Entrecasteaux",'A621',''),('Bougainville','A622',''),('Champlain','A623',''),("Dumont d'Urville",'A624','')]),
+'loire':('4 ships','4 ships in the class',[('Loire','A602',''),('Rhône','A603',''),('Seine','A604',''),('Garonne','A605','')]),
+'dupuy':('1 ship','One ship',[('Dupuy de Lôme','A759','')]),
+'beaupre':('1 ship','One ship',[('Beautemps-Beaupré','A758','')])}
+a=re.sub(r'^var FNC=.*\n','',a); a='var FNC='+json.dumps(CLASSES,separators=(',',':'))+';\n'+a
+a=a.replace('["How many",e.built],','')
+r('me("p",{textContent:e.say}),me("div",{className:"acts"}','me("p",{textContent:e.say}),me("div",{className:"sis"},me("b",{textContent:FNC[e.id][1]}),FNC[e.id][2].length>1?me("ul",{},...FNC[e.id][2].map(q=>me("li",{textContent:[q[0],q[1]].filter(Boolean).join(" ")+(q[2]?", "+q[2]:"")}))):null),me("div",{className:"acts"}')
+r('me("small",{textContent:`${n.no?n.no+", ":""}${n.L} m`}),me("em")','me("small",{textContent:`${n.no?n.no+", ":""}${n.L} m`}),me("small",{className:"ct",textContent:FNC[n.id][0]}),me("em")')
+ship('prevaux','n:"Trolley de Pr\\xE9vaux",no:""','n:"Trolley de Pr\\xE9vaux",no:"F638"')
+ship('prevaux','[[56,0,20],"NS54 radar"','[[57.5,0,22],"NS54 radar"')
 # version stamps, so visitors never get a mix of old and new files
 h=hashlib.sha256()
 for root,dirs,files in sorted(os.walk(d)):
@@ -70,6 +111,10 @@ if 'id="mark"' not in s:
     i=s.index('</style>')+8; s=s[:i]+css+s[i:]
     assert s.count('<div id="fleet">')==1
     s=s.replace('<div id="fleet">','<div id="mark" aria-hidden="true">@VLO225<i style="font-style:normal"> · vlo225.github.io</i></div><div id="fleet">')
+if 'id="cnt"' not in s:
+    i=s.index('</style>')+8
+    s=s[:i]+'''<style id="cnt">.sh small.ct{display:block;color:inherit;opacity:.92}.sh .nm{min-height:104px}.sis{margin:12px 0;font-size:15px}.sis ul{margin:4px 0 0;padding:0;list-style:none;color:var(--dim);font-size:14px;line-height:1.5}
+@media(max-width:820px){.sh .nm{min-height:120px}}</style>'''+s[i:]
 for f in('app.js','weapons.js'):
     q=hashlib.sha256(open(P(f),'rb').read()).hexdigest()[:8]
     s,n=re.subn(r'src="%s(?:\?v=\w{8})?"'%re.escape(f),'src="%s?v=%s"'%(f,q),s); assert n==1
