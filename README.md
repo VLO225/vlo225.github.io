@@ -90,6 +90,9 @@ The After NFR-90 page is uploaded as a folder. Copy it over `interactives/after-
 The Spruance family page (`interactives/spruance-family`) works the same way, and its app.js already spins only the
 Phalanx barrels, so skip `fix_spinning_guns.py` for it.
 
+The French Navy page is uploaded as a folder too. Copy it over `interactives/french-navy`, then run only
+`python3 -I tools/fix_french_navy.py interactives/french-navy`. It adds the handle, version stamps, article links and a few fact fixes.
+
 Since December 2026 the uploads spin only the Phalanx barrels themselves. If an update brings back the rolling Phalanx, run `python3 -I tools/fix_spinning_guns.py` on its `index.html`
 (or `app.js` for After NFR-90, after the stamping step). It makes fast guns spin only their barrels.
 

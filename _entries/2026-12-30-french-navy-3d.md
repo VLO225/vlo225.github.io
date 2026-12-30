@@ -1,0 +1,55 @@
+---
+title: "The French Navy in 3D: 26 Ships at One Scale"
+type: interactive
+date: 2026-12-30
+embed: /interactives/french-navy/
+embed_size: "2 MB, more as you open ships"
+image: /media/interactives/french-navy.jpg
+checked: 2026-12-30
+tags:
+  - french-navy
+  - ship-design
+  - carriers
+  - frigates
+  - submarines
+  - naval-air-defense
+pinned: false
+milestones:
+  - date: "2026-03-02"
+    text: "France names its next missile submarine L'Invincible"
+  - date: "2026-03-18"
+    text: "France names its next aircraft carrier France Libre"
+sources:
+  - "[List of ships in service and on trials, 17 December 2026](https://www.defense.gouv.fr/sites/default/files/marine/Liste%20des%20navires%20de%20guerre%20en%20essais%20et%20en%20service%20dans%20la%20Marine%20nationale%20%28MAJ%2017122026%29.pdf), French Navy (in French)"
+  - "[France's Next-Generation Aircraft Carrier Officially Named 'France Libre'](https://www.navalnews.com/naval-news/2026/03/frances-next-generation-aircraft-carrier-officially-named-france-libre/), Naval News, March 2026"
+  - "[80,000 Tons of Liberté](https://news.usni.org/2026/11/27/80000-tons-of-liberte), USNI News, November 2026"
+  - "[Future French Ballistic Missile Submarines will be named Invincible-class](https://www.navalnews.com/naval-news/2026/03/future-french-ballistic-missile-submarines-will-be-named-invincible-class/), Naval News, March 2026"
+  - "[SSBN 3G](https://naval-group.com/en/ssbn-3g-key-program-long-term-deterrence), Naval Group (launch and delivery dates)"
+  - "[Amiral Ronarc'h to enter service in 2027](https://www.meretmarine.com/fr/defense/l-admission-au-service-actif-de-l-amiral-ronarc-h-interviendra-en-2027), Mer et Marine (in French)"
+  - "[First sea trip of Trolley de Prévaux postponed](https://www.meretmarine.com/fr/defense/la-premiere-sortie-en-mer-du-ph-trolley-de-prevaux-reportee-de-quelques-semaines), Mer et Marine, December 2026 (in French)"
+  - "[French mine warfare drones and motherships](https://www.meretmarine.com/fr/defense/thales-ou-en-sont-les-livraisons-d-usv-de-guerre-des-mines-francais), Mer et Marine (in French)"
+  - "Figures for every ship are linked in its panel in the interactive"
+  - "Photos and drawings used for measuring: Wikimedia Commons, the French Navy, Naval Group and Naval News. Skies: [Poly Haven](https://polyhaven.com), CC0. Models by @VLO225"
+---
+The French fleet of today and the ships on the way, with **26 ships and submarines at one scale**. One ship stands for each class. Move the year slider to see which ones serve when, from 2026 to 2045.
+
+**What you can do**
+
+- **Walk on deck**, take the wheel, or look at the hull below the water.
+- **Launch and land a Rafale** on Charles de Gaulle and France Libre, or fly a helicopter.
+- **Dive with the submarines**, raise their masts and look through the camera.
+- **Refuel a frigate** at sea from Jacques Chevallier.
+- **Compare** ships side by side.
+- **See the weapons at work** in short staged scenes on the armed ships.
+
+**The ships**
+
+- **Carriers and big deck ships:** Charles de Gaulle, France Libre and Mistral.
+- **Frigates:** Forbin, Aquitaine, Alsace, Amiral Ronarc'h, La Fayette and Floréal.
+- **Patrol ships:** the European Patrol Corvette, Trolley de Prévaux, Auguste Bénébig, La Confiance and Commandant Blaison.
+- **Submarines:** Suffren, Améthyste, Le Triomphant and L'Invincible.
+- **Supply, mines and support:** Jacques Chevallier, the mine warfare mothership, a chartered drone carrier, Céphée, D'Entrecasteaux, Loire, Dupuy de Lôme and Beautemps-Beaupré.
+
+*Educational visualisation, not a simulator. Not affiliated with the French Navy or any builder. Weapon scenes are staged at much shorter distances than real, and which shot hits is our choice. Future ships follow published pictures and can still change. Each ship's panel says what is estimated.*
+
+**Checked against sources.** The newest ships were checked again on 30 December 2026. Amiral Ronarc'h is still on trials and is due to enter service in 2027. The first sea trip of Trolley de Prévaux moved to after the holidays because of bad weather. The French mine warfare motherships are planned but not ordered yet: reports expect the order in 2027 or 2028.
