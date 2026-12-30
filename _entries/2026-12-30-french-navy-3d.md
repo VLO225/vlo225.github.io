@@ -54,3 +54,5 @@ The French fleet of today and the ships on the way, with **27 ships and submarin
 *Educational visualisation, not a simulator. Not affiliated with the French Navy or any builder. Weapon scenes are staged at much shorter distances than real, and which shot hits is our choice. Future ships follow published pictures and can still change. Each ship's panel says what is estimated.*
 
 **Checked against sources.** The newest ships were checked again on 30 December 2026. Amiral Ronarc'h is still on trials and is due to enter service in 2027. The first sea trip of Trolley de Prévaux moved to after the holidays because of bad weather. The French mine warfare motherships are planned but not ordered yet: reports expect the order in 2027 or 2028.
+
+**Corrected.** The Amiral Ronarc'h, FDI XL, Alsace and Aquitaine models were corrected on 30 December 2026 after a closer comparison with published photos. The FDI was too low, with a stepped foredeck that the real ship does not have. The FREMMs had an anchor on each side of the bow; the real ships carry one, in a pocket on the stem. Smaller faults on 13 other models were fixed too.

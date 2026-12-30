@@ -42,6 +42,14 @@ src('prevaux','_e.mm,_e.nn,',L(('Mer et Marine, December 2026',MM+'la-premiere-s
 src('benebig','_e.list,_e.mm,','[_e.list,["Seaforces, POM class","https://www.seaforces.org/marint/French-Navy/Patrol-Vessel/Patrouilleur-Outre-mer-POM-OPV.htm"],]')
 src('bgdm','_e.nn,_e.mm,',L(('Mer et Marine, French mine warfare drones and motherships',MM+'thales-ou-en-sont-les-livraisons-d-usv-de-guerre-des-mines-francais'),('Naval News, February 2025',NN+'2025/02/belgian-dutch-and-french-ink-agreement-to-adjust-rmcm-vessel-to-french-needs/'))[:-1]+',]')
 src('protee','_e.mm',L(('Mer et Marine, November 2026',MM+'guerre-des-mines-la-marine-nationale-va-affreter-aux-abeilles-deux-navires-equipes-du-lars-des'),('Mer et Marine, first ship expected from 2027',MM+'guerre-des-mines-la-marine-nationale-attend-son-premier-porte-drones-civil-des-2027')))
+# positions that follow the repaired models (tools/french-navy-models)
+r('fdi:[["caiman",13,0,5.15,0]],fdi_xl:[["caiman",13,0,5.15,0]]','fdi:[["caiman",13,0,5.86,0]],fdi_xl:[["caiman",13,0,5.86,0]]')
+r('[[77.5,0,20],"Sea Fire radar"','[[77.5,0,23.4],"Sea Fire radar"')
+r('[[100,0,8.6],"16 Sylver A50 cells"','[[100,0,10.1],"16 Sylver A50 cells"')
+r('[[59,8,8.5],"Boat bay"','[[53,8,9.7],"Boat bay"')
+r('[[71,0,12],"New middle section"','[[71,0,14.2],"New middle section"')
+r('he(Nt(l,30,96),12.2,6.4)','he(Nt(l,30,96),14.3,6.4)')
+r('fdi:[-7,44],fdi_xl:[-7,44]','fdi:[-7,56],fdi_xl:[-7,56]')
 # version stamps, so visitors never get a mix of old and new files
 h=hashlib.sha256()
 for root,dirs,files in sorted(os.walk(d)):
