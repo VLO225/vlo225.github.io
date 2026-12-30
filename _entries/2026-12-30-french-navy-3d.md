@@ -1,5 +1,5 @@
 ---
-title: "The French Navy in 3D: 26 Ships at One Scale"
+title: "The French Navy in 3D: 27 Ships at One Scale"
 type: interactive
 date: 2026-12-30
 embed: /interactives/french-navy/
@@ -26,12 +26,13 @@ sources:
   - "[Future French Ballistic Missile Submarines will be named Invincible-class](https://www.navalnews.com/naval-news/2026/03/future-french-ballistic-missile-submarines-will-be-named-invincible-class/), Naval News, March 2026"
   - "[SSBN 3G](https://naval-group.com/en/ssbn-3g-key-program-long-term-deterrence), Naval Group (launch and delivery dates)"
   - "[Amiral Ronarc'h to enter service in 2027](https://www.meretmarine.com/fr/defense/l-admission-au-service-actif-de-l-amiral-ronarc-h-interviendra-en-2027), Mer et Marine (in French)"
+  - "[Naval Group unveils a larger, more powerful FDI frigate](https://www.navalnews.com/event-news/euronaval-2026/2026/11/naval-group-unveils-a-larger-more-powerful-fdi-frigate/), Naval News, November 2026"
   - "[First sea trip of Trolley de Prévaux postponed](https://www.meretmarine.com/fr/defense/la-premiere-sortie-en-mer-du-ph-trolley-de-prevaux-reportee-de-quelques-semaines), Mer et Marine, December 2026 (in French)"
   - "[French mine warfare drones and motherships](https://www.meretmarine.com/fr/defense/thales-ou-en-sont-les-livraisons-d-usv-de-guerre-des-mines-francais), Mer et Marine (in French)"
   - "Figures for every ship are linked in its panel in the interactive"
   - "Photos and drawings used for measuring: Wikimedia Commons, the French Navy, Naval Group and Naval News. Skies: [Poly Haven](https://polyhaven.com), CC0. Models by @VLO225"
 ---
-The French fleet of today and the ships on the way, with **26 ships and submarines at one scale**. One ship stands for each class. Move the year slider to see which ones serve when, from 2026 to 2045.
+The French fleet of today and the ships on the way, with **27 ships and submarines at one scale**, one of them a concept. One ship stands for each class. Move the year slider to see which ones serve when, from 2026 to 2045.
 
 **What you can do**
 
@@ -45,7 +46,7 @@ The French fleet of today and the ships on the way, with **26 ships and submarin
 **The ships**
 
 - **Carriers and big deck ships:** Charles de Gaulle, France Libre and Mistral.
-- **Frigates:** Forbin, Aquitaine, Alsace, Amiral Ronarc'h, La Fayette and Floréal.
+- **Frigates:** Forbin, Aquitaine, Alsace, Amiral Ronarc'h, La Fayette and Floréal, plus the FDI XL, a longer frigate that Naval Group showed in November 2026 and nobody has ordered.
 - **Patrol ships:** the European Patrol Corvette, Trolley de Prévaux, Auguste Bénébig, La Confiance and Commandant Blaison.
 - **Submarines:** Suffren, Améthyste, Le Triomphant and L'Invincible.
 - **Supply, mines and support:** Jacques Chevallier, the mine warfare mothership, a chartered drone carrier, Céphée, D'Entrecasteaux, Loire, Dupuy de Lôme and Beautemps-Beaupré.

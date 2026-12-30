@@ -31,6 +31,8 @@
     oct: ["Marine Insight, October 2026", "https://www.marineinsight.com/french-frigate-shoots-down-missile-near-belgian-minehunter-in-bab-el-mandeb-strait/"],
     als: ["The War Zone, interview with Alsace’s captain", "https://www.twz.com/sea/french-frigate-captain-describes-frenetic-red-sea-combat"],
     fdi: ["Janes, November 2026", "https://www.janes.com/defence-intelligence-insights/defence-news/sea/france-doubles-up-on-aster-missile-numbers-for-fdi-frigates"],
+    fdxl: ["EDR Magazine, November 2026", "https://www.edrmagazine.eu/euronaval-2026-a-family-of-fdi-frigates-for-naval-group-additional-vlss-for-french-navy-ships"],
+    mica: ["EDR Magazine, VL MICA NG", "https://www.edrmagazine.eu/naval-launch-customer-for-mbdas-vl-mica-ng"],
     mdcn: ["Seaforces, MdCN", "https://www.seaforces.org/wpnsys/SURFACE/MBDA-MDCN.htm"],
     rf: ["Thales, RAPIDFire", "https://www.thalesgroup.com/en/news-centre/press-releases/thales-and-knds-france-unveil-rapidfire-land-land-based-variant-40-mm"],
     rf2: ["Seaforces, RAPIDFire", "https://www.seaforces.org/wpnsys/SURFACE/KNDS-RapidFire.htm"],
@@ -92,6 +94,11 @@
       main: [m(76, "Gun_76mm")], small: both(20, "Gun_20mm", NAR), vls: { "Aster 30": /^VLS_Aster_Lid_0[1-8]/, "Aster 15": /^VLS_Aster_Lid_(09|1\d)/ }, exo: 1, dec: 1, mu: [71.5, 8, 8],
       rows: [["Aster 30 and Aster 15", "16 cells now. In November 2026 France ordered a second set, to bring all five ships to 32."], L_76, L_NAR, L_DEC, L_EXO, L_MU], src: [S.fdi, S.ast, S.exo, S.mu90],
     },
+    // a shipbuilder's concept: the split of the cells is ours
+    fdi_xl: {
+      main: [m(76, "Gun_76mm")], small: both(20, "Gun_20mm", NAR), vls: { "Aster 30": /^VLS_Aster_\d_Lid_/, "VL MICA NG": /^VLS_Mid_Lid_/ }, exo: 1, box: [["Exocet_1", "Exocet_2"], ["Exocet_3", "Exocet_4"]], dec: 1, mu: [80.5, 8, 8],
+      rows: [["Aster 30", "32 cells at the bow, for Aster 15 or Aster 30."], ["VL MICA NG", "18 more cells in the middle. Reaches about 40 km. CAMM-ER is the other choice."], ["Exocet MM40", "16 missiles instead of 8, two launchers facing each side."], L_76, L_NAR, L_DEC, L_MU], src: [S.fdxl, S.mica, S.exo, S.mu90],
+    },
     lafayette: {
       main: [m(100, "Gun_100mm")], mis: { Mistral: { sadral: "SADRAL_1", two: "SADRAL_2" } }, exo: 1,
       rows: [["Mistral", "Two launchers with six heat-seeking missiles each, moved here from retired frigates. The newest missile reaches up to 8 km."], ["100 mm gun", "78 rounds a minute, 13.5 kg shells."], L_EXO], src: [S.sad, S.mis, S.f100],
@@ -107,6 +114,7 @@
   const MIS = {
     "Aster 30": { k: "sam", L: 2.65, r: 0.09, a: 185, top: 1050, b: [2.25, 0.18, 2.3] },
     "Aster 15": { k: "sam", L: 2.6, r: 0.09, a: 165, top: 900, b: [1.6, 0.18, 1.7] },
+    "VL MICA NG": { k: "sam", L: 3.1, r: 0.08, a: 170, top: 850, plain: 1 },
     "Air defence missile": { k: "sam", L: 3.3, r: 0.08, a: 170, top: 850, plain: 1 },
     Mistral: { k: "sam", L: 1.88, r: 0.045, a: 300, top: 830, tube: 1, plain: 1 },
     Exocet: { k: "cruise", L: 4.8, r: 0.175, a: 66, b: [1, 0.175, 2.3], alt: 8, v: 290, box: 1, span: 0.42 },
@@ -411,7 +419,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
     const local = (p) => wpos(s, p);
     if (o.from) { q.p = o.from.clone(); q.d = o.dir.clone(); q.v = 26; }
     else if (M.box) {
-      const sd = q.side, L = s.id === "lafayette" ? [62.6, 12.6, 0] : null, e = s.P[sd > 0 ? "Exocet_1" : "Exocet_2"];
+      const sd = q.side, L = s.id === "lafayette" ? [62.6, 12.6, 0] : null, e = s.P[K.box ? K.box[sd > 0 ? 0 : 1][((s.exoN || 0) >> 1) % 2] : sd > 0 ? "Exocet_1" : "Exocet_2"];
       const c = L ? V(...L) : (() => { const b = new T.Box3().setFromObject(e); return b.getCenter(V()).applyMatrix4(s.own.uInv.value); })();
       c.x += [0.45, -0.45][(s.exoN = (s.exoN || 0) + 1) % 2]; c.z += sd * 0.6; c.y += 0.4;
       q.p = local(c); q.d = V(0, Math.sin(0.27), sd * Math.cos(0.27)).transformDirection(s.root.matrixWorld); q.v = 24;
