@@ -49,6 +49,7 @@ The French fleet of today and the ships on the way, with **27 ships and submarin
 - **Compare** ships side by side, with missiles, radar, sonar, aircraft and boats, or lay one hull over another as a glowing outline.
 - **See how far they sail** from any port, by sea around the land.
 - **Copy a link** to exactly what you see.
+- **Share one ship** with a link that shows its own banner. The [Rafale launch](/ship/charles-de-gaulle/rafale-launch/) and the [M51 launch](/ship/le-triomphant/m51-launch/) have one too.
 - **See the weapons at work** in short staged scenes on the armed ships.
 
 **The ships**

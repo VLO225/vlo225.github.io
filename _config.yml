@@ -40,6 +40,8 @@ defaults:
     values: { layout: entry }
   - scope: { path: "" }
     values: { layout: default }
+  - scope: { path: "ship" }   # share pages with banners, they only pass people on
+    values: { sitemap: false }
 
 feed:
   path: /posts-feed.xml
