@@ -73,3 +73,5 @@ The French fleet of today and the ships on the way, with **27 ships and submarin
 - **Alsace and Aquitaine:** they had an anchor on each side of the bow. The real ships carry one, in a pocket on the stem.
 
 Smaller faults on 11 other models were fixed too. The page now also shows how many ships each class has, from the Navy's list of 17 December 2026.
+
+**Scenes improved on 31 December 2026.** Torpedoes now leave through a door in the ship's side, with the tubes visible behind it. Before, they appeared outside a closed hull. Landing gear now folds away instead of shrinking, and the ballistic missile scene has clearer camera views. The number of tubes follows published sources, except on the FDI XL, where it is our guess. The exact place of the doors is our estimate.

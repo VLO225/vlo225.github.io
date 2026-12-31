@@ -78,25 +78,25 @@
     prevaux: { main: [m(40, "RapidFire_40mm")], rows: [["RAPIDFire 40 mm", "Up to 200 rounds a minute, out to 4 km. Made for drones, aircraft and boats."]], src: [S.rf, S.rf2] },
     bgdm: { main: [m(40, "RapidFire_40mm")], rows: [["RAPIDFire 40 mm", "Up to 200 rounds a minute, out to 4 km."]], src: [S.rf, S.rf2] },
     horizon_fr: {
-      main: both(76, "Gun_76mm"), mg: MGS, vls: { "Aster 30": /^VLS_Lid_(0\d|1\d|2\d)$/, "Aster 15": /^VLS_Lid_(3\d|4\d)$/ }, exo: 1, dec: 1, mu: [75, 9.7, 7.2],
+      main: both(76, "Gun_76mm"), mg: MGS, vls: { "Aster 30": /^VLS_Lid_(0\d|1\d|2\d)$/, "Aster 15": /^VLS_Lid_(3\d|4\d)$/ }, exo: 1, dec: 1, mu: [77.5, 6.2, 9.9],
       rows: [["Aster 30", "32 missiles. Reach about 100 to 120 km."], ["Aster 15", "16 missiles for closer in, about 30 km."], ["Two 76 mm guns", "120 rounds a minute each."], L_DEC, L_EXO, L_MU, L_MG], src: [S.ast, S.exo, S.mu90],
     },
     aquitaine: {
-      ...FREMM_GUNS, vls: { "Aster 15": /^VLS_Aster15_Lid/, MdCN: /^VLS_MdCN_Lid/ }, exo: 1, dec: 1, mu: [69.7, 6, 9],
+      ...FREMM_GUNS, vls: { "Aster 15": /^VLS_Aster15_Lid/, MdCN: /^VLS_MdCN_Lid/ }, exo: 1, dec: 1, mu: [69.7, 5.5, 9],
       rows: [["Aster 15", "16 missiles. Reach about 30 km."], L_76, L_NAR, L_DEC, L_EXO, L_MU, ["MdCN", "16 cruise missiles against targets on land, well over 1,000 km away."]],
       real: "Sister ship Languedoc shot down two drones with Aster 15 on 9 December 2023, and another with her 76 mm gun in the night of 1 to 2 October 2026. In April 2018 frigates of this class fired three MdCN at Syria, the first use of that missile.", src: [S.lang, S.oct, S.mdcn, S.nar, S.exo, S.mu90],
     },
     alsace: {
-      ...FREMM_GUNS, vls: { "Aster 30": /^VLS_Aster30_Lid/, "Aster 15": /^VLS_Aster15_Lid/ }, exo: 1, dec: 1, mu: [69.7, 6, 9], abm: 1,
+      ...FREMM_GUNS, vls: { "Aster 30": /^VLS_Aster30_Lid/, "Aster 15": /^VLS_Aster15_Lid/ }, exo: 1, dec: 1, mu: [69.7, 5.5, 9], abm: 1,
       rows: [L_A30, L_A15, L_76, L_NAR, L_DEC, L_EXO, L_MU], real: "On 21 March 2024 Alsace stopped three ballistic missiles in the Red Sea with Aster 30.", src: [S.als, S.ast, S.nar, S.exo, S.mu90],
     },
     fdi: {
-      main: [m(76, "Gun_76mm")], small: both(20, "Gun_20mm", NAR), vls: { "Aster 30": /^VLS_Aster_Lid_0[1-8]/, "Aster 15": /^VLS_Aster_Lid_(09|1\d)/ }, exo: 1, dec: 1, mu: [71.5, 8, 8],
+      main: [m(76, "Gun_76mm")], small: both(20, "Gun_20mm", NAR), vls: { "Aster 30": /^VLS_Aster_Lid_0[1-8]/, "Aster 15": /^VLS_Aster_Lid_(09|1\d)/ }, exo: 1, dec: 1, mu: [70.47, 4.83, 8, 0.64, 0.75],
       rows: [["Aster 30 and Aster 15", "16 cells now. In November 2026 France ordered a second set, to bring all five ships to 32."], L_76, L_NAR, L_DEC, L_EXO, L_MU], src: [S.fdi, S.ast, S.exo, S.mu90],
     },
     // a shipbuilder's concept: the split of the cells is ours
     fdi_xl: {
-      main: [m(76, "Gun_76mm")], small: both(20, "Gun_20mm", NAR), vls: { "Aster 30": /^VLS_Aster_\d_Lid_/, "VL MICA NG": /^VLS_Mid_Lid_/ }, exo: 1, box: [["Exocet_1", "Exocet_2"], ["Exocet_3", "Exocet_4"]], dec: 1, mu: [80.5, 8, 8],
+      main: [m(76, "Gun_76mm")], small: both(20, "Gun_20mm", NAR), vls: { "Aster 30": /^VLS_Aster_\d_Lid_/, "VL MICA NG": /^VLS_Mid_Lid_/ }, exo: 1, box: [["Exocet_1", "Exocet_2"], ["Exocet_3", "Exocet_4"]], dec: 1, mu: [78.95, 5, 8, 1.17, 0.82],
       rows: [["Aster 30", "32 cells at the bow, for Aster 15 or Aster 30."], ["VL MICA NG", "18 more cells in the middle. Reaches about 40 km. CAMM-ER is the other choice."], ["Exocet MM40", "16 missiles instead of 8, two launchers facing each side."], L_76, L_NAR, L_DEC, L_MU], src: [S.fdxl, S.mica, S.exo, S.mu90],
     },
     lafayette: {
@@ -731,7 +731,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
   function stepFish(f, dt) {
     f.t += dt;
     if (f.air) {
-      f.u.y -= 9.8 * dt; f.p.addScaledVector(f.u, dt); turn(f.d, f.u.clone().normalize(), dt * 1.1);
+      if (f.t > 0.2) f.u.y -= 9.8 * dt; f.p.addScaledVector(f.u, dt); turn(f.d, f.u.clone().normalize(), dt * 1.1);
       if (f.p.y < sea(f.p)) { f.air = 0; f.wet = f.t; splash(f.p, 1.6); f.v = 16; bang(900, 90, 0.8, 0.8, f.p); }
     } else {
       const h = f.tg.p.clone().sub(f.p), r = h.length(); h.y = (f.deep ?? f.tg.p.y) - f.p.y; if (r > 90) h.y = Math.max(h.y, -r * 0.35);
@@ -744,18 +744,20 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
     f.o.position.copy(f.p); flat(f.o, f.d); f.o.rotateY(0);
   }
   const chaseFish = (f, k) => () => { const d = f.d.clone().setY(f.d.y * 0.6).normalize(), r = side(d).setY(0).normalize(); return { p: f.p.clone().addScaledVector(d, -9.5 * k).addScaledVector(r, 4.4 * k).add(V(0, 2.4 * k, 0)), t: f.p.clone().addScaledVector(d, 11 * k), f: 50 }; };
+  // tubes on each side. DDX, FREMM EVO and FDI XL are our guess
+  const MU_N = { horizon_fr: 2, doria: 1, aquitaine: 2, alsace: 2, fdi: 2, fdi_xl: 2, fremm_gp: 3, fremm_asw: 3, bersagliere: 3, ppa_full: 3, ddx: 3 };
   function torpedo() {
     const s = begin("torp", {}), K = kitOf(s), sg = sunSide(), t = (run.tg = target("usub", s, sg * 1.15, 270));
-    const a = K.mu, at = V(a[0], a[1], a[2] * sg), out = V(0.12, 0, sg).normalize(); let f = null;
+    const a = K.mu, at = V(a[0], a[1], a[2] * sg), out = V(0.12, 0, sg).normalize(); let f = null; const D = FRP.door(s, a, sg, MU_N[s.id] || 2, mk); W.door = D;
     cap("A submarine is close by. The frigate answers with a light torpedo.");
-    cut(() => ({ p: wpos(s, [a[0] + 21, a[1] + 2.5, (a[2] + 19) * sg]), t: wpos(s, [a[0], a[1] - 2.5, (a[2] + 4) * sg]), f: 46 }));
+    cut(() => { const c = wpos(s, [a[0] + 0.5, a[1] - 0.9, (D.z + 1) * sg]); if (f) c.lerp(f.p, 0.6 * ss(0, 0.6, f.t)); return { p: wpos(s, [a[0] + 10, a[1] + 1.8, (D.z + 9) * sg]), t: c, f: 46 }; });
     run.step = (dt) => {
-      const r = run;
-      if (!f && r.t > 1.3) {
-        const d = out.clone().transformDirection(s.root.matrixWorld), p = wpos(s, at);
-        f = { o: mk("mu90"), p: p.clone().addScaledVector(d, -1.6), d: d.clone(), u: d.clone().multiplyScalar(15), v: 15, t: 0, air: 1, tg: t, top: 25.7, hit: 5 }; fishes.push(f);
+      const r = run; D.open((r.t - 0.5) / 1.1);
+      if (!f && r.t > 2.1) {
+        const L = D.fire(), d = L.d, p = L.p.clone().addScaledVector(d, 3.2);
+        f = { o: mk("mu90"), p: L.p.clone(), d: d.clone(), u: d.clone().multiplyScalar(15), v: 15, t: 0, air: 1, tg: t, top: 25.7, hit: 5 }; f.o.material = D.mat; f.o.position.copy(f.p); fishes.push(f);
         for (let i = 0; i < 26; i++) puff(p, d.clone().multiplyScalar(rn(4, 18)).add(V(zz(2), zz(2), zz(2))), { life: rn(0.7, 1.8), size: 0.3, grow: 1.5, op: 0.5, shade: 1.1, drag: 3 });
-        bang(1600, 200, 0.6, 1, p); cap("Compressed air throws it clear of the side.");
+        bang(1600, 200, 0.6, 1, p); cap("A door in the side is open. Compressed air throws the torpedo out of its tube.");
       }
       if (f && !f.air && !r.a && f.t - f.wet > 0.8) { r.a = 1; env("under"); cut(chaseFish(f, 0.8)); cap("Under water it steers by itself and listens for the submarine."); F.snd.ping(); r.pg = 2; }
       if (r.a && !f.done) { r.pg -= dt; if (r.pg < 0) { r.pg = 1.5; F.snd.ping(); } if (!r.n && f.p.distanceTo(t.p) < 75) { r.n = 1; const c = t.p.clone(); cut(() => ({ p: c.clone().add(V(-16, 13, -sg * 42)), t: c.clone().add(V(0, 0, 0)), f: 50 }), 0.6); } }
@@ -852,6 +854,8 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
     };
     after(() => {});
   }
+  const lookBack = (q) => { let d = null; return (dt) => { d ? d.lerp(q.d, ease(dt, 4)).normalize() : (d = q.d.clone()); const r = V(-d.z, 0, d.x); r.lengthSq() < 1e-4 ? r.set(1, 0, 0) : r.normalize(); return { p: q.p.clone().addScaledVector(d, 15).addScaledVector(r, 9), t: q.p.clone().addScaledVector(d, -7), f: 52 }; }; };
+  const meetUp = (q, t, g) => { let end = null; return () => { if ((q.done || !t.alive) && !end) end = t.p.clone(); const c = end || t.p.clone().addScaledVector(t.v, q.p.distanceTo(t.p) / (q.v + 900)); return { p: c.clone().addScaledVector(g, 92).addScaledVector(t.az, -26).add(V(0, -46, 0)), t: c, f: 54 }; }; };
   function abm() {
     const s = begin("abm", {}), t = (run.tg = target("ballistic", s, sunSide() * 1.1, 4200)); let q = null;
     cap("A ballistic missile falls towards the ship from far above.");
@@ -860,8 +864,8 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
       const r = run;
       if (!q && r.t > 2.6) { q = launchMissile(s, "Aster 30", t, { az: t.az }); cap("One Aster 30 goes up to meet it."); cut(atLaunch(q)); }
       if (q && !q.done) {
-        if (!q.w1 && q.t > 1.5) { q.w1 = 1; cut(chase(q)); }
-        if (!q.w2 && q.w1 && q.p.distanceTo(t.p) / (q.v + 900) < 0.9) { q.w2 = 1; const g = side(t.az), at = t.p.clone().addScaledVector(t.v, q.p.distanceTo(t.p) / (q.v + 900)); cut(() => { const c = t.alive ? at : t.p; return { p: c.clone().addScaledVector(g, 62).addScaledVector(t.az, -30).add(V(0, -40, 0)), t: c.clone(), f: 54 }; }, 0.35); }
+        if (!q.w1 && q.t > 1.5) { q.w1 = 1; cut(lookBack(q)); }
+        if (!q.w2 && q.w1 && q.p.distanceTo(t.p) / (q.v + 900) < 0.6) { q.w2 = 1; cut(meetUp(q, t, side(t.az)), 0.35); cap("They meet at almost 2 km a second."); }
       }
       if (q?.done) { q.done += dt; if (q.hit && !r.said) { r.said = 1; cap("Intercept. Alsace did this three times on 21 March 2024."); } if (q.done > 4.2) return finish(); }
       if (r.t > 30) finish();
@@ -944,6 +948,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
   function finish() { const back = opt.follow && dir; const far0 = ship && F.cam.position.distanceTo(mid(ship)) > 700; W.stop(1); if (back) F.goTo(F.goal(), far0); F.ui(); }
   W.stop = () => {
     if (!W.on) return;
+    if (W.door) { W.door.close(); W.door = null; }
     W.on = 0; document.body.classList.remove("fwon"); run = null; dir = null; shot = null; auto = 1; rate = 1;
     if (gunner) { gunner.g.manual = 0; gunner = null; hud?.remove(); hud = null; document.body.classList.remove("fwg"); F.ctl.enabled = true; }
     for (const g of Object.values(ship?.fw || {})) { g.want = null; g.cycle = undefined; }

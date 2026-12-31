@@ -71,7 +71,7 @@ s=re.sub(r'(<button id="png"[^>]*>)Save picture<',r'\1Save<span class="wd"> pict
 if 'id="abin"' not in s:
     x='<h3>Not included</h3><p>The inside of the ships is not modelled.</p>'; assert x in s
     s=s.replace(x,'<h3 id="abin">Inside the ships</h3><p>Cavour, Trieste and Todaro can be opened. Big spaces such as hangar, garage and dock use published sizes. Everything between them is our simple version: which room is where, how many there are, and what the machines look like. Screens show made-up pictures, and ammunition rooms on the two big ships are left out. The other ships are not modelled inside.</p><h3>Range map and comparison</h3><p>Ranges are published figures for one load of fuel at the speed shown. The sea routes are worked out here and are good to a few percent. Coastlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain). In the comparison, equipment follows the Navy’s pages, the builders and the press, with links under each table.</p>',1)
-for f in('app.js','weapons.js','ops.js','extras.js','inside.js'):
+for f in('parts.js','app.js','weapons.js','ops.js','extras.js','inside.js'):
     q=hashlib.sha256(open(P(f),'rb').read()).hexdigest()[:8]
     s,n=re.subn(r'src="%s(?:\?v=\w{8})?"'%re.escape(f),'src="%s?v=%s"'%(f,q),s); assert n==1
 wr('index.html',s); print('stamped',v)

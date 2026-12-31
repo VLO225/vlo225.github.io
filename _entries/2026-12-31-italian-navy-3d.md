@@ -60,3 +60,5 @@ The Italian fleet of today and the ships on the way, with **33 ships and submari
 *The inside views are simplified. The hangars, the garage and the dock use published lengths and widths. The rooms between them are our own simple version, machines are plain shapes, and ammunition rooms on the two big ships are left out. Sailing ranges are published figures, and the routes on the map are good to a few percent.*
 
 **Checked against sources.** Range and crew of the DDX were first listed as not published. Fincantieri gave both when the contract was signed: 4,000 nautical miles and a crew of 251. The other figures are linked on each ship's panel.
+
+**Scenes improved on 31 December 2026.** Torpedoes now leave through a door in the ship's side, with the tubes visible behind it. Before, they appeared outside a closed hull. Landing gear now folds away instead of shrinking, and the ballistic missile scene has clearer camera views. The number of tubes follows published sources, except on the DDX and the improved Bersagliere, where it is our guess. The exact place of the doors is our estimate.

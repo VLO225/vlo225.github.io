@@ -90,6 +90,9 @@ The After NFR-90 page is uploaded as a folder. Copy it over `interactives/after-
 The Spruance family page (`interactives/spruance-family`) works the same way, and its app.js already spins only the
 Phalanx barrels, so skip `fix_spinning_guns.py` for it.
 
+For the French and Italian Navy pages, first run `python3 -I tools/fix_navy_scenes.py interactives/<name>`. It adds the torpedo doors,
+the folding landing gear and the missile defence camera (shared parts in `tools/navy_parts.js`). Then run the page's own tool below.
+
 The French Navy page is uploaded as a folder too. Copy it over `interactives/french-navy`, then run only
 `python3 -I tools/fix_french_navy.py interactives/french-navy`. It adds the handle, version stamps, article links and a few fact fixes.
 

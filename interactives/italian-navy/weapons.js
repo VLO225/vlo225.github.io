@@ -60,7 +60,7 @@
     exo: ["French Ministry of Armed Forces, Exocet", "https://www.defense.gouv.fr/sites/default/files/ministere-armees/EXOCET%20MM40%20Block%203c.pdf"],
   };
   const T12 = [["Teseo_1"], ["Teseo_2"]];
-  const FREMM = { asm: "Teseo", box: T12, dart: 1, small: both(25, "Gun_25mm"), vls: { "Aster 30": /^VLS_Aster_Lid_0[1-8]/, "Aster 15": /^VLS_Aster_Lid_(09|1\d)/ }, dec: 1, mu: [62, 6, 9.4], hel: 1 };
+  const FREMM = { asm: "Teseo", box: T12, dart: 1, small: both(25, "Gun_25mm"), vls: { "Aster 30": /^VLS_Aster_Lid_0[1-8]/, "Aster 15": /^VLS_Aster_Lid_(09|1\d)/ }, dec: 1, mu: [62, 5.1, 9.4], hel: 1 };
   const REAL_BMD = "On 20 November 2026 the Navy announced that this ship had hit a ballistic target with two Aster 30, a first for Italy.";
   const KIT = {
     cavour: {
@@ -75,23 +75,23 @@
     lxd: { small: [...both(30, "Gun_30mm_1"), ...both(30, "Gun_30mm_2")], dec: 1, t: "Guns", rows: [["30 mm guns", "Four in the published design. The final fit can still change."], L_DEC], src: [] },
     ddx: {
       main: [m(76, "Gun_76mm_Stbd"), m(76, "Gun_76mm_Port"), m(76, "Gun_76mm_Aft")], small: [...both(30, "Gun_30mm_Mid"), ...both(30, "Gun_30mm_Aft"), m(30, "Gun_30mm_Bow")], mg: MGS, dart: 1,
-      vls: { "Aster 30": /^VLS_Fwd_Lid/, "Aster 15": /^VLS_Mid_Lid/ }, asm: "Teseo", box: [["Teseo_2"], ["Teseo_1"]], dec: 1, mu: [70, 7, 12.4], hel: 1, abm: 1, abmT: "This is planned for the DDX. An Italian ship first did it in November 2026.",
+      vls: { "Aster 30": /^VLS_Fwd_Lid/, "Aster 15": /^VLS_Mid_Lid/ }, asm: "Teseo", box: [["Teseo_2"], ["Teseo_1"]], dec: 1, mu: [70, 5.9, 12.4], hel: 1, abm: 1, abmT: "This is planned for the DDX. An Italian ship first did it in November 2026.",
       rows: [["Aster 30 and Aster 15", "80 cells. The newest Aster 30 should reach more than 150 km and stop ballistic missiles. The split shown here is ours."], L_76, L_30, L_TESE, L_MU, L_DEC], src: [S.ddx, S.tes, S.dart, S.dart2, S.mu90],
     },
     doria: {
-      main: [m(76, "Gun_76mm_Stbd"), m(76, "Gun_76mm_Port"), m(76, "Gun_76mm_Aft")], mg: MGS, dart: 1, vls: { "Aster 30": /^VLS_Lid_(0\d|1\d|2\d|3[0-2])$/, "Aster 15": /^VLS_Lid_(3[3-9]|4\d)$/ }, asm: "Teseo", box: T12, dec: 1, mu: [75, 7, 9.9], hel: 1,
+      main: [m(76, "Gun_76mm_Stbd"), m(76, "Gun_76mm_Port"), m(76, "Gun_76mm_Aft")], mg: MGS, dart: 1, vls: { "Aster 30": /^VLS_Lid_(0\d|1\d|2\d|3[0-2])$/, "Aster 15": /^VLS_Lid_(3[3-9]|4\d)$/ }, asm: "Teseo", box: T12, dec: 1, mu: [76.82, 6.07, 9.9, 1.2, 0.8], hel: 1,
       abm: 1, abmT: "Andrea Doria cannot do this yet. Her refit until the end of 2027 adds it.",
       rows: [["Aster 30", "Up to 48 cells are shared with Aster 15. Reaches about 100 to 120 km."], L_A15, L_76, L_TES, L_MU, L_DEC, L_MG], src: [S.ast, S.mlu, S.dart, S.dart2, S.tes, S.mu90],
     },
     fremm_gp: { ...FREMM, main: [m(127, "Gun_127mm")], aa: [m(76, "Gun_76mm_Aft")], vul: 1, rows: [["Aster 30 and Aster 15", "16 cells. They reach about 100 to 120 km and 30 km."], L_127, L_76, L_TES, L_MU, L_25, L_DEC], src: [S.fremm, S.vul, S.dart, S.dart2, S.tes, S.mu90] },
     fremm_asw: { ...FREMM, main: [m(76, "Gun_76mm_Fwd"), m(76, "Gun_76mm_Aft")], milas: 1, rows: [["Aster 30 and Aster 15", "16 cells. They reach about 100 to 120 km and 30 km."], L_MIL, L_MU, L_76, L_TES, L_25, L_DEC], src: [S.fremm, S.mil, S.dart, S.dart2, S.tes, S.mu90] },
     bersagliere: {
-      ...FREMM, main: [m(76, "Gun_76mm_Fwd"), m(76, "Gun_76mm_Aft")], small: both(30, "Gun_30mm"), box: [["Teseo_3", "Teseo_4"], ["Teseo_1", "Teseo_2"]], vls: { "Aster 30": /^VLS_Lid_/ }, mu: [62, 6, 9.6], abm: 1, abmT: "This is planned for the FREMM EVO. An Italian ship first did it in November 2026.",
+      ...FREMM, main: [m(76, "Gun_76mm_Fwd"), m(76, "Gun_76mm_Aft")], small: both(30, "Gun_30mm"), box: [["Teseo_3", "Teseo_4"], ["Teseo_1", "Teseo_2"]], vls: { "Aster 30": /^VLS_Lid_/ }, mu: [62, 5.7, 9.6], abm: 1, abmT: "This is planned for the FREMM EVO. An Italian ship first did it in November 2026.",
       rows: [["Aster 30 Block 1NT", "16 cells. The newest version should reach more than 150 km and stop ballistic missiles."], L_76, L_30, L_TESE, L_MU, L_DEC], src: [S.evo, S.tes, S.dart, S.dart2, S.mu90],
     },
     ppa_light: { main: [m(127, "Gun_127mm")], aa: [m(76, "Gun_76mm_Aft")], mg: MGS, vul: 1, dart: 1, t: "Guns", rows: [L_127, L_76, L_MG, ["No missiles yet", "The Light ships will get them when they are brought up to the Full standard."]], src: [S.ppa, S.vul, S.dart, S.dart2] },
     ppa_full: {
-      main: [m(127, "Gun_127mm")], aa: [m(76, "Gun_76mm_Aft")], mg: MGS, vul: 1, dart: 1, vls: { "Aster 30": /^VLS_A50_Lid_0[1-8]/, "Aster 15": /^VLS_A50_Lid_(09|1\d)/ }, asm: "Teseo", box: T12, dec: 1, mu: [78, 5.5, 8.2], hel: 1, abm: 1, abmT: "This ship did it for real in a test in November 2026.",
+      main: [m(127, "Gun_127mm")], aa: [m(76, "Gun_76mm_Aft")], mg: MGS, vul: 1, dart: 1, vls: { "Aster 30": /^VLS_A50_Lid_0[1-8]/, "Aster 15": /^VLS_A50_Lid_(09|1\d)/ }, asm: "Teseo", box: T12, dec: 1, mu: [78, 4.9, 8.2], hel: 1, abm: 1, abmT: "This ship did it for real in a test in November 2026.",
       rows: [["Aster 30 and Aster 15", "16 cells. They reach about 100 to 120 km and 30 km."], L_127, L_76, L_TESE, L_MU, L_DEC, L_MG], real2: REAL_BMD, src: [S.bmd, S.vul, S.dart, S.dart2, S.tes, S.mu90],
     },
     mmpc: { main: [m(76, "Gun_76mm")], small: both(30, "Gun_30mm"), vls: { "Air defence missile": /^VLS_Fwd_Lid_/ }, dec: 1, rows: [["Air defence missile", "The type has not been chosen."], ["76 mm and 30 mm guns", "As in the builders’ picture. The Italian fit is not decided."], L_DEC], src: [] },
@@ -105,8 +105,8 @@
     todaro: { tube: [53, -2, 0], rows: [L_BSA], src: [S.bsa, S.bsw] },
     nfs: { tube: [56, -2, 0], rows: [L_BSA], src: [S.bsa, S.bsw] },
     sauro: { tube: [63, -1.5, 0], a184: 1, rows: [["A184 torpedo", "An older heavy torpedo, electric and steered by wire."]], src: [] },
-    horizon_fr: { main: both(76, "Gun_76mm"), mg: MGS, vls: { "Aster 30": /^VLS_Lid_(0\d|1\d|2\d|3[0-2])$/, "Aster 15": /^VLS_Lid_(3[3-9]|4\d)$/ }, asm: "Exocet", box: [["Exocet_1"], ["Exocet_2"]], dec: 1, mu: [75, 7, 9.9], rows: [L_A30, L_A15, ["Two 76 mm guns", "120 rounds a minute each."], ["Exocet MM40", "The French anti-ship missile. The newest version reaches up to 200 km."], L_MU, L_DEC], src: [S.ast, S.exo, S.mu90] },
-    aquitaine: { main: [m(76, "Gun_76mm")], small: both(20, "Gun_20mm"), mg: MGS, vls: { "Aster 15": /^VLS_Aster15_Lid/, MdCN: /^VLS_MdCN_Lid/ }, asm: "Exocet", box: [["Exocet_1"], ["Exocet_2"]], dec: 1, mu: [69.7, 6, 9], rows: [["Aster 15", "16 missiles. Reach about 30 km."], ["MdCN", "16 cruise missiles against targets on land, well over 1,000 km away."], ["Exocet MM40", "The French anti-ship missile. The newest version reaches up to 200 km."], ["76 mm gun", "120 rounds a minute."], L_MU, L_DEC], src: [S.mdcn, S.exo, S.mu90] },
+    horizon_fr: { main: both(76, "Gun_76mm"), mg: MGS, vls: { "Aster 30": /^VLS_Lid_(0\d|1\d|2\d|3[0-2])$/, "Aster 15": /^VLS_Lid_(3[3-9]|4\d)$/ }, asm: "Exocet", box: [["Exocet_1"], ["Exocet_2"]], dec: 1, mu: [77.5, 6.2, 9.9], rows: [L_A30, L_A15, ["Two 76 mm guns", "120 rounds a minute each."], ["Exocet MM40", "The French anti-ship missile. The newest version reaches up to 200 km."], L_MU, L_DEC], src: [S.ast, S.exo, S.mu90] },
+    aquitaine: { main: [m(76, "Gun_76mm")], small: both(20, "Gun_20mm"), mg: MGS, vls: { "Aster 15": /^VLS_Aster15_Lid/, MdCN: /^VLS_MdCN_Lid/ }, asm: "Exocet", box: [["Exocet_1"], ["Exocet_2"]], dec: 1, mu: [69.7, 5.5, 9], rows: [["Aster 15", "16 missiles. Reach about 30 km."], ["MdCN", "16 cruise missiles against targets on land, well over 1,000 km away."], ["Exocet MM40", "The French anti-ship missile. The newest version reaches up to 200 km."], ["76 mm gun", "120 rounds a minute."], L_MU, L_DEC], src: [S.mdcn, S.exo, S.mu90] },
   };
   // for the group at sea, where the ships are light models without parts: launch cells and 76 mm guns, in metres
   const AA = {
@@ -762,7 +762,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
   function stepFish(f, dt) {
     f.t += dt;
     if (f.air) {
-      f.u.y -= 9.8 * dt; f.p.addScaledVector(f.u, dt); turn(f.d, f.u.clone().normalize(), dt * 1.1);
+      if (f.t > 0.2) f.u.y -= 9.8 * dt; f.p.addScaledVector(f.u, dt); turn(f.d, f.u.clone().normalize(), dt * 1.1);
       if (f.p.y < sea(f.p)) { f.air = 0; f.wet = f.t; splash(f.p, 1.6); f.v = 16; bang(900, 90, 0.8, 0.8, f.p); }
     } else {
       const h = f.tg.p.clone().sub(f.p), r = h.length(); h.y = (f.deep ?? f.tg.p.y) - f.p.y; if (r > 90) h.y = Math.max(h.y, -r * 0.35);
@@ -782,18 +782,20 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
       if (f?.done && !r.h) { r.h = 1; F.scene.remove(f.o); blast(f.p, 0.9); t.alive = 0; cap(r.end || "Hit. The ship’s helicopter can carry the same torpedo."); }
       if (r.h) { r.h += dt; if (r.h > 3.2 && !r.up) { r.up = 1; env("sea"); const c = V(t.p.x, 0, t.p.z); const a = t.az, h = side(a); r.x = c; cut(() => ({ p: c.clone().addScaledVector(a, 80).addScaledVector(h, 34).add(V(0, 13, 0)), t: c.clone().addScaledVector(a, -30).add(V(0, 9, 0)), f: 46 })); column(c, 0.7); cap("On the surface there is only a burst of white water."); } if (r.h > 7.5) return finish(), 1; }
   }
+  // tubes on each side. DDX, FREMM EVO and FDI XL are our guess
+  const MU_N = { horizon_fr: 2, doria: 1, aquitaine: 2, alsace: 2, fdi: 2, fdi_xl: 2, fremm_gp: 3, fremm_asw: 3, bersagliere: 3, ppa_full: 3, ddx: 3 };
   function torpedo() {
     const s = begin("torp", {}), K = kitOf(s), sg = sunSide(), t = (run.tg = target("usub", s, sg * 1.15, 270));
-    const a = K.mu, at = V(a[0], a[1], a[2] * sg), out = V(0.12, 0, sg).normalize(); let f = null;
+    const a = K.mu, at = V(a[0], a[1], a[2] * sg), out = V(0.12, 0, sg).normalize(); let f = null; const D = FRP.door(s, a, sg, MU_N[s.id] || 2, mk); W.door = D;
     cap("A submarine is close by. The frigate answers with a light torpedo.");
-    cut(() => ({ p: wpos(s, [a[0] + 21, a[1] + 2.5, (a[2] + 19) * sg]), t: wpos(s, [a[0], a[1] - 2.5, (a[2] + 4) * sg]), f: 46 }));
+    cut(() => { const c = wpos(s, [a[0] + 0.5, a[1] - 0.9, (D.z + 1) * sg]); if (f) c.lerp(f.p, 0.6 * ss(0, 0.6, f.t)); return { p: wpos(s, [a[0] + 10, a[1] + 1.8, (D.z + 9) * sg]), t: c, f: 46 }; });
     run.step = (dt) => {
-      const r = run;
-      if (!f && r.t > 1.3) {
-        const d = out.clone().transformDirection(s.root.matrixWorld), p = wpos(s, at);
-        f = { o: mk("mu90"), p: p.clone().addScaledVector(d, -1.6), d: d.clone(), u: d.clone().multiplyScalar(15), v: 15, t: 0, air: 1, tg: t, top: 25.7, hit: 5 }; fishes.push(f);
+      const r = run; D.open((r.t - 0.5) / 1.1);
+      if (!f && r.t > 2.1) {
+        const L = D.fire(), d = L.d, p = L.p.clone().addScaledVector(d, 3.2);
+        f = { o: mk("mu90"), p: L.p.clone(), d: d.clone(), u: d.clone().multiplyScalar(15), v: 15, t: 0, air: 1, tg: t, top: 25.7, hit: 5 }; f.o.material = D.mat; f.o.position.copy(f.p); fishes.push(f);
         for (let i = 0; i < 26; i++) puff(p, d.clone().multiplyScalar(rn(4, 18)).add(V(zz(2), zz(2), zz(2))), { life: rn(0.7, 1.8), size: 0.3, grow: 1.5, op: 0.5, shade: 1.1, drag: 3 });
-        bang(1600, 200, 0.6, 1, p); cap("Compressed air throws it clear of the side.");
+        bang(1600, 200, 0.6, 1, p); cap("A door in the side is open. Compressed air throws the torpedo out of its tube.");
       }
       if (hunt(r, f, t, sg, dt)) return;
       if (r.t > 45) finish();
@@ -820,6 +822,8 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
     };
     after(() => {});
   }
+  const lookBack = (q) => { let d = null; return (dt) => { d ? d.lerp(q.d, ease(dt, 4)).normalize() : (d = q.d.clone()); const r = V(-d.z, 0, d.x); r.lengthSq() < 1e-4 ? r.set(1, 0, 0) : r.normalize(); return { p: q.p.clone().addScaledVector(d, 15).addScaledVector(r, 9), t: q.p.clone().addScaledVector(d, -7), f: 52 }; }; };
+  const meetUp = (q, t, g) => { let end = null; return () => { if ((q.done || !t.alive) && !end) end = t.p.clone(); const c = end || t.p.clone().addScaledVector(t.v, q.p.distanceTo(t.p) / (q.v + 900)); return { p: c.clone().addScaledVector(g, 92).addScaledVector(t.az, -26).add(V(0, -46, 0)), t: c, f: 54 }; }; };
   function abm() {
     const s = begin("abm", {}), t = (run.tg = target("ballistic", s, sunSide() * 1.1, 4200)); let q = null;
     cap("A ballistic missile falls towards the ship from far above.");
@@ -828,8 +832,8 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
       const r = run;
       if (!q && r.t > 2.6) { q = launchMissile(s, "Aster 30", t, { az: t.az }); cap("One Aster 30 goes up to meet it."); cut(atLaunch(q)); }
       if (q && !q.done) {
-        if (!q.w1 && q.t > 1.5) { q.w1 = 1; cut(chase(q)); }
-        if (!q.w2 && q.w1 && q.p.distanceTo(t.p) / (q.v + 900) < 0.9) { q.w2 = 1; const g = side(t.az), at = t.p.clone().addScaledVector(t.v, q.p.distanceTo(t.p) / (q.v + 900)); cut(() => { const c = t.alive ? at : t.p; return { p: c.clone().addScaledVector(g, 62).addScaledVector(t.az, -30).add(V(0, -40, 0)), t: c.clone(), f: 54 }; }, 0.35); }
+        if (!q.w1 && q.t > 1.5) { q.w1 = 1; cut(lookBack(q)); }
+        if (!q.w2 && q.w1 && q.p.distanceTo(t.p) / (q.v + 900) < 0.6) { q.w2 = 1; cut(meetUp(q, t, side(t.az)), 0.35); cap("They meet at almost 2 km a second."); }
       }
       if (q?.done) { q.done += dt; if (q.hit && !r.said) { r.said = 1; cap("Intercept. " + kitOf(s).abmT); } if (q.done > 4.2) return finish(); }
       if (r.t > 30) finish();
@@ -962,7 +966,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
       if (k < T1 + 3) {
         let x, y, pit = 0; const h = k;
         if (h < T1) { x = i.x0 + (acc * h * h) / 2; y = ramp(x); if (x > i.xr) pit = Math.atan((0.2126 * (x - i.xr)) / (i.x1 - i.xr)); }
-        else { const u = h - T1; x = i.x1 + v1 * u + 2.6 * u * u; y = ramp(i.x1) + v1 * 0.2126 * u * (1 - 0.32 * ss(0, 3, u)) + Math.max(0, u - 1.6) ** 2 * 0.8; pit = mix(Math.atan(0.2126), 0.14, ss(0, 2.5, u)); gear?.scale.setScalar(Math.max(0.001, 1 - ss(2, 4, u))); }
+        else { const u = h - T1; x = i.x1 + v1 * u + 2.6 * u * u; y = ramp(i.x1) + v1 * 0.2126 * u * (1 - 0.32 * ss(0, 3, u)) + Math.max(0, u - 1.6) ** 2 * 0.8; pit = mix(Math.atan(0.2126), 0.14, ss(0, 2.5, u)); FRP.gear(gear, 1 - ss(2, 4, u)); }
         pose(x, y, -i.y, 0, pit); const d = V(1, 0, 0).applyQuaternion(j.quaternion), n = burn(1, d); light(n, 500);
         if (h < T1 && !calm) for (let c = dt * 40; c > Math.random(); c--) puff(n.clone().addScaledVector(d, -3), d.clone().multiplyScalar(-16).add(V(0, rn(0, 3), zz(4))), { life: 1.3, size: 0.7, grow: 3, op: 0.09, shade: 0.9, drag: 1.6, rise: 1 });
         if (!r.s) { r.s = 1; F.snd.burst(900, 120, 7, 1.1); }
@@ -980,7 +984,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
           if (b.h - b.t < 1.9 && !r.d) { r.d = 1; cut(nearTarget(t, 2.9), 0.6); }
           if (c >= 1) { b.done = 1e-6; F.scene.remove(b.o); boom(t.p.clone(), V(0, 9, 0), 2.4); column(V(t.p.x + 6, 0, t.p.z), 0.9); t.burn = 1; cap("Hit."); }
         }
-        if (b?.done) { b.done += dt; if (b.done > 4) { r.land = r.t; t.ghost = 1; gear && ((gear.visible = true), gear.scale.setScalar(1)); cap("Back at the ship it needs no runway. It hovers and comes straight down."); cut(() => ({ p: wpos(s, [i.lx + 44, i.z + 11, -i.ly - 47]), t: j.position.clone().add(V(0, 0, 0)), f: 34 })); F.snd.burst(700, 160, 9, 1); } }
+        if (b?.done) { b.done += dt; if (b.done > 4) { r.land = r.t; t.ghost = 1; gear && ((gear.visible = true), FRP.gear(gear, 1)); cap("Back at the ship it needs no runway. It hovers and comes straight down."); cut(() => ({ p: wpos(s, [i.lx + 44, i.z + 11, -i.ly - 47]), t: j.position.clone().add(V(0, 0, 0)), f: 34 })); F.snd.burst(700, 160, 9, 1); } }
         return;
       }
       const l = r.t - r.land, y = i.z + 15 * (1 - ss(0.8, 7.2, l) * 0.93) * (l < 7.2 ? 1 : 0) , side0 = -(s.d.B / 2 + 9), z = mix(side0, -i.ly, ss(0, 3, l)), yy = l < 7.2 ? y : mix(i.z + 1.05, i.z, ss(7.2, 7.9, l));
@@ -1149,6 +1153,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
   function finish() { const back = opt.follow && dir; const far0 = ship && F.cam.position.distanceTo(mid(ship)) > 700; const g = grp; W.stop(1); if (back) F.goTo(g ? F.seaGoal() : F.goal(), far0 && !g); F.ui(); }
   W.stop = () => {
     if (!W.on) return;
+    if (W.door) { W.door.close(); W.door = null; }
     W.on = 0; document.body.classList.remove("fwon"); run = null; dir = null; shot = null; auto = 1; rate = 1;
     if (gunner) { gunner.g.manual = 0; gunner = null; hud?.remove(); hud = null; document.body.classList.remove("fwg"); F.ctl.enabled = true; }
     for (const g of Object.values(ship?.fw || {})) { g.want = null; g.cycle = undefined; }
