@@ -39,7 +39,7 @@ For questions, corrections, sources or anything else, email is the most reliable
 
 {% include email.html %}
 
-You can also find me on X at [@VLO225](https://x.com/VLO225).
+You can also find me on X at [@VLO225](https://x.com/VLO225) and on YouTube at [Defense Desk]({{ site.youtube_url }}).
 
 ## Support {#support}
 

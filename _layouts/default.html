@@ -48,6 +48,8 @@
             <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
             {%- if site.x_handle %}
             <a class="xlink" href="https://x.com/{{ site.x_handle }}" rel="me noopener" target="_blank">@{{ site.x_handle }} on X</a>{% endif %}
+            {%- if site.youtube_url %}
+            <a href="{{ site.youtube_url }}" rel="me noopener" target="_blank">YouTube</a>{% endif %}
           </div>
         </div>
         <a class="kofi-nav" href="https://ko-fi.com/vlo225" rel="noopener" target="_blank" title="Support the archive on Ko-fi">☕ Support</a>
@@ -65,7 +67,7 @@
 
   <footer class="site-foot">
     <div class="wrap">
-      <span>© {{ site.time | date: "%Y" }} {{ site.author }} · {{ site.title }} · <a href="{{ '/about/#contact' | relative_url }}">Contact</a> · <a href="{{ '/glossary/' | relative_url }}">Glossary</a> · <a href="{{ '/corrections/' | relative_url }}">Corrections</a> · <a href="{{ '/about/#feeds' | relative_url }}">Feeds</a> · <a href="{{ '/notice/' | relative_url }}">Notice &amp; privacy</a> · <a href="https://ko-fi.com/vlo225" rel="noopener">Support on Ko-fi</a></span>
+      <span>© {{ site.time | date: "%Y" }} {{ site.author }} · {{ site.title }} · <a href="{{ '/about/#contact' | relative_url }}">Contact</a> · <a href="{{ '/glossary/' | relative_url }}">Glossary</a> · <a href="{{ '/corrections/' | relative_url }}">Corrections</a> · <a href="{{ '/about/#feeds' | relative_url }}">Feeds</a> · <a href="{{ '/notice/' | relative_url }}">Notice &amp; privacy</a> · {% if site.youtube_url %}<a href="{{ site.youtube_url }}" rel="me noopener">YouTube</a> · {% endif %}<a href="https://ko-fi.com/vlo225" rel="noopener">Support on Ko-fi</a></span>
       <span class="mono">TH threads · CH charts · HX historical · IX interactive · SI satellite</span>
     </div>
   </footer>
