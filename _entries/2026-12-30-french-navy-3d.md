@@ -30,6 +30,10 @@ sources:
   - "[First sea trip of Trolley de Prévaux postponed](https://www.meretmarine.com/fr/defense/la-premiere-sortie-en-mer-du-ph-trolley-de-prevaux-reportee-de-quelques-semaines), Mer et Marine, December 2026 (in French)"
   - "[French mine warfare drones and motherships](https://www.meretmarine.com/fr/defense/thales-ou-en-sont-les-livraisons-d-usv-de-guerre-des-mines-francais), Mer et Marine (in French)"
   - "[Only one A69 left in service](https://www.meretmarine.com/fr/defense/marine-nationale-plus-qu-un-ancien-aviso-du-type-a69-en-service), Mer et Marine (in French)"
+  - "[The Mistral type](https://www.meretmarine.com/fr/defense/focus-les-pha-du-type-mistral), Mer et Marine (dock, hangar and hospital, in French)"
+  - "[Rare access inside Suffren](https://www.navalnews.com/naval-news/2021/10/rare-access-inside-suffren-submarine), Naval News, October 2021"
+  - "[All about the FDI](https://www.meretmarine.com/fr/defense/focus-technique-tout-savoir-sur-les-fregates-de-defense-et-d-intervention-fdi), Mer et Marine (in French)"
+  - "Coastlines on the range map: [Natural Earth](https://www.naturalearthdata.com), public domain"
   - "Figures for every ship are linked in its panel in the interactive"
   - "Photos and drawings used for measuring: Wikimedia Commons, the French Navy, Naval Group, Naval News, Mer et Marine and [modellmarine.de](https://modellmarine.de/). Skies: [Poly Haven](https://polyhaven.com), CC0. Models by @VLO225"
 ---
@@ -41,7 +45,10 @@ The French fleet of today and the ships on the way, with **27 ships and submarin
 - **Launch and land a Rafale** on Charles de Gaulle and France Libre, or fly a helicopter.
 - **Dive with the submarines**, raise their masts and look through the camera.
 - **Refuel a frigate** at sea from Jacques Chevallier.
-- **Compare** ships side by side.
+- **Go inside three ships:** open the hull of Charles de Gaulle, Mistral or Suffren, then stand on the bridge, in the hangar, in the dock or in the submarine's control room.
+- **Compare** ships side by side, with missiles, radar, sonar, aircraft and boats, or lay one hull over another as a glowing outline.
+- **See how far they sail** from any port, by sea around the land.
+- **Copy a link** to exactly what you see.
 - **See the weapons at work** in short staged scenes on the armed ships.
 
 **The ships**
@@ -53,6 +60,8 @@ The French fleet of today and the ships on the way, with **27 ships and submarin
 - **Supply, mines and support:** Jacques Chevallier, the mine warfare mothership, a chartered drone carrier, Céphée, D'Entrecasteaux, Loire, Dupuy de Lôme and Beautemps-Beaupré.
 
 *Educational visualisation, not a simulator. Not affiliated with the French Navy or any builder. Weapon scenes are staged at much shorter distances than real, and which shot hits is our choice. Future ships follow published pictures and can still change. Each ship's panel says what is estimated.*
+
+*The inside views are simplified. Big spaces such as the hangar, dock and hospital use published sizes, and the bridges and control room follow published photos and films. The rooms between them are partly our estimate, reactors are plain shapes, and ammunition rooms on the surface ships are left out. Sailing ranges are published figures, and the routes on the map are good to a few percent.*
 
 **Checked against sources.** The newest ships were checked again on 30 December 2026. Amiral Ronarc'h is still on trials and is due to enter service in 2027. The first sea trip of Trolley de Prévaux moved to after the holidays because of bad weather. The French mine warfare motherships are planned but not ordered yet: reports expect the order in 2027 or 2028.
 

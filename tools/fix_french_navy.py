@@ -91,6 +91,23 @@ r('me("p",{textContent:e.say}),me("div",{className:"acts"}','me("p",{textContent
 r('me("small",{textContent:`${n.no?n.no+", ":""}${n.L} m`}),me("em")','me("small",{textContent:`${n.no?n.no+", ":""}${n.L} m`}),me("small",{className:"ct",textContent:FNC[n.id][0]}),me("em")')
 ship('prevaux','n:"Trolley de Pr\\xE9vaux",no:""','n:"Trolley de Pr\\xE9vaux",no:"F638"')
 ship('prevaux','[[56,0,20],"NS54 radar"','[[57.5,0,22],"NS54 radar"')
+r('me("p",{textContent:e.say}),me("div",{className:"sis"}','window.FRX?.top?.(s,e)||null,me("p",{textContent:e.say}),me("div",{className:"sis"}')
+# hooks for extras.js (copy link, comparison, range map, outlines) and inside.js (cutaways and rooms)
+r('function kS(s){if(window.FRW?.cam(s))return;','function kS(s){if(window.FRW?.cam(s))return;if(window.FRX?.cam(s))return;')
+r('window.FRW?.step(s),kS(s)','window.FRW?.step(s),window.FRX?.step(s),kS(s)')
+r('function bu(s=null){let e=yu()','function bu(s=null){window.FRX?.pre();let e=yu()')
+r('qp.g.visible=!t','qp.g.visible=D.env==="under"')
+r('window.FRW?.panel(s,e)||null,','window.FRW?.panel(s,e)||null,window.FRX?.panel(s,e)||null,')
+r('me("div",{className:"acts"},D.sel.map(a=>dt("Visit "','...(window.FRX?.cmp(D.sel)||[]),me("div",{className:"acts"},D.sel.map(a=>dt("Visit "')
+r('history.replaceState(null,"","#"+s)','history.replaceState(null,"","#"+s+(window.FRX?.hash()||""))')
+r('function en(s,e){window.FRW?.stop(1);','function en(s,e){window.FRW?.stop(1),window.FRX?.stop(1);')
+r('function Oa(s){window.FRW?.stop(1);','function Oa(s){window.FRW?.stop(1),window.FRX?.stop(1);')
+r('s&&window.FRW?.free(),','s&&(window.FRW?.free(),window.FRX?.free()),')
+r('jt||window.FRW?.on||D.mode','jt||window.FRX?.tags(s)||window.FRW?.on||D.mode')
+r('o=D.env==="under"||!a;Pa.project','o=D.env!=="sea"||!a;Pa.project')
+r('(uCut>.5&&vL.z>0.)','(uCut>.5&&(uCut>1.5?-vL.z:vL.z)>0.)')
+r('if(uCut>.5&&vL.z>-.11-px*1.2)','if(uCut>.5&&(uCut>1.5?-vL.z:vL.z)>-.11-px*1.2)')
+r(',ready:1}})();',',me,dt,gl:Yt,cc,load:async p=>Np(await _u(p)),bytes:_u,hash:sm,ready:1}})();')
 # version stamps, so visitors never get a mix of old and new files
 h=hashlib.sha256()
 for root,dirs,files in sorted(os.walk(d)):
@@ -115,7 +132,16 @@ if 'id="cnt"' not in s:
     i=s.index('</style>')+8
     s=s[:i]+'''<style id="cnt">.sh small.ct{display:block;color:inherit;opacity:.92}.sh .nm{min-height:104px}.sis{margin:12px 0;font-size:15px}.sis ul{margin:4px 0 0;padding:0;list-style:none;color:var(--dim);font-size:14px;line-height:1.5}
 @media(max-width:820px){.sh .nm{min-height:120px}}</style>'''+s[i:]
-for f in('app.js','weapons.js'):
+if 'src="extras.js' not in s:
+    s=re.sub(r'(<script src="weapons\.js[^>]*></script>)',r'\1\n<script src="extras.js"></script>\n<script src="inside.js"></script>',s,count=1)
+if 'id="lnk"' not in s:
+    s=s.replace('<button id="png" type="button">','<button id="lnk" type="button">Copy link</button><button id="png" type="button">',1)
+    s=s.replace('<div id="fb"></div>','<div id="fb"></div><button id="rmb" type="button" style="border:1px solid var(--line)">Range map</button>',1)
+s=s.replace(' The inside of the ships is not modelled.',' The inside is modelled for three ships only.')
+s=re.sub(r'(<button id="png"[^>]*>)Save picture<',r'\1Save<span class="wd"> picture</span><',s)
+if 'id="abin"' not in s:
+    s=s.replace('<h3>Guns, missiles and the incoming missile</h3>','<h3 id="abin">Inside the ships</h3><p>Charles de Gaulle, Mistral and Suffren can be opened. Big spaces such as hangar, dock and hospital use published sizes. The control room and the bridges follow published photos and films. Everything between them is our simple version: which room is where, how many there are, and what the machines look like. Reactors are plain shapes, screens show made-up pictures, and ammunition rooms on the surface ships are left out.</p><h3>Range map and comparison</h3><p>Ranges are published figures for one load of fuel at the speed shown. The sea routes are worked out here and are good to a few percent. Coastlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain). In the comparison, equipment follows the Navy’s pages, the press and Seaforces, with links under each table.</p><h3>Guns, missiles and the incoming missile</h3>',1)
+for f in('app.js','weapons.js','extras.js','inside.js'):
     q=hashlib.sha256(open(P(f),'rb').read()).hexdigest()[:8]
     s,n=re.subn(r'src="%s(?:\?v=\w{8})?"'%re.escape(f),'src="%s?v=%s"'%(f,q),s); assert n==1
 wr('index.html',s); print('stamped',v)
