@@ -3,7 +3,8 @@
 Safe to run twice. Copy the uploaded folder over interactives/italian-navy first. weapons.js and ops.js are not changed.
 Usage: python3 -I tools/fix_italian_navy.py interactives/italian-navy
 A line saying "not found" means a new upload changed that text: check it by hand.
-"""
+
+After a new upload, first: ppa_island.mjs, fix_bersagliere_gun.mjs, navy_numbers.mjs, navy_repaint.mjs, navy_top.mjs (see the first lines of each), then fix_navy_scenes.py, then this."""
 import sys,os,re,hashlib
 d=sys.argv[1]; P=lambda f:os.path.join(d,f)
 rd=lambda f:open(P(f),encoding='utf8',newline='').read()
@@ -45,6 +46,10 @@ r('if(uCut>.5&&vL.z>-.11-px*1.2)','if(uCut>.5&&(uCut>1.5?-vL.z:vL.z)>-.11-px*1.2
 # the hull of the small submarines may be cut open too
 r('/Lid|^VLS|Hangar|RHIB|Boat/.test(g.name)||Math.abs(m.min.z+m.max.z)','/Lid|^VLS|Hangar|RHIB|Boat|^Hull|^Deck_Fittings/.test(g.name)||Math.abs(m.min.z+m.max.z)')
 r(',ready:1}})();',',me:ge,dt:st,gl:jt,glb:async p=>R1(await V1(p)),bytes:V1,hash:q1,ready:1}})();')
+# painted hull numbers (numbers.js, places in geo/numbers.json from tools/navy_numbers.mjs)
+r('si.add(i.root),ti[s]=i;','si.add(i.root),ti[s]=i,window.FRN?.add(i);')
+r('if(ke("#ttl").textContent=n?','if(window.FRN?.upd(),ke("#ttl").textContent=n?')
+r('a=r&&r!==(I.hull?Jn[I.hull].no:e.no)&&','a=!window.FRN?.has(e.id)&&r&&r!==(I.hull?Jn[I.hull].no:e.no)&&')
 x=rd('extras.js'); t='st: "Teseo Mk2/E", gu: "Three 76 mm, 30 mm guns", ra: "New S-band'; n='st: "Sixteen Teseo Mk2/E", gu: "Three 76 mm, 30 mm guns", as: MUH, ra: "New S-band'
 if n not in x: assert x.count(t)==1; wr('extras.js',x.replace(t,n))
 # version stamps, so visitors never get a mix of old and new files
@@ -81,7 +86,10 @@ if 'id="abin"' not in s:
 import shutil; shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)),'navy_share.js'),P('share.js'))
 if 'src="share.js' not in s:
     s,k=re.subn(r'(<script src="extras\.js[^>]*></script>)',r'\1\n<script src="share.js"></script>',s,count=1); assert k==1
-for f in('share.js','parts.js','app.js','weapons.js','ops.js','extras.js','inside.js'):
+shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)),'navy_numbers.js'),P('numbers.js'))
+if 'src="numbers.js' not in s:
+    s,k=re.subn(r'(<script src="extras\.js[^>]*></script>)',r'<script src="numbers.js"></script>\n\1',s,count=1); assert k==1
+for f in('numbers.js','share.js','parts.js','app.js','weapons.js','ops.js','extras.js','inside.js'):
     q=hashlib.sha256(open(P(f),'rb').read()).hexdigest()[:8]
     s,n=re.subn(r'src="%s(?:\?v=\w{8})?"'%re.escape(f),'src="%s?v=%s"'%(f,q),s); assert n==1
 wr('index.html',s); print('stamped',v)

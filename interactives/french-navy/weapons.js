@@ -274,7 +274,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
     if (b) { tip.y *= 0.3; tip.z *= 0.3; }
     o.sg = Math.sign(tip.x) || 1; o.tip = tip;
     // which way the mount itself faces in ship axes when at rest
-    const f = V(o.sg, 0, 0).transformDirection(t.parent.matrixWorld).transformDirection(s.own.uInv.value.copy(s.root.matrixWorld).invert());
+    const f = V(o.sg, 0, 0).transformDirection(ref.matrixWorld).transformDirection(s.own.uInv.value.copy(s.root.matrixWorld).invert());
     o.base = Math.atan2(-f.z, f.x);
     o.at = t.getWorldPosition(V()).applyMatrix4(s.own.uInv.value);
     return (s.fw[key] = o);

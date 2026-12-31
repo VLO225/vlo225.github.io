@@ -69,4 +69,6 @@ for k,v in MU.items():
     m=re.search(r'\n    %s: \{.*?\n    \},|\n    %s: \{[^\n]*'%(k,k),w,re.S); assert m and m[0].count('mu: [')==1,k
     w=w.replace(m[0],re.sub(r'mu: \[[^\]]*\]','mu: [%s]'%v,m[0]),1)
 w=re.sub(r'(const FREMM = \{.*?mu: )\[62, 6, 9\.4\]',r'\1[62, 5.1, 9.4]',w,flags=re.S)
+# guns whose model is stored turned (aft and side mounts): measure the way the gun itself points, not the deck under it
+sub('const f = V(o.sg, 0, 0).transformDirection(t.parent.matrixWorld)','const f = V(o.sg, 0, 0).transformDirection(ref.matrixWorld)')
 wr('weapons.js',w); print('scenes ok',root)
