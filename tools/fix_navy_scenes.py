@@ -12,6 +12,12 @@ if 'parts.js' not in s:
 a=rd('app.js')
 if 'FRP.gear' not in a:
     a,n=re.subn(r'(e\.f\.userData\.P\.Gear)\??\.scale\.setScalar\(Math\.max\((\w),\.001\)\)',r'FRP.gear(\1,\2)',a); assert n==1,n; wr('app.js',a)
+if 'italian' in root and 'FRP.near' not in a: # the launch camera stays with the jet
+    i=a.index('Ig=(s,e)=>'); k=a.index(';async function Dg(',i)
+    a=a[:i]+'Ig=(s,e)=>/*FRP.near*/{let u=un()?1.45:1;return{p:ve(s.x+e.x0+17*u,e.z+5.5*u,s.cz-e.y-18*u),t:ve(s.x+e.x0+1,e.z+2,s.cz-e.y),fov:un()?46:42}}'+a[k:]
+    a,n=re.subn(r'(\w)>1\.2&&!e\.fo&&!Sn',r'\1>-.3&&!e.fo&&!Sn',a); assert n==1,n
+    a,n=re.subn(r'un\(\)\?62:46',r'un()?40:27',a); assert n==1,n
+    wr('app.js',a)
 w=rd('weapons.js')
 def sub(old,new,n=1):
     global w
@@ -40,6 +46,18 @@ if 'const meetUp' not in w:
   function abm() {''')
     sub('if (!q.w1 && q.t > 1.5) { q.w1 = 1; cut(chase(q)); }\n        if (!q.w2 && q.w1 && q.p.distanceTo(t.p) / (q.v + 900) < 0.9)','if (!q.w1 && q.t > 1.5) { q.w1 = 1; cut(lookBack(q)); }\n        if (!q.w2 && q.w1 && q.p.distanceTo(t.p) / (q.v + 900) < 0.6)')
     w,n=re.subn(r'q\.w2 = 1; const g = side\(t\.az\), at = t\.p\.clone\(\).*?, 0\.35\); \}','q.w2 = 1; cut(meetUp(q, t, side(t.az)), 0.35); cap("They meet at almost 2 km a second."); }',w,count=1); assert n==1
+if 'async function strike' in w and 'FRP.bay' not in w:
+    sub("cut(() => ({ p: wpos(s, [i.x1 + 34, i.z + 7, -i.y - 40]), t: j.position.clone().add(V(0, 1.5, 0)), f: 44 }));",
+        "const far = F.phone() ? 1.45 : 1; let low = 0;\n    cut((dt) => { low += ((run.t + 1.6 > T1 + 0.2 ? 1 : 0) - low) * ease(dt, 1.6); const c = j.position; return { p: c.clone().add(V(17 * far, mix(5.5, -1.5, low) * far, -18 * far)), t: c.clone().add(V(1, 1.6, 0)), f: 44 }; });")
+    sub('if (k < T1 + 3) {','if (k < T1 + 3.7) {'); sub('FRP.gear(gear, 1 - ss(2, 4, u))','FRP.gear(gear, 1 - ss(0.9, 3.1, u))')
+    sub("const e = t.az, x = side(e); return { p: j.position.clone().addScaledVector(e, -14).addScaledVector(x, 21 * sg).add(V(0, -4, 0)), t: j.position.clone().addScaledVector(e, 3), f: 46 };",
+        "const e = t.az, x = side(e), c = j.position.clone(); const z = far > 1 ? 1.5 : 1.25; if (b) c.lerp(b.p, 0.3); return { p: j.position.clone().addScaledVector(e, 3.5 * z).addScaledVector(x, 8 * z * sg).add(V(0, -9.5 * z, 0)), t: c.add(V(0, 0.6, 0)), f: 46 };")
+    sub("if (!b && u > 2) { b = { o: mk(\"jdam\"), p: j.position.clone().add(V(0, -1.4, 0)), t: 0 };",
+        "if (!r.bay) { r.bay = FRP.bay(j, sg); undo.push(() => r.bay.close()); r.held = mk(\"jdam\"); props.push(r.held); }\n        j.updateMatrixWorld(true); r.bay.open(ss(0.3, 1.2, u) * (1 - ss(3.1, 3.9, u))); const seat = r.bay.seat().applyMatrix4(j.matrixWorld); r.held.visible = !b && u > 0.3; r.held.position.copy(seat); along(r.held, V(1, 0, 0).applyQuaternion(j.quaternion));\n        if (!b && u > 2) { b = { o: mk(\"jdam\"), p: seat.clone(), t: -dt };")
+    sub("t.p.z - b.p.z) / 235","t.p.z - b.p.z) / 229")
+    sub("const cut = (f, slow) => { if (!opt.follow || (dir === null && shot)) return;","const cut = (f, slow) => { if (dir === null && shot && run?.k === \"strike\" && opt.follow) dir = { p: V(), t: V() }; /* after a drag, the next shot picks the jet up again */ if (!opt.follow || (dir === null && shot)) return;")
+if 'async function strike' in w:
+    sub("if (l > 10.5) finish();\n    };\n","if (l > 10.5) finish();\n    };\n    // dragging to look around: the view still travels with the jet\n    const fly = run.step; run.step = (dt) => { const o = j.position.clone(); fly(dt); if (run === mine && !dir && shot && opt.follow) { o.subVectors(j.position, o); F.cam.position.add(o); F.ctl.target.add(o); } };\n")
 # where the doors are. On Doria, FDI and FDI XL they sit on a hatch the model already has (last two numbers: half length, half height)
 MU={'french-navy':{'horizon_fr':'77.5, 6.2, 9.9','aquitaine':'69.7, 5.5, 9','alsace':'69.7, 5.5, 9','fdi':'70.47, 4.83, 8, 0.64, 0.75','fdi_xl':'78.95, 5, 8, 1.17, 0.82'},
     'italian-navy':{'horizon_fr':'77.5, 6.2, 9.9','aquitaine':'69.7, 5.5, 9','doria':'76.82, 6.07, 9.9, 1.2, 0.8','bersagliere':'62, 5.7, 9.6','ppa_full':'78, 4.9, 8.2','ddx':'70, 5.9, 12.4'}}[os.path.basename(root.rstrip('/'))]

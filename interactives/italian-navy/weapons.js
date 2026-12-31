@@ -573,7 +573,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
   // ---------------------------------------------------------------- camera
   // a shot is a function that returns where the camera is, where it looks and its angle
   let shot = null, shotT = 0;
-  const cut = (f, slow) => { if (!opt.follow || (dir === null && shot)) return; shot = f; shotT = 0; auto = slow || 1; if (!dir) dir = { p: V(), t: V() }; };
+  const cut = (f, slow) => { if (dir === null && shot && run?.k === "strike" && opt.follow) dir = { p: V(), t: V() }; /* after a drag, the next shot picks the jet up again */ if (!opt.follow || (dir === null && shot)) return; shot = f; shotT = 0; auto = slow || 1; if (!dir) dir = { p: V(), t: V() }; };
   const side = (a) => V(-a.z, 0, a.x);
   // is there a free line between the gun and the camera? the gun itself does not count
   function open(g, from, to) {
@@ -960,24 +960,27 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
     const burn = (k, d) => { const n = V(-6.9, 1.6, 0).applyQuaternion(j.quaternion).add(j.position); glow.put(n.clone().addScaledVector(d, -7 * k), n, 0.42, ORG, 0.9 * k); glow.put(n.clone().addScaledVector(d, -2.6 * k), n, 0.3, HOT, 1.1 * k); return n; };
     const t = (run.tg = target("hulk", s, sg * 0.5, 7000)); let b = null; t.ghost = 1;
     cap("An F-35B runs up the ski jump with a 1,000 pound bomb inside."); let p1 = null;
-    cut(() => ({ p: wpos(s, [i.x1 + 34, i.z + 7, -i.y - 40]), t: j.position.clone().add(V(0, 1.5, 0)), f: 44 }));
+    const far = F.phone() ? 1.45 : 1; let low = 0;
+    cut((dt) => { low += ((run.t + 1.6 > T1 + 0.2 ? 1 : 0) - low) * ease(dt, 1.6); const c = j.position; return { p: c.clone().add(V(17 * far, mix(5.5, -1.5, low) * far, -18 * far)), t: c.clone().add(V(1, 1.6, 0)), f: 44 }; });
     run.step = (dt) => {
       const r = run, k = r.t + 1.6;
-      if (k < T1 + 3) {
+      if (k < T1 + 3.7) {
         let x, y, pit = 0; const h = k;
         if (h < T1) { x = i.x0 + (acc * h * h) / 2; y = ramp(x); if (x > i.xr) pit = Math.atan((0.2126 * (x - i.xr)) / (i.x1 - i.xr)); }
-        else { const u = h - T1; x = i.x1 + v1 * u + 2.6 * u * u; y = ramp(i.x1) + v1 * 0.2126 * u * (1 - 0.32 * ss(0, 3, u)) + Math.max(0, u - 1.6) ** 2 * 0.8; pit = mix(Math.atan(0.2126), 0.14, ss(0, 2.5, u)); FRP.gear(gear, 1 - ss(2, 4, u)); }
+        else { const u = h - T1; x = i.x1 + v1 * u + 2.6 * u * u; y = ramp(i.x1) + v1 * 0.2126 * u * (1 - 0.32 * ss(0, 3, u)) + Math.max(0, u - 1.6) ** 2 * 0.8; pit = mix(Math.atan(0.2126), 0.14, ss(0, 2.5, u)); FRP.gear(gear, 1 - ss(0.9, 3.1, u)); }
         pose(x, y, -i.y, 0, pit); const d = V(1, 0, 0).applyQuaternion(j.quaternion), n = burn(1, d); light(n, 500);
         if (h < T1 && !calm) for (let c = dt * 40; c > Math.random(); c--) puff(n.clone().addScaledVector(d, -3), d.clone().multiplyScalar(-16).add(V(0, rn(0, 3), zz(4))), { life: 1.3, size: 0.7, grow: 3, op: 0.09, shade: 0.9, drag: 1.6, rise: 1 });
         if (!r.s) { r.s = 1; F.snd.burst(900, 120, 7, 1.1); }
         return;
       }
-      if (!r.b) { r.b = 1; r.t0 = r.t; gear && (gear.visible = false); p1 = t.p.clone().setY(600).addScaledVector(t.az, -2250); cap("Far from the ship, it opens its bay over an old hulk."); cut(() => { const e = t.az, x = side(e); return { p: j.position.clone().addScaledVector(e, -14).addScaledVector(x, 21 * sg).add(V(0, -4, 0)), t: j.position.clone().addScaledVector(e, 3), f: 46 }; }); F.snd.burst(500, 200, 6, 0.8); }
+      if (!r.b) { r.b = 1; r.t0 = r.t; gear && (gear.visible = false); p1 = t.p.clone().setY(600).addScaledVector(t.az, -2250); cap("Far from the ship, it opens its bay over an old hulk."); cut(() => { const e = t.az, x = side(e), c = j.position.clone(); const z = far > 1 ? 1.5 : 1.25; if (b) c.lerp(b.p, 0.3); return { p: j.position.clone().addScaledVector(e, 3.5 * z).addScaledVector(x, 8 * z * sg).add(V(0, -9.5 * z, 0)), t: c.add(V(0, 0.6, 0)), f: 46 }; }); F.snd.burst(500, 200, 6, 0.8); }
       const u = r.t - r.t0;
       if (!r.land) {
         const e = t.az, bank = u > 3 ? ss(3, 4.5, u) : 0; j.position.copy(p1).addScaledVector(e, 230 * u).addScaledVector(side(e), -sg * 40 * bank * Math.max(0, u - 3)).add(V(0, 18 * Math.max(0, u - 3), 0));
         j.quaternion.setFromEuler(new T.Euler(-sg * 0.9 * bank, Math.atan2(-e.z, e.x) , 0.03, "YZX")); burn(0.35, e);
-        if (!b && u > 2) { b = { o: mk("jdam"), p: j.position.clone().add(V(0, -1.4, 0)), t: 0 }; b.p0 = b.p.clone(); b.h = Math.hypot(t.p.x - b.p.x, t.p.z - b.p.z) / 235; props.push(b.o); t.ghost = 0; }
+        if (!r.bay) { r.bay = FRP.bay(j, sg); undo.push(() => r.bay.close()); r.held = mk("jdam"); props.push(r.held); }
+        j.updateMatrixWorld(true); r.bay.open(ss(0.3, 1.2, u) * (1 - ss(3.1, 3.9, u))); const seat = r.bay.seat().applyMatrix4(j.matrixWorld); r.held.visible = !b && u > 0.3; r.held.position.copy(seat); along(r.held, V(1, 0, 0).applyQuaternion(j.quaternion));
+        if (!b && u > 2) { b = { o: mk("jdam"), p: seat.clone(), t: -dt }; b.p0 = b.p.clone(); b.h = Math.hypot(t.p.x - b.p.x, t.p.z - b.p.z) / 229; props.push(b.o); t.ghost = 0; }
         if (b && !b.done) {
           b.t += dt; const c = cl(b.t / b.h), pr = b.p.clone(); b.p.set(mix(b.p0.x, t.p.x, c), mix(b.p0.y, t.p.y, c * c * (0.55 + 0.45 * c)), mix(b.p0.z, t.p.z, c)); const d = b.p.clone().sub(pr); if (d.lengthSq() > 1e-6) { d.normalize(); b.d = b.d ? b.d.lerp(d, ease(dt, 5)).normalize() : d; along(b.o, b.d); } b.o.position.copy(b.p);
           if (b.t > 0.8 && !r.c) { r.c = 1; cap("Satellite guidance steers the bomb with its tail fins."); cut(() => { const x = side(t.az); return { p: b.p.clone().addScaledVector(b.d, -7).addScaledVector(x, 3 * sg).add(V(0, 2.2, 0)), t: b.p.clone().addScaledVector(b.d, 12), f: 50 }; }); }
@@ -992,6 +995,8 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
       if (l < 8 && !calm) for (let c = dt * 60 * ss(i.z + 13, i.z + 3, yy); c > Math.random(); c--) { const a = rn(0, 6.28); puff(wpos(s, [i.lx + Math.cos(a) * 2, i.z + 0.4, z + Math.sin(a) * 2]), V(Math.cos(a) * 15, 0.6, Math.sin(a) * 15), { life: 1, size: 0.6, grow: 2.6, op: 0.08, shade: 1.1, drag: 1.8 }); }
       if (l > 10.5) finish();
     };
+    // dragging to look around: the view still travels with the jet
+    const fly = run.step; run.step = (dt) => { const o = j.position.clone(); fly(dt); if (run === mine && !dir && shot && opt.follow) { o.subVectors(j.position, o); F.cam.position.add(o); F.ctl.target.add(o); } };
     after(() => {});
   }
 

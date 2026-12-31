@@ -50,6 +50,34 @@
     }
   };
 
+  // ---------------------------------------------------------------- the F-35B's weapon bay: a real opening in the belly, two doors, white walls
+  // sd: 1 starboard bay, -1 port bay. The jet looks along +x and its flat belly is 0.9 m up
+  P.bay = (j, sd) => {
+    const T = window.fr.T, V = (x, y, z) => new T.Vector3(x, y, z), x0 = -1.75, x1 = 1.85, z0 = 0.3, z1 = 1.08, y0 = 0.88, y1 = 1.62;
+    const inv = { value: new T.Matrix4() }, on = { value: 0 }, lo = { value: V(x0, 0.5, sd > 0 ? z0 : -z1) }, hi = { value: V(x1, y1, sd > 0 ? z1 : -z0) }, old = [];
+    j.traverse((o) => {
+      if (!o.isMesh || /Gear/.test(o.name + o.parent.name) || o.parent.parent?.name === "Gear") return;
+      const a = o.material, m = a.clone(); old.push([o, a]);
+      m.onBeforeCompile = (sh, r) => {
+        a.onBeforeCompile(sh, r); Object.assign(sh.uniforms, { bayI: inv, bayOn: on, bayA: lo, bayB: hi });
+        sh.vertexShader = sh.vertexShader.replace("void main() {", "varying vec3 vBay;uniform mat4 bayI;\nvoid main() {").replace("#include <project_vertex>", "#include <project_vertex>\nvBay=(bayI*modelMatrix*vec4(transformed,1.)).xyz;");
+        sh.fragmentShader = sh.fragmentShader.replace("void main() {", "varying vec3 vBay;uniform float bayOn;uniform vec3 bayA,bayB;\nvoid main() {\nif(bayOn>.5&&all(greaterThan(vBay,bayA))&&all(lessThan(vBay,bayB)))discard;");
+      };
+      m.customProgramCacheKey = () => "bay" + a.customProgramCacheKey(); o.material = m;
+    });
+    const G = new T.Group(), std = (c, k = 0) => new T.MeshStandardMaterial({ color: c, roughness: 0.6, side: T.DoubleSide, emissive: c, emissiveIntensity: k }), wall = std("#c9cdca", 0.22), skin = std("#4a5053", 0.06), L = x1 - x0, W = z1 - z0, H = y1 - y0, xm = (x0 + x1) / 2, zm = (z0 + z1) / 2;
+    const bx = (x, y, z, px, py, pz, m, to = G) => { const o = new T.Mesh(new T.BoxGeometry(x, y, z).translate(px, py, pz), m); o.frustumCulled = false; to.add(o); return o; };
+    bx(L, 0.02, W, xm, y1, zm, wall); bx(L, H, 0.02, xm, y0 + H / 2, z0, wall); bx(L, H, 0.02, xm, y0 + H / 2, z1, wall); bx(0.02, H, W, x0, y0 + H / 2, zm, wall); bx(0.02, H, W, x1, y0 + H / 2, zm, wall);
+    for (let i = 1; i < 5; i++) bx(0.05, 0.05, W, x0 + (L * i) / 5, y1 - 0.03, zm, skin);
+    const doors = [[z0, 1], [z1, -1]].map(([z, d]) => { const g = new T.Group(); g.position.set(0, y0, z); bx(L, 0.025, W / 2, xm, 0, (d * W) / 4, skin, g); bx(L - 0.2, 0.012, W / 2 - 0.08, xm, 0.018, (d * W) / 4, wall, g); G.add(g); return [g, d]; });
+    G.scale.z = sd; G.visible = false; j.add(G);
+    return {
+      open(k) { j.updateMatrixWorld(true); inv.value.copy(j.matrixWorld).invert(); on.value = k > 0.001 ? 1 : 0; G.visible = k > 0.001; doors.forEach(([g, d]) => (g.rotation.x = d * (d > 0 ? 1.62 : 2.3) * ss(0, 1, k))); },
+      seat: () => V(-1.4, 1.27, sd * zm), // tail of the bomb while it hangs in the bay
+      close() { old.forEach(([o, a]) => { o.material.dispose(); o.material = a; }); G.removeFromParent(); },
+    };
+  };
+
   // ---------------------------------------------------------------- a door in the ship's side with the torpedo tubes behind it
   // a: about where (metres from the stern, height, half breadth). sg: 1 starboard, -1 port. n: tubes on that side
   P.door = (s, a, sg, n, mk) => {
