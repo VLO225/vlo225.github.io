@@ -20,7 +20,7 @@
     san_giorgio: { ra: "SPS-702", ai: "Three helicopters", bo: "Dock at the stern, small landing craft on the side" },
     san_giusto: { gu: "One 76 mm", ai: "Three helicopters", bo: "Dock at the stern, small landing craft on the side" },
     lxd: { gu: "Four 30 mm in this design", ra: "Fixed panels in one mast", ai: "Two hangars and a long flight deck", bo: "Dock at the stern" },
-    ddx: { aa: "Aster 15 and Aster 30, 80 launch cells in all", st: "Teseo Mk2/E", gu: "Three 76 mm, 30 mm guns", ra: "New S-band radar with four fixed panels, X-band panels above", ai: "Two helicopters or drones", s: ["ddx", "ddf"] },
+    ddx: { aa: "Aster 15 and Aster 30, 80 launch cells in all", st: "Sixteen Teseo Mk2/E", gu: "Three 76 mm, 30 mm guns", as: MUH, ra: "New S-band radar with four fixed panels, X-band panels above", ai: "Two helicopters or drones", s: ["ddx", "ddf"] },
     doria: { aa: "48 cells for Aster 15 and Aster 30", st: "Eight " + TS, gu: "Three 76 mm", as: MUH, ra: "EMPAR, S1850M for long range", so: "UMS 4110 in the hull", ai: "One AW101 or SH-90", s: ["dor"] },
     fremm_gp: { aa: "16 cells for Aster 15 and Aster 30", st: "Eight " + TS + ", guided 127 mm shells", gu: "One 127 mm, one 76 mm, 25 mm guns", as: MUH, ra: "Kronos Grand Naval", so: "UMS 4110 in the hull", ai: "Two helicopters", ti: "45 days", s: ["frm", "frn"] },
     fremm_asw: { aa: "16 cells for Aster 15 and Aster 30", st: "Teseo missiles", gu: "Two 76 mm, 25 mm guns", as: "Milas missiles that carry a torpedo, MU90, helicopters", ra: "Kronos Grand Naval", so: "UMS 4110 in the hull, CAPTAS-4 on a long cable", ai: "Two helicopters", ti: "45 days", s: ["frm", "frn"] },

@@ -20,6 +20,10 @@ b=b.replace('range:"Not published",crew:"Not published",cr:null','range:"4,000 n
 if 'rg:4000' not in b or 'ddw-destroyers' not in b:
     b=b.replace('src:[[','src:[["Fincantieri: DDX contract","https://www.fincantieri.com/en/newsroom/press-releases/2026/orizzonte-sistemi-navali-signs-3-7-billion-contract-for-two-ddw-destroyers-for-the-italian-navy"],[',1)
 assert 'rg:4000' in b and 'ddw-destroyers' in b
+# weapons of the DDX: Naval News, 20 November 2026 (four launchers of four Teseo, 32 cells in the bow and 48 amidships)
+for x,y in (('"32 cells in the official drawings."','"32 cells in the bow, planned for a new Italian launcher."'),('"48 cells make up the published total of 80. How they are split is our estimate."','"48 cells. Together with the bow that makes 80."'),
+    ('["Teseo_1","Teseo launchers","Anti-ship missiles amidships."]','["Teseo_1","Teseo launchers","Four launchers with four missiles each, 16 in all. Two point to each side."]'),('home port, the split of the cells and small details','home port and small details')):
+    if y not in b: assert b.count(x)==1,x; b=b.replace(x,y)
 a=a[:i]+b+a[e:]
 # hooks for extras.js (copy link, comparison, range map, outlines) and inside.js (cutaways and rooms)
 r('function O_(s){if(window.FRW?.cam(s))return;','function O_(s){if(window.FRW?.cam(s))return;if(window.FRX?.cam(s))return;')
@@ -41,6 +45,8 @@ r('if(uCut>.5&&vL.z>-.11-px*1.2)','if(uCut>.5&&(uCut>1.5?-vL.z:vL.z)>-.11-px*1.2
 # the hull of the small submarines may be cut open too
 r('/Lid|^VLS|Hangar|RHIB|Boat/.test(g.name)||Math.abs(m.min.z+m.max.z)','/Lid|^VLS|Hangar|RHIB|Boat|^Hull|^Deck_Fittings/.test(g.name)||Math.abs(m.min.z+m.max.z)')
 r(',ready:1}})();',',me:ge,dt:st,gl:jt,glb:async p=>R1(await V1(p)),bytes:V1,hash:q1,ready:1}})();')
+x=rd('extras.js'); t='st: "Teseo Mk2/E", gu: "Three 76 mm, 30 mm guns", ra: "New S-band'; n='st: "Sixteen Teseo Mk2/E", gu: "Three 76 mm, 30 mm guns", as: MUH, ra: "New S-band'
+if n not in x: assert x.count(t)==1; wr('extras.js',x.replace(t,n))
 # version stamps, so visitors never get a mix of old and new files
 h=hashlib.sha256()
 for root,dirs,files in sorted(os.walk(d)):

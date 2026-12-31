@@ -38,7 +38,7 @@ if 'FRP.door' not in w:
     sub('cap("Compressed air throws it clear of the side.");','cap("A door in the side is open. Compressed air throws the torpedo out of its tube.");')
     sub('    W.on = 0; document.body.classList.remove("fwon");','    if (W.door) { W.door.close(); W.door = null; }\n    W.on = 0; document.body.classList.remove("fwon");')
     sub('f.u.y -= 9.8 * dt;','if (f.t > 0.2) f.u.y -= 9.8 * dt;')
-    sub('  function torpedo() {','  // tubes on each side. DDX, FREMM EVO and FDI XL are our guess\n  const MU_N = { horizon_fr: 2, doria: 1, aquitaine: 2, alsace: 2, fdi: 2, fdi_xl: 2, fremm_gp: 3, fremm_asw: 3, bersagliere: 3, ppa_full: 3, ddx: 3 };\n  function torpedo() {')
+    sub('  function torpedo() {','  // tubes on each side. FREMM EVO and FDI XL are our guess\n  const MU_N = { horizon_fr: 2, doria: 1, aquitaine: 2, alsace: 2, fdi: 2, fdi_xl: 2, fremm_gp: 3, fremm_asw: 3, bersagliere: 3, ppa_full: 3, ddx: 3 };\n  function torpedo() {')
 # missile defence: look down past the climbing missile at the sea, then keep both in the picture until they meet
 if 'const meetUp' not in w:
     sub('  function abm() {','''  const lookBack = (q) => { let d = null; return (dt) => { d ? d.lerp(q.d, ease(dt, 4)).normalize() : (d = q.d.clone()); const r = V(-d.z, 0, d.x); r.lengthSq() < 1e-4 ? r.set(1, 0, 0) : r.normalize(); return { p: q.p.clone().addScaledVector(d, 15).addScaledVector(r, 9), t: q.p.clone().addScaledVector(d, -7), f: 52 }; }; };
@@ -58,6 +58,10 @@ if 'async function strike' in w and 'FRP.bay' not in w:
     sub("const cut = (f, slow) => { if (!opt.follow || (dir === null && shot)) return;","const cut = (f, slow) => { if (dir === null && shot && run?.k === \"strike\" && opt.follow) dir = { p: V(), t: V() }; /* after a drag, the next shot picks the jet up again */ if (!opt.follow || (dir === null && shot)) return;")
 if 'async function strike' in w:
     sub("if (l > 10.5) finish();\n    };\n","if (l > 10.5) finish();\n    };\n    // dragging to look around: the view still travels with the jet\n    const fly = run.step; run.step = (dt) => { const o = j.position.clone(); fly(dt); if (run === mine && !dir && shot && opt.follow) { o.subVectors(j.position, o); F.cam.position.add(o); F.ctl.target.add(o); } };\n")
+if 'ddx: {' in w: # Naval News, November 2026: four launchers of four Teseo, two on each side
+    w=w.replace("tubes on each side. DDX, FREMM EVO","tubes on each side. FREMM EVO")
+    sub('box: [["Teseo_2"], ["Teseo_1"]], dec: 1, mu: [70, 5.9, 12.4]','box: [["Teseo_2", "Teseo_4"], ["Teseo_1", "Teseo_3"]], dec: 1, mu: [70, 5.9, 12.4]')
+    sub('The split shown here is ours."], L_76, L_30, L_TESE, L_MU','Which missile sits where is our choice."], L_76, L_30, ["Teseo Mk2/E", "16 missiles in four launchers. " + L_TESE[1]], L_MU')
 # where the doors are. On Doria, FDI and FDI XL they sit on a hatch the model already has (last two numbers: half length, half height)
 MU={'french-navy':{'horizon_fr':'77.5, 6.2, 9.9','aquitaine':'69.7, 5.5, 9','alsace':'69.7, 5.5, 9','fdi':'70.47, 4.83, 8, 0.64, 0.75','fdi_xl':'78.95, 5, 8, 1.17, 0.82'},
     'italian-navy':{'horizon_fr':'77.5, 6.2, 9.9','aquitaine':'69.7, 5.5, 9','doria':'76.82, 6.07, 9.9, 1.2, 0.8','bersagliere':'62, 5.7, 9.6','ppa_full':'78, 4.9, 8.2','ddx':'70, 5.9, 12.4'}}[os.path.basename(root.rstrip('/'))]

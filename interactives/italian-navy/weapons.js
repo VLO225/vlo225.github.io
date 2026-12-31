@@ -75,8 +75,8 @@
     lxd: { small: [...both(30, "Gun_30mm_1"), ...both(30, "Gun_30mm_2")], dec: 1, t: "Guns", rows: [["30 mm guns", "Four in the published design. The final fit can still change."], L_DEC], src: [] },
     ddx: {
       main: [m(76, "Gun_76mm_Stbd"), m(76, "Gun_76mm_Port"), m(76, "Gun_76mm_Aft")], small: [...both(30, "Gun_30mm_Mid"), ...both(30, "Gun_30mm_Aft"), m(30, "Gun_30mm_Bow")], mg: MGS, dart: 1,
-      vls: { "Aster 30": /^VLS_Fwd_Lid/, "Aster 15": /^VLS_Mid_Lid/ }, asm: "Teseo", box: [["Teseo_2"], ["Teseo_1"]], dec: 1, mu: [70, 5.9, 12.4], hel: 1, abm: 1, abmT: "This is planned for the DDX. An Italian ship first did it in November 2026.",
-      rows: [["Aster 30 and Aster 15", "80 cells. The newest Aster 30 should reach more than 150 km and stop ballistic missiles. The split shown here is ours."], L_76, L_30, L_TESE, L_MU, L_DEC], src: [S.ddx, S.tes, S.dart, S.dart2, S.mu90],
+      vls: { "Aster 30": /^VLS_Fwd_Lid/, "Aster 15": /^VLS_Mid_Lid/ }, asm: "Teseo", box: [["Teseo_2", "Teseo_4"], ["Teseo_1", "Teseo_3"]], dec: 1, mu: [70, 5.9, 12.4], hel: 1, abm: 1, abmT: "This is planned for the DDX. An Italian ship first did it in November 2026.",
+      rows: [["Aster 30 and Aster 15", "80 cells. The newest Aster 30 should reach more than 150 km and stop ballistic missiles. Which missile sits where is our choice."], L_76, L_30, ["Teseo Mk2/E", "16 missiles in four launchers. " + L_TESE[1]], L_MU, L_DEC], src: [S.ddx, S.tes, S.dart, S.dart2, S.mu90],
     },
     doria: {
       main: [m(76, "Gun_76mm_Stbd"), m(76, "Gun_76mm_Port"), m(76, "Gun_76mm_Aft")], mg: MGS, dart: 1, vls: { "Aster 30": /^VLS_Lid_(0\d|1\d|2\d|3[0-2])$/, "Aster 15": /^VLS_Lid_(3[3-9]|4\d)$/ }, asm: "Teseo", box: T12, dec: 1, mu: [76.82, 6.07, 9.9, 1.2, 0.8], hel: 1,
@@ -782,7 +782,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
       if (f?.done && !r.h) { r.h = 1; F.scene.remove(f.o); blast(f.p, 0.9); t.alive = 0; cap(r.end || "Hit. The ship’s helicopter can carry the same torpedo."); }
       if (r.h) { r.h += dt; if (r.h > 3.2 && !r.up) { r.up = 1; env("sea"); const c = V(t.p.x, 0, t.p.z); const a = t.az, h = side(a); r.x = c; cut(() => ({ p: c.clone().addScaledVector(a, 80).addScaledVector(h, 34).add(V(0, 13, 0)), t: c.clone().addScaledVector(a, -30).add(V(0, 9, 0)), f: 46 })); column(c, 0.7); cap("On the surface there is only a burst of white water."); } if (r.h > 7.5) return finish(), 1; }
   }
-  // tubes on each side. DDX, FREMM EVO and FDI XL are our guess
+  // tubes on each side. FREMM EVO and FDI XL are our guess
   const MU_N = { horizon_fr: 2, doria: 1, aquitaine: 2, alsace: 2, fdi: 2, fdi_xl: 2, fremm_gp: 3, fremm_asw: 3, bersagliere: 3, ppa_full: 3, ddx: 3 };
   function torpedo() {
     const s = begin("torp", {}), K = kitOf(s), sg = sunSide(), t = (run.tg = target("usub", s, sg * 1.15, 270));

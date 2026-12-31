@@ -31,6 +31,9 @@ sources:
   - "Coastlines on the maps: [Natural Earth](https://www.naturalearthdata.com), public domain"
   - "Figures for every ship are linked in its panel in the interactive"
   - "Skies: [Poly Haven](https://polyhaven.com), CC0. Models by @VLO225, measured from published photos and drawings"
+corrections:
+  - date: 2026-12-31
+    text: "The DDX destroyer has 16 Teseo anti-ship missiles in four launchers, not eight in two. Model and text corrected. Thanks to the reader who spotted it."
 ---
 The Italian fleet of today and the ships on the way, with **33 ships and submarines at one scale**. One ship stands for each class or version, and one more future ship, known only from a sketch, appears as a plain outline. Move the year slider to see which ones serve when.
 
@@ -61,4 +64,4 @@ The Italian fleet of today and the ships on the way, with **33 ships and submari
 
 **Checked against sources.** Range and crew of the DDX were first listed as not published. Fincantieri gave both when the contract was signed: 4,000 nautical miles and a crew of 251. The other figures are linked on each ship's panel.
 
-**Scenes improved on 31 December 2026.** Torpedoes now leave through a door in the ship's side, with the tubes visible behind it. Before, they appeared outside a closed hull. Landing gear now folds away instead of shrinking, and the ballistic missile scene has clearer camera views. The camera now stays with the F-35B, and in the strike scene its weapon bay opens. The bay is a simple version with estimated sizes. The number of tubes follows published sources, except on the DDX and the improved Bersagliere, where it is our guess. The exact place of the doors is our estimate.
+**Scenes improved on 31 December 2026.** Torpedoes now leave through a door in the ship's side, with the tubes visible behind it. Before, they appeared outside a closed hull. Landing gear now folds away instead of shrinking, and the ballistic missile scene has clearer camera views. The camera now stays with the F-35B, and in the strike scene its weapon bay opens. The bay is a simple version with estimated sizes. The number of tubes follows published sources, except on the improved Bersagliere, where it is our guess. The exact place of the doors is our estimate.
