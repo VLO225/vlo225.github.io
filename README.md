@@ -109,6 +109,17 @@ so the ship buttons stay still when pointed at.
 After updating a ship page, run `python3 -I tools/add_handle.py interactives/<name>/index.html` last. It keeps
 @VLO225 on screen in every view, so screenshots and recordings carry it.
 
+## Video mode
+
+Every 3D page except Golden Dome opens as a clip maker with `?video=1`, for example `/interactives/italian-navy/?video=1#ship=ddx`. The normal
+page is unchanged: one line in its head loads `interactives/video/` only when `?video=1` is there. `video.js` is the panel, the camera moves and
+the recorder, `agent.js` runs inside the page and takes over its clock and camera, `mp4-muxer.js` (MIT) writes the MP4.
+
+- Link settings: `move` (orbit, flyby, push, rise, hold, page), `len`, `turn`, `dir`, `ease`, `size` (1080, 2160, 360), `fps`, `labels`, `captions`,
+  `mark`, `fire` + `at` + `follow` (navy pages), `do` (page buttons pressed before or during the shot), `view` (start camera), `ui=0` (no panel).
+- Scripts: `await video.whenReady`, `video.ready`, `video.duration`, `await video.seek(seconds)`, `await video.fire(key)`, `video.scenes()`.
+- After a change in that folder, or a new version of a page, run `python3 tools/add_video_mode.py interactives/<page>`.
+
 ## Housekeeping
 
 - **Tags**: Pages CMS offers the existing tags as a dropdown. Reuse them where you can; a new tag only joins a topic once it's added to `_data/topics.yml`.
