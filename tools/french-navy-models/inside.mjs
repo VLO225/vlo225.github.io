@@ -310,4 +310,6 @@ async function suffren_cut() { // modelled towards +z and mirrored: the port hal
 }
 
 const all = { cdg_cut, cdg_bridge, cdg_hangar, mistral_cut, mistral_bridge, mistral_dock, suffren_cut, suffren_room };
-for (const n of want.length ? want : Object.keys(all)) { const [k, o] = await all[n](); if (process.env.FAST) o.rays = 36; const b = bake(k, { ...o, name: n }); const p = await save(b, io, `${OUT}/${n}.glb`); console.log(n, 'saved,', p, 'points'); }
+export { hull, Cut, frames, lampStrip, truck, craft, screen, seat, rack, cabin, mess, galley, ward, theatre, ops, store, shop, tanks, turbine, gear, diesel, eng, met, RED, YEL, DARK, BLK, CUT, STEEL, ORG, WOOD, WHITE };
+export async function run(all, want) { for (const n of want.length ? want : Object.keys(all)) { const [k, o] = await all[n](); if (process.env.FAST) o.rays = 36; const b = bake(k, { ...o, name: n }); const p = await save(b, io, `${OUT}/${n}.glb`); console.log(n, 'saved,', p, 'points'); } }
+if (process.argv[1].endsWith('inside.mjs')) await run(all, want);

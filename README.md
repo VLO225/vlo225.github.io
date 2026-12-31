@@ -93,6 +93,10 @@ Phalanx barrels, so skip `fix_spinning_guns.py` for it.
 The French Navy page is uploaded as a folder too. Copy it over `interactives/french-navy`, then run only
 `python3 -I tools/fix_french_navy.py interactives/french-navy`. It adds the handle, version stamps, article links and a few fact fixes.
 
+The Italian Navy page works the same way: copy the folder over `interactives/italian-navy` (keep `extras.js`, `inside.js`, `geo` and `inside`), then run only
+`python3 -I tools/fix_italian_navy.py interactives/italian-navy`. The scripts must load in this order: app, weapons, ops, extras, inside.
+The inside models come from `tools/french-navy-models/italy.mjs`.
+
 Since December 2026 the uploads spin only the Phalanx barrels themselves. If an update brings back the rolling Phalanx, run `python3 -I tools/fix_spinning_guns.py` on its `index.html`
 (or `app.js` for After NFR-90, after the stamping step). It makes fast guns spin only their barrels.
 
