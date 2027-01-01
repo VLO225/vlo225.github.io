@@ -127,7 +127,7 @@
   }
   /* the page's own sound. For a clip it is played into an offline recording that runs on the clock of the shot, so every bang lands on its picture however slowly that was drawn */
   let track = null;
-  function sound(len) {
+  function sound(len, live) {
     const s = window.fr?.snd; if (!s?.start) return false; const own = (f) => function (...a) { const r = seed; try { return f.apply(this, a); } finally { seed = r; } }; // sound must not change what the scene does
     for (const k of ["burst", "ping", "horn"]) if (s[k] && !Object.hasOwn(s, k)) s[k] = own(s[k]);
     if (s.loop && !Object.hasOwn(s, "loop")) { const f = s.loop; s.loop = function (t, hz, g) { return f.call(this, t, hz, g * 0.4); }; } // sea and wind stay behind the action
@@ -136,13 +136,13 @@
       const v = Object.getOwnPropertyDescriptor(AudioParam.prototype, "value"); Object.defineProperty(AudioParam.prototype, "value", { ...v, set(x) { this.setValueAtTime(x, now()); } });
       for (const C of [AudioScheduledSourceNode, AudioBufferSourceNode]) { const f = C.prototype.start; C.prototype.start = function (at = now(), ...a) { return f.call(this, at, ...a); }; }
       track = o;
-    }
+    } else if (live && !s.c) window.AudioContext = function () { return live; }; // made by the click in the panel, which browsers ask for
     own(s.start).call(s); return true;
   }
   async function soundtrack() { if (!track) return null; const b = await track.startRendering(), n = Math.min(b.length, 14400); track = null; for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[d.length - 1 - i] *= i / n; } return b; } // fades out at the end
   const navy = () => !!window.FRX && !!document.querySelector("#fleet");
   const V = (window.__v = {
-    sound, soundtrack, hush: () => window.fr?.snd?.stop?.(), show, press, rulers, keyOf, paint, backdrop, slug, tidy, tick: (s, draw) => tick(s * 1000, draw), get errors() { return err; }, get canvas() { return gl?.domElement; }, get navy() { return navy(); }, set onAct(f) { onAct = f; }, set follow(v) { follow = v; }, get pageCam() { return pageCam(); },
+    sound, soundtrack, hush(gone) { const s = window.fr?.snd; if (!s?.c) return; if (gone && !track) try { s.on = false; s.m.disconnect(); } catch {} else s.stop(); }, show, press, rulers, keyOf, paint, backdrop, slug, tidy, tick: (s, draw) => tick(s * 1000, draw), get errors() { return err; }, get canvas() { return gl?.domElement; }, get navy() { return navy(); }, set onAct(f) { onAct = f; }, set follow(v) { follow = v; }, get pageCam() { return pageCam(); },
     set cam(v) { want = v; }, set menus(v) { menus = v; document.documentElement.classList.toggle("vmenu", v); if (cam) { cam.clearViewOffset(); dispatchEvent(new Event("resize")); } },
     view() { if (!cam) return null; const p = cam.position; let t = target; if (!t) { const d = cam.getWorldDirection(p.clone()), k = d.y < -0.02 ? -p.y / d.y : 100; t = { x: p.x + d.x * k, y: p.y + d.y * k, z: p.z + d.z * k }; } return { p: [p.x, p.y, p.z], t: [t.x, t.y, t.z], fov: cam.fov }; },
     setView(v) { if (!cam || !v) return; own = v; place(); own = null; },
