@@ -71,4 +71,6 @@ for k,v in MU.items():
 w=re.sub(r'(const FREMM = \{.*?mu: )\[62, 6, 9\.4\]',r'\1[62, 5.1, 9.4]',w,flags=re.S)
 # guns whose model is stored turned (aft and side mounts): measure the way the gun itself points, not the deck under it
 sub('const f = V(o.sg, 0, 0).transformDirection(t.parent.matrixWorld)','const f = V(o.sg, 0, 0).transformDirection(ref.matrixWorld)')
+# a shot and the cut to its own camera happen in one step: listen from the new place, or a launch sounds kilometres away
+sub('const bang = (f1, f2, dur, g, p) => { const d = far(p); F.snd.burst(f1, f2, dur, Math.min(1.5, (g * 90) / (40 + d)), d / 340); };','const bang = (f1, f2, dur, g, p) => { const q = p.clone(); setTimeout(() => { const d = far(q); F.snd.burst(f1, f2, dur, Math.min(1.5, (g * 90) / (40 + d)), d / 340); }, 30); };')
 wr('weapons.js',w); print('scenes ok',root)

@@ -203,7 +203,7 @@ vec2 s=B.xy/-B.z-A.xy/-A.z;float L=length(s);bool e=position.x>0.;vec3 P=e?B:A;f
   const HOT = [14, 11, 7], ORG = [12, 5, 1.4], TRC = [16, 6.5, 1.8];
   const puff = (p, v, o) => F.puffs.add({ x: p.x, y: p.y, z: p.z, vx: v.x, vy: v.y, vz: v.z, life: 3, size: 0.5, grow: 2, op: 0.5, heat: 0, cool: 5, shade: 0.95, drag: 1.8, rise: 0.4, ...o });
   const far = (p) => p.distanceTo(F.cam.position);
-  const bang = (f1, f2, dur, g, p) => { const d = far(p); F.snd.burst(f1, f2, dur, Math.min(1.5, (g * 90) / (40 + d)), d / 340); };
+  const bang = (f1, f2, dur, g, p) => { const q = p.clone(); setTimeout(() => { const d = far(q); F.snd.burst(f1, f2, dur, Math.min(1.5, (g * 90) / (40 + d)), d / 340); }, 30); };
   let flashI = 0;
   const light = (p, i) => { if (i > flashI) { flashI = i; F.U.flash.value.set(p.x, p.y, p.z, 0); } };
   let hullI = 0; const hullP = [0, 0, 0];
