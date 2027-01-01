@@ -72,10 +72,10 @@
   /* the length rulers of the ship pages: three bars that share one box. They go and come with the labels */
   function rulers() { world?.traverse((g) => { const k = g.children; if (k.length === 3 && k[0].isMesh && k[0].geometry.type === "BoxGeometry" && k.every((m) => m.geometry === k[0].geometry && m.material === k[0].material && m.material.isMeshBasicMaterial)) k.forEach((m) => { m.visible = !!show.labels || menus; }); }); }
   /* what is shown: only the 3D picture, plus labels, captions and the handle when asked for */
-  const show = { labels: 0, cap: 0, mark: 1 }, SEL = { labels: "#tags,#labels", cap: "#cap", mark: "#mark" };
-  const css = document.createElement("style"); css.textContent = "html:not(.vmenu) [data-voff]{visibility:hidden!important}html:not(.vmenu) [data-voff] *{visibility:hidden!important}html:not(.vmenu) #cap{left:50%!important;bottom:36px!important;max-width:80vw!important}html:not(.vmenu) #mark{right:16px!important;top:14px!important;left:auto!important;bottom:auto!important}*,*:before,*:after{transition:none!important;animation-duration:.001s!important}";
+  const show = { labels: 0, cap: 0, mark: 1 }, SEL = { labels: "#tags,#labels", cap: "#cap", mark: "#vmark" }, VM = document.createElement("div"); VM.id = "vmark"; VM.innerHTML = "<b>@VLO225</b><span>vlo225.github.io</span>";
+  const css = document.createElement("style"); css.textContent = "html:not(.vmenu) [data-voff]{visibility:hidden!important}html:not(.vmenu) [data-voff] *{visibility:hidden!important}html:not(.vmenu) #cap{left:50%!important;bottom:36px!important;max-width:80vw!important}#vmark{position:fixed;right:22px;top:16px;z-index:2147483000;pointer-events:none;text-align:right;color:rgba(255,255,255,.92);text-shadow:0px 1px 7px rgba(0,0,0,.8);font-family:Inter,Barlow,system-ui,sans-serif}#vmark b{display:block;font-size:24px;line-height:28px;font-weight:700}#vmark span{display:block;font-size:14px;line-height:18px;font-weight:500}.vmenu #vmark{display:none}*,*:before,*:after{transition:none!important;animation-duration:.001s!important}";
   function tidy() {
-    if (!css.isConnected && document.head) document.head.append(css); if (!gl || !document.body) return;
+    if (!css.isConnected && document.head) document.head.append(css); if (!gl || !document.body) return; if (!VM.isConnected) document.body.append(VM);
     const keep = [gl.domElement]; for (const k in SEL) if (show[k]) keep.push(...document.querySelectorAll(SEL[k]));
     const walk = (el) => { for (const c of el.children) { if (/^(SCRIPT|STYLE)$/.test(c.tagName)) continue; const k = keep.includes(c), has = !k && keep.some((x) => c.contains(x)); if (has || k) c.removeAttribute("data-voff"); else if (!c.hasAttribute("data-voff")) c.setAttribute("data-voff", ""); if (has) walk(c); } };
     walk(document.body);
@@ -103,8 +103,9 @@
   function paint(ctx, k) {
     ctx.save(); ctx.scale(k, k); ctx.textBaseline = "alphabetic";
     const box = (x, y, w, h, c, r) => { const f = c.backgroundColor, b = parseFloat(c.borderTopWidth) || 0; ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); if (!/, 0\)$|transparent/.test(f)) { ctx.fillStyle = f; ctx.fill(); } for (const [s, X, Y, W, H] of [["Top", x, y, w, 0], ["Bottom", x, y + h, w, 0], ["Left", x, y, 0, h], ["Right", x + w, y, 0, h]]) { const v = parseFloat(c["border" + s + "Width"]); if (v && c["border" + s + "Style"] !== "none" && !(b && r)) { ctx.fillStyle = c["border" + s + "Color"]; ctx.fillRect(s === "Right" ? X - v : X, s === "Bottom" ? Y - v : Y, W || v, H || v); } } if (b && r && c.borderTopStyle !== "none") { ctx.strokeStyle = c.borderTopColor; ctx.lineWidth = b; ctx.stroke(); } };
-    const walk = (el, a) => {
-      const c = getComputedStyle(el), o = a * +c.opacity; if (c.display === "none" || c.visibility === "hidden" || o < 0.02) return; const r = el.getBoundingClientRect(); ctx.globalAlpha = o;
+    const mk = show.mark && VM.isConnected ? VM.getBoundingClientRect() : null, under = (r) => mk && r.width > 0 && r.width < 500 && r.right > mk.left - 6 && r.left < mk.right + 6 && r.bottom > mk.top - 4 && r.top < mk.bottom + 4; // labels give way to the mark
+    const walk = (el, a, top) => {
+      const c = getComputedStyle(el), o = a * +c.opacity; if (c.display === "none" || c.visibility === "hidden" || o < 0.02) return; const r = el.getBoundingClientRect(); if (!top && !VM.contains(el) && !el.closest("#cap") && under(r)) return; ctx.globalAlpha = o;
       if (el instanceof SVGElement) { if (el.tagName !== "svg" && el.getScreenCTM && !/^(g|defs|text)$/.test(el.tagName)) { const m = el.getScreenCTM(), g = (n) => +el.getAttribute(n) || 0; ctx.save(); if (m) ctx.transform(m.a, m.b, m.c, m.d, m.e, m.f); let p = new Path2D(el.tagName === "path" ? el.getAttribute("d") || "" : ""); if (el.tagName === "line") { p.moveTo(g("x1"), g("y1")); p.lineTo(g("x2"), g("y2")); } else if (el.tagName === "circle") p.arc(g("cx"), g("cy"), g("r"), 0, 7); else if (el.tagName === "rect") p.rect(g("x"), g("y"), g("width"), g("height")); else if (/poly/.test(el.tagName)) for (const q of el.points) p.lineTo(q.x, q.y); if (c.fill !== "none" && el.tagName !== "line") { ctx.fillStyle = c.fill; ctx.fill(p); } if (c.stroke !== "none") { ctx.strokeStyle = c.stroke; ctx.lineWidth = parseFloat(c.strokeWidth) || 1; ctx.setLineDash(c.strokeDasharray === "none" ? [] : c.strokeDasharray.split(/[ ,]+/).map(parseFloat)); ctx.stroke(p); } ctx.restore(); } }
       else if (r.width && r.height) box(r.left, r.top, r.width, r.height, c, parseFloat(c.borderTopLeftRadius) || 0);
       for (const s of ["::before", "::after"]) { const p = getComputedStyle(el, s); if (p.content === "none" || p.content === "normal" || p.position !== "absolute") continue; const w = parseFloat(p.width), h = parseFloat(p.height); if (w && h) box(r.left + (parseFloat(p.left) || 0), r.top + (parseFloat(p.top) || 0), w, h, p, 0); }
@@ -114,8 +115,7 @@
         const m = ctx.measureText("Mg"), g = document.createRange(), up = c.textTransform === "uppercase"; for (const w of n.data.matchAll(/\S+/g)) { g.setStart(n, w.index); g.setEnd(n, w.index + w[0].length); const b = g.getBoundingClientRect(); if (b.width) ctx.fillText(up ? w[0].toUpperCase() : w[0], b.left, b.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent); } ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
       }
     };
-    for (const s in SEL) if (show[s]) document.querySelectorAll(SEL[s]).forEach((e) => walk(e, 1));
-    if (show.mark && !document.querySelector("#mark")) { ctx.globalAlpha = 1; ctx.font = "500 13px Inter,system-ui,sans-serif"; ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.shadowColor = "rgba(0,0,0,.75)"; ctx.shadowBlur = 5 * k; ctx.fillText("@VLO225 · vlo225.github.io", innerWidth - 16, 27); }
+    for (const s in SEL) if (show[s]) document.querySelectorAll(SEL[s]).forEach((e) => walk(e, 1, true));
     ctx.restore();
   }
   /* some pages draw a see-through picture over a coloured page: fetch that colour or gradient for the clip */

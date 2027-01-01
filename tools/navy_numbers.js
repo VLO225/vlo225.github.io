@@ -95,5 +95,7 @@
   }
   N.has = (id) => !!D?.[id];
   const v = document.currentScript?.src.match(/v=(\w+)/)?.[1];
-  fetch("geo/numbers.json" + (v ? "?v=" + v : "")).then((q) => q.json()).then((d) => { D = d; const go = () => { if (!window.fr?.by) return setTimeout(go, 60); Object.values(fr.by).forEach(add); fr.ui?.(); }; go(); }).catch(() => {});
+  fetch("geo/numbers.json" + (v ? "?v=" + v : "")).then((q) => q.json()).then((d) => { D = d; const go = () => { if (!window.fr?.by) return setTimeout(go, 60); Object.values(fr.by).forEach(add);
+    const no = new URLSearchParams((window.HASH0 || location.hash).slice(1)).get("hull"), k = no && Object.keys(fr.HK).find((k) => fr.HK[k].no === no && fr.HK[k].id === fr.st.id); if (k) fr.st.hull = k; // #ship=ppa_full&hull=P436 opens a sister ship
+    fr.ui?.(); }; go(); }).catch(() => {});
 })();
