@@ -24,7 +24,7 @@
     const PQ = () => (S.size === 360 ? 0.5 : 1.5); // sharpness of the preview
     /* one shot = one fresh copy of the page, so that the same link always starts from the same moment */
     let A = null, frame = null, cur = 0, base = S.view, done = new Set(), busy = 0, mode = "idle", tok = 0, ready = false, lastErr = "";
-    const W = 1280, HT = 720, fit = () => { if (!frame) return; const w = stage.clientWidth, h = stage.clientHeight; if (!UI) { frame.style.cssText = "left:0;top:0;width:100%;height:100%"; return; } const k = Math.min(w / W, h / HT); frame.style.cssText = `width:${W}px;height:${HT}px;transform:scale(${k});left:${(w - W * k) / 2}px;top:${(h - HT * k) / 2}px`; }; addEventListener("resize", fit);
+    const W = 1280, HT = 720, fit = () => { if (!frame) return; const w = stage.clientWidth, h = stage.clientHeight; if (!UI) { frame.style.cssText = busy === 2 ? `left:0;top:0;width:${W}px;height:${HT}px` : "left:0;top:0;width:100%;height:100%"; return; } const k = Math.min(w / W, h / HT); frame.style.cssText = `width:${W}px;height:${HT}px;transform:scale(${k});left:${(w - W * k) / 2}px;top:${(h - HT * k) / 2}px`; }; addEventListener("resize", fit);
     const show = () => { if (!A) return; A.show.labels = S.labels; A.show.cap = S.cap; A.show.mark = S.mark; A.follow = S.follow; A.tidy(); A.rulers(); };
     async function load(dpr) {
       const my = ++tok; wait.hidden = false; wait.textContent = "Loading the shot"; frame?.remove(); A = null; frame = el("iframe", { title: "3D view", allow: "fullscreen" }); stage.prepend(frame); fit();
@@ -80,7 +80,7 @@
         const h = S.size, w = h * 16 / 9, N = Math.round(S.len * S.fps); if (!window.Mp4Muxer) await new Promise((r, j) => document.head.append(el("script", { src: HERE + "mp4-muxer.js", onload: r, onerror: () => j(new Error("The recorder did not load")) })));
         const [mc, cfg] = await codec(w, h, S.fps), target = new Mp4Muxer.ArrayBufferTarget(), mux = new Mp4Muxer.Muxer({ target, video: { codec: mc, width: w, height: h, frameRate: S.fps }, fastStart: "in-memory" }); let bad = null;
         const enc = new VideoEncoder({ output: (c, m) => mux.addVideoChunk(c, m), error: (e) => (bad = e) }); enc.configure(cfg);
-        if (!UI) { frame && (frame.style.width = W + "px"); } await load(h / HT); A.cam = camAt(0); A.tick(0.0001);
+        await load(h / HT); A.cam = camAt(0); A.tick(0.0001);
         const c = Object.assign(frame.contentDocument.createElement("canvas"), { width: w, height: h }), back0 = await A.backdrop(w, h), g = c.getContext("2d", { alpha: false }), t0 = performance.now(); g.imageSmoothingQuality = "high";
         for (let i = 0; i < N; i++) {
           if (stop) break; if (bad) throw bad; g.globalAlpha = 1; back0 ? g.drawImage(back0, 0, 0, w, h) : g.fillRect(0, 0, w, h); g.drawImage(A.canvas, 0, 0, w, h); A.paint(g, h / HT);
@@ -91,7 +91,7 @@
         const n = [FOLDER, H.get("ship"), S.fire.replace(/[^a-z0-9-]/g, "") || S.move, h === 2160 ? "4k" + S.fps : h + "p" + S.fps].filter(Boolean).join("-") + ".mp4"; S.name = n; if (!o.quiet && !EASY) { const a = el("a", { href: URL.createObjectURL(out), download: n }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); } say(`Saved ${n} (${(out.size / 1e6).toFixed(1)} MB${mc === "avc" ? "" : ", " + mc.toUpperCase()})`);
       }); } catch (e) { fail(e); }
       awake?.release?.().catch(() => {}); if (EASY && out && !o.quiet) { busy = 0; result(out); return out; }
-      busy = 0; if (UI && A) try { await lock(() => load(PQ())); } catch (e) { fail(e); } back(); paintUI(); return out;
+      busy = 0; fit(); if (UI && A) try { await lock(() => load(PQ())); } catch (e) { fail(e); } back(); paintUI(); return out;
     }
     /* panel */
     let say = () => {}, paintUI = () => {}, result = () => {}; const fail = (e) => { lastErr = String(e?.message || e); console.error(e); wait.hidden = true; say(lastErr); };
