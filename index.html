@@ -5,7 +5,7 @@ title: Archive
 {%- assign nThread = site.entries | where: "type", "thread" | size -%}
 {%- assign nChart = site.entries | where: "type", "chart" | size -%}
 {%- assign nHist = site.entries | where: "type", "historical" | size -%}
-{%- assign nIx = site.entries | where: "type", "interactive" | size -%}
+{%- assign nIx = site.entries | where_exp: "x", "x.embed" | size -%}
 {%- assign nSat = site.entries | where: "type", "satellite" | size -%}
 {%- assign heroes = site.data.hero -%}
 <section class="mast hero" aria-label="Defense Desk Archive">

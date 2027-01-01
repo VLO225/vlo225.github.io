@@ -3,7 +3,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s), F = location.pathname.replace(/index\.html$/, "").split("/").filter(Boolean).pop() || "", NAVY = /-navy$/.test(F), small = matchMedia("(max-width:820px)");
   // where the button goes: beside the picture or hide button, and on phones over the 3D picture
-  const AT = ["#png", "#clean", "#hide"], head = F === "us-army-air-defence" || F === "us-long-range-strike" || /^(china|india)-/.test(F) ? "#hide" : null;
+  const AT = ["#png", "#clean", "#hide"], head = F === "us-army-air-defence" || F === "us-long-range-strike" || /^(china|india)-/.test(F) ? "#hide" : F === "asalm" ? "#snd" : null;
   const slug = (t) => t.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   let scene = null; if (NAVY) addEventListener("click", (e) => { const b = e.target.closest?.("#body .acts:not(.tg) button"); if (b && !b.closest(".shr,.fx")) scene = { id: window.fr?.st.id, k: slug(b.textContent) }; }, true);
   function address() {
@@ -29,7 +29,7 @@
       }
       if (was === "in") return;
       const title = NAVY ? $("#back") : $("#dock") || $("h1"); a.hidden = !seen(title) || (NAVY && fr?.st.view !== "ship") || seen($("#load,#loading"));
-      const d = $("#dock"); if (d && seen(d)) a.style.top = Math.max(60, d.getBoundingClientRect().top - 50) + "px"; else { const b = n.id === "hide" ? n.getBoundingClientRect() : ($("#menu") || $("h1")).getBoundingClientRect(); a.style.top = b.bottom + (n.id === "hide" ? 10 : 24) + "px"; if (was === "flo2") a.style.right = innerWidth - b.right + "px"; }
+      const d = $("#dock"); if (n.id === "snd") a.style.top = $("#stage").getBoundingClientRect().top + (seen($("#recentre")) ? 68 : 12) + "px"; else if (d && seen(d)) a.style.top = Math.max(60, d.getBoundingClientRect().top - 50) + "px"; else { const b = n.id === "hide" ? n.getBoundingClientRect() : ($("#menu") || $("h1")).getBoundingClientRect(); a.style.top = b.bottom + (n.id === "hide" ? 10 : 24) + "px"; if (was === "flo2") a.style.right = innerWidth - b.right + "px"; }
     };
     put(); setInterval(put, 400); addEventListener("resize", put); document.addEventListener("click", () => setTimeout(put, 30));
   }

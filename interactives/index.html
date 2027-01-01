@@ -4,7 +4,7 @@ description: Rotatable 3D explainers of missile defence, air defence and long-ra
 permalink: /interactives/
 image: /media/interactives/golden-dome.jpg
 ---
-{%- assign ixall = site.entries | where: "type", "interactive" | sort: "date" | reverse -%}
+{%- assign ixall = site.entries | where_exp: "x", "x.embed" | sort: "date" | reverse -%}
 {%- assign ixlist = "" | split: "" -%}
 {%- for s in site.data.interactives %}{% assign u = "/entries/" | append: s.entry | append: "/" %}{% assign e = ixall | where: "url", u | first %}{% if e %}{% assign ixlist = ixlist | push: e %}{% endif %}{% endfor -%}
 {%- for e in ixall %}{% unless ixlist contains e %}{% assign ixlist = ixlist | push: e %}{% endunless %}{% endfor -%}
@@ -22,7 +22,7 @@ image: /media/interactives/golden-dome.jpg
     {%- assign hook = nil -%}{%- for s in site.data.interactives %}{% if e.url contains s.entry %}{% assign su = "/entries/" | append: s.entry | append: "/" %}{% if su == e.url %}{% assign hook = s.hook %}{% endif %}{% endif %}{% endfor -%}
     {%- assign open = e.embed | relative_url | append: "?v=" -%}{%- capture v %}{{ site.time | date: '%s' }}{% endcapture -%}{%- assign open = open | append: v -%}
     <article class="ix">
-      <a class="ix-img" href="{{ open }}" tabindex="-1" aria-hidden="true"><img src="{{ e.image | relative_url }}" alt="" width="1200" height="675"{% if forloop.index > 2 %} loading="lazy"{% endif %}></a>
+      <a class="ix-img" href="{{ open }}" tabindex="-1" aria-hidden="true"><img src="{{ e.embed_image | default: e.image | relative_url }}" alt="" width="1200" height="675"{% if forloop.index > 2 %} loading="lazy"{% endif %}></a>
       <div class="ix-in">
         <p class="ix-meta mono"><span>{{ cat }}</span><span>{{ e.date | date: "%d %b %Y" | upcase }}{% if e.embed_size %} · {{ e.embed_size }}{% endif %}</span></p>
         <h2>{{ e.title }}</h2>
